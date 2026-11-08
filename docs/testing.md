@@ -31,6 +31,8 @@ python scripts/verify.py
 
 两种语言都返回同一个错误答案，不足以通过测试。脚本响应耗尽会失败，不能伪装成任务完成。
 
+全部 20 个修复场景还显式断言工具检查返回 `{passed:true, actual:5, expected:5}`。验证器随后分别把这些记录中的 passed 篡改为 false，确认 oracle 拒绝失败结果；这 20 个负向检查独立计数，不计作新的场景或语言执行。
+
 ## 参考 pi 的无模型验证
 
 pi 的固定源码测试位置见 [coding-source-notes.md](coding-source-notes.md#pi-mock-patterns-worth-transferring)。本地转化包括：

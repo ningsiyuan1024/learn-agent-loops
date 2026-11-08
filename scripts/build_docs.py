@@ -101,7 +101,7 @@ npm ci --ignore-scripts
 python scripts/verify.py
 ```
 
-已记录的本地结果：**{report['shared_cases']} 个显式场景 × 2 种语言 = {report['language_case_runs']} 次场景执行；{report['full_trace_parity_cases']} 次完整轨迹对照；{report['python_regressions']} 个 Python + {report['typescript_regressions']} 个 TS 并发/取消/恢复回归测试；严格 TS 类型检查通过。**
+已记录的本地结果：**{report['shared_cases']} 个显式场景 × 2 种语言 = {report['language_case_runs']} 次场景执行；{report['full_trace_parity_cases']} 次完整轨迹对照；{report['python_regressions']} 个 Python + {report['typescript_regressions']} 个 TS 并发/取消/恢复回归测试；{report['oracle_negative_checks']} 个失败结果负向检查；严格 TS 类型检查通过。**
 
 通过清单：[verification.json](reports/verification.json)；完整修复轨迹：[repair-traces.json](reports/repair-traces.json)。CI 在 Windows 和 Ubuntu 上执行同一验证。上游原生套件、真实模型任务与原生差分对照目前未运行。
 

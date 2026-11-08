@@ -42,7 +42,8 @@ for target in IDS:
         config = {"auto_test": True}
         effects, requests = ["test"], 1  # edit application itself is recorded separately
     add(target, "repair", script, {"reason": "completed", "effects": effects, "requests": requests,
-        "files": {"calculator.json": '{"operation":"add"}'}},
+        "files": {"calculator.json": '{"operation":"add"}'},
+        "test_results": [{"passed": True, "actual": 5, "expected": 5}]},
         prompt="Fix calculator.json and check that 2 + 3 equals 5", files={"calculator.json": '{"operation":"subtract"}'}, config=config)
 
 # Pi cases transfer the invariants from upstream mocked-stream tests.

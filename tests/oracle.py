@@ -15,6 +15,11 @@ def check(case, result):
         assert [r["agent"] for r in result["requests"]] == expected["agents"]
     if "tool_values" in expected:
         assert [m["content"] for m in result["messages"] if m["role"] == "tool"] == expected["tool_values"]
+    if "test_results" in expected:
+        actual_checks = [m["content"] for m in result["messages"]
+                         if m["role"] == "tool" and isinstance(m["content"], dict)
+                         and "passed" in m["content"]]
+        assert actual_checks == expected["test_results"], ("test_results", actual_checks)
     for key in ("files", "memory"):
         for name, value in expected.get(key, {}).items():
             assert result[key].get(name) == value, (key, name, result[key])

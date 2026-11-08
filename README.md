@@ -48,7 +48,7 @@ npm ci --ignore-scripts
 python scripts/verify.py
 ```
 
-已记录的本地结果：**92 个显式场景 × 2 种语言 = 184 次场景执行；92 次完整轨迹对照；15 个 Python + 15 个 TS 并发/取消/恢复回归测试；严格 TS 类型检查通过。**
+已记录的本地结果：**92 个显式场景 × 2 种语言 = 184 次场景执行；92 次完整轨迹对照；15 个 Python + 15 个 TS 并发/取消/恢复回归测试；20 个失败结果负向检查；严格 TS 类型检查通过。**
 
 通过清单：[verification.json](reports/verification.json)；完整修复轨迹：[repair-traces.json](reports/repair-traces.json)。CI 在 Windows 和 Ubuntu 上执行同一验证。上游原生套件、真实模型任务与原生差分对照目前未运行。
 

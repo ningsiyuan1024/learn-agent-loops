@@ -15,6 +15,6 @@ test_script_exhaustion_is_a_failure (test_python.SchedulingTests.test_script_exh
 test_sdk_serialized_approval_resume_does_not_replay_effects (test_python.SchedulingTests.test_sdk_serialized_approval_resume_does_not_replay_effects) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 0.813s
+Ran 15 tests in 0.827s
 
 OK

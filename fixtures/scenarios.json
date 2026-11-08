@@ -54,7 +54,14 @@
       "requests": 4,
       "files": {
         "calculator.json": "{\"operation\":\"add\"}"
-      }
+      },
+      "test_results": [
+        {
+          "passed": true,
+          "actual": 5,
+          "expected": 5
+        }
+      ]
     },
     "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
     "files": {
@@ -117,7 +124,14 @@
       "requests": 4,
       "files": {
         "calculator.json": "{\"operation\":\"add\"}"
-      }
+      },
+      "test_results": [
+        {
+          "passed": true,
+          "actual": 5,
+          "expected": 5
+        }
+      ]
     },
     "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
     "files": {
@@ -180,7 +194,14 @@
       "requests": 4,
       "files": {
         "calculator.json": "{\"operation\":\"add\"}"
-      }
+      },
+      "test_results": [
+        {
+          "passed": true,
+          "actual": 5,
+          "expected": 5
+        }
+      ]
     },
     "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
     "files": {
@@ -243,7 +264,14 @@
       "requests": 4,
       "files": {
         "calculator.json": "{\"operation\":\"add\"}"
-      }
+      },
+      "test_results": [
+        {
+          "passed": true,
+          "actual": 5,
+          "expected": 5
+        }
+      ]
     },
     "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
     "files": {
@@ -306,7 +334,14 @@
       "requests": 4,
       "files": {
         "calculator.json": "{\"operation\":\"add\"}"
-      }
+      },
+      "test_results": [
+        {
+          "passed": true,
+          "actual": 5,
+          "expected": 5
+        }
+      ]
     },
     "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
     "files": {
@@ -335,7 +370,14 @@
       "requests": 1,
       "files": {
         "calculator.json": "{\"operation\":\"add\"}"
-      }
+      },
+      "test_results": [
+        {
+          "passed": true,
+          "actual": 5,
+          "expected": 5
+        }
+      ]
     },
     "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
     "files": {
@@ -400,7 +442,14 @@
       "requests": 4,
       "files": {
         "calculator.json": "{\"operation\":\"add\"}"
-      }
+      },
+      "test_results": [
+        {
+          "passed": true,
+          "actual": 5,
+          "expected": 5
+        }
+      ]
     },
     "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
     "files": {
@@ -463,7 +512,14 @@
       "requests": 4,
       "files": {
         "calculator.json": "{\"operation\":\"add\"}"
-      }
+      },
+      "test_results": [
+        {
+          "passed": true,
+          "actual": 5,
+          "expected": 5
+        }
+      ]
     },
     "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
     "files": {
@@ -526,7 +582,14 @@
       "requests": 4,
       "files": {
         "calculator.json": "{\"operation\":\"add\"}"
-      }
+      },
+      "test_results": [
+        {
+          "passed": true,
+          "actual": 5,
+          "expected": 5
+        }
+      ]
     },
     "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
     "files": {
@@ -565,7 +628,14 @@
       "requests": 4,
       "files": {
         "calculator.json": "{\"operation\":\"add\"}"
-      }
+      },
+      "test_results": [
+        {
+          "passed": true,
+          "actual": 5,
+          "expected": 5
+        }
+      ]
     },
     "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
     "files": {
@@ -628,7 +698,14 @@
       "requests": 4,
       "files": {
         "calculator.json": "{\"operation\":\"add\"}"
-      }
+      },
+      "test_results": [
+        {
+          "passed": true,
+          "actual": 5,
+          "expected": 5
+        }
+      ]
     },
     "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
     "files": {
@@ -691,7 +768,14 @@
       "requests": 4,
       "files": {
         "calculator.json": "{\"operation\":\"add\"}"
-      }
+      },
+      "test_results": [
+        {
+          "passed": true,
+          "actual": 5,
+          "expected": 5
+        }
+      ]
     },
     "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
     "files": {
@@ -754,7 +838,14 @@
       "requests": 4,
       "files": {
         "calculator.json": "{\"operation\":\"add\"}"
-      }
+      },
+      "test_results": [
+        {
+          "passed": true,
+          "actual": 5,
+          "expected": 5
+        }
+      ]
     },
     "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
     "files": {
@@ -793,7 +884,14 @@
       "requests": 4,
       "files": {
         "calculator.json": "{\"operation\":\"add\"}"
-      }
+      },
+      "test_results": [
+        {
+          "passed": true,
+          "actual": 5,
+          "expected": 5
+        }
+      ]
     },
     "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
     "files": {
@@ -856,7 +954,14 @@
       "requests": 4,
       "files": {
         "calculator.json": "{\"operation\":\"add\"}"
-      }
+      },
+      "test_results": [
+        {
+          "passed": true,
+          "actual": 5,
+          "expected": 5
+        }
+      ]
     },
     "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
     "files": {
@@ -919,7 +1024,14 @@
       "requests": 4,
       "files": {
         "calculator.json": "{\"operation\":\"add\"}"
-      }
+      },
+      "test_results": [
+        {
+          "passed": true,
+          "actual": 5,
+          "expected": 5
+        }
+      ]
     },
     "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
     "files": {
@@ -982,7 +1094,14 @@
       "requests": 4,
       "files": {
         "calculator.json": "{\"operation\":\"add\"}"
-      }
+      },
+      "test_results": [
+        {
+          "passed": true,
+          "actual": 5,
+          "expected": 5
+        }
+      ]
     },
     "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
     "files": {
@@ -1045,7 +1164,14 @@
       "requests": 4,
       "files": {
         "calculator.json": "{\"operation\":\"add\"}"
-      }
+      },
+      "test_results": [
+        {
+          "passed": true,
+          "actual": 5,
+          "expected": 5
+        }
+      ]
     },
     "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
     "files": {
@@ -1108,7 +1234,14 @@
       "requests": 4,
       "files": {
         "calculator.json": "{\"operation\":\"add\"}"
-      }
+      },
+      "test_results": [
+        {
+          "passed": true,
+          "actual": 5,
+          "expected": 5
+        }
+      ]
     },
     "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
     "files": {
@@ -1171,7 +1304,14 @@
       "requests": 4,
       "files": {
         "calculator.json": "{\"operation\":\"add\"}"
-      }
+      },
+      "test_results": [
+        {
+          "passed": true,
+          "actual": 5,
+          "expected": 5
+        }
+      ]
     },
     "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
     "files": {
