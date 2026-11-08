@@ -1,0 +1,24 @@
+{
+  "repository": "earendil-works/pi",
+  "commit": "6e2222a8dda06e3d69fad46d630f152f5873567a",
+  "boundary": "Original Agent class and runAgentLoop, without edits",
+  "dependencies": "Registry dependency artifacts are separately locked in fidelity/package-lock.json; version 1.5.0 does not assert equivalence to the Git commit.",
+  "files": [
+    {
+      "path": "packages/agent/src/agent-loop.ts",
+      "sha": "cfc9401e5581847f6d5a9bb1815ab0f0e663f2e5"
+    },
+    {
+      "path": "packages/agent/src/agent.ts",
+      "sha": "c0a482d3a499b6baabd61cd1c4eed3f93cb2a9a6"
+    },
+    {
+      "path": "packages/agent/src/types.ts",
+      "sha": "24bdd7531caf7035653255acab9c04e0ef5f485f"
+    },
+    {
+      "path": "packages/agent/src/stream-fn.ts",
+      "sha": "337d16b368623b5981499bdf5947a21e28837b66"
+    }
+  ]
+}

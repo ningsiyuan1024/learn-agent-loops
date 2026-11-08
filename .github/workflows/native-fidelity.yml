@@ -1,0 +1,33 @@
+name: Native fidelity (required conformance)
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pi-conformance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: fidelity/package-lock.json
+      - run: npm ci --prefix fidelity --ignore-scripts --no-audit --no-fund
+      - run: python fidelity/bootstrap.py
+      - run: python fidelity/test_probe_harness.py
+      - name: Compare original pi against both reproductions (must reject gaps)
+        run: python fidelity/compare_pi.py --strict
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-pi-observations
+          path: |
+            reports/fidelity-pi-probe.json
+            reports/native-fidelity-status.json

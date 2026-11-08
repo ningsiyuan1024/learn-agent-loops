@@ -1,0 +1,28 @@
+[
+  {
+    "name": "plain_answer", "prompt": "task", "config": {},
+    "script": [{"text": "done"}]
+  },
+  {
+    "name": "default_steering_admission", "prompt": "task",
+    "config": {"steering": ["steer-1", "steer-2"]},
+    "script": [{"text": "first"}, {"text": "second"}, {"text": "third"}]
+  },
+  {
+    "name": "followup_all_mode", "prompt": "task",
+    "config": {"follow_up": ["follow-1", "follow-2"], "follow_up_mode": "all"},
+    "script": [{"text": "first"}, {"text": "second"}, {"text": "third"}]
+  },
+  {
+    "name": "finish_turn_continue", "prompt": "task",
+    "config": {"finish_continue_once": true},
+    "script": [{"text": "first"}, {"text": "second"}]
+  },
+  {
+    "name": "truncated_tool_payload", "prompt": "task", "config": {},
+    "script": [
+      {"stop": "length", "calls": [{"id": "a", "name": "echo", "args": {"text": "partial"}}]},
+      {"text": "recovered"}
+    ]
+  }
+]

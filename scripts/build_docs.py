@@ -37,7 +37,7 @@ def main():
     counts = Counter(c["id"] for c in cases)
     loops_dir = ROOT / "docs/loops"
     loops_dir.mkdir(exist_ok=True)
-    overview = ["# 实际实现范围", "", "以下范围以当前代码和本地测试为准。源码审计中的 mechanisms / proposed_mock_cases 是阅读发现和候选验证项，并不自动成为已实现清单。", "", "19 项固定源码提交；CC 为公开文档行为参考。40 份实现共享 IO doubles 与数据契约，各自拥有调度/继续/停止代码。", ""]
+    overview = ["# 当前复现草稿范围", "", "原版一致性是首要验收条件。以下仅描述已有教学草稿，不能当作与原版一致的证明。pi 原生探针已发现差异；其他对象尚未执行原生差分。见 [native-fidelity.md](native-fidelity.md)。", "", "源码审计中的 mechanisms / proposed_mock_cases 是阅读发现和候选验证项，并不自动成为已实现清单。", "", "19 项固定源码提交；CC 为公开文档行为参考。40 份实现共享 IO doubles 与数据契约，各自拥有调度/继续/停止代码。", ""]
     table = ["| 对标对象 | 本次研究机制 | 实现与逐项对照 | 场景/语言 |", "|---|---|---|---:|"]
     for ident, (implemented, excluded) in SCOPES.items():
         e = entries[ident]
@@ -51,13 +51,16 @@ def main():
         overview += [f"## {e['name']}", "", f"**实现：** {implemented}。", "", f"**边界：** {excluded}", "", f"[源码、双语言实现与测试入口](loops/{ident}.md)", ""]
         table.append(f"| {e['name']} | {implemented} | [逐项对照](docs/loops/{ident}.md) | {counts[ident]} |")
     (ROOT / "docs/implemented-scopes.md").write_text("\n".join(overview), encoding="utf-8")
-    readme = f"""# Twenty Agent Loops / 20 个 Agent Loop 双语言复现
+    readme = f"""# Twenty Agent Loops / 20 个 Agent Loop 复现与原版验证
 
-**同一个可检查的修复任务，经过 20 个 agent 执行切片。每项独立写成 Python 和 TypeScript，用无需大模型的 mock 检验状态、工具、队列和停止行为。**
+**第一优先级是与固定版本原框架一致。当前40份Python/TS实现是待校准的复现草稿，尚无对象通过完整原生一致性验收。**
 
-[![Offline verification](https://github.com/ningsiyuan1024/twenty-agent-loops/actions/workflows/verify.yml/badge.svg)](https://github.com/ningsiyuan1024/twenty-agent-loops/actions/workflows/verify.yml)
+[![Native fidelity](https://github.com/ningsiyuan1024/twenty-agent-loops/actions/workflows/native-fidelity.yml/badge.svg)](https://github.com/ningsiyuan1024/twenty-agent-loops/actions/workflows/native-fidelity.yml)
+[![Teaching regression](https://github.com/ningsiyuan1024/twenty-agent-loops/actions/workflows/verify.yml/badge.svg)](https://github.com/ningsiyuan1024/twenty-agent-loops/actions/workflows/verify.yml)
 
-19 个对象有固定源码 commit 与 Git blob hash；Claude Code 单独标为官方文档指导的行为参考。实现是选定机制的教学复现，完整产品移植与原生等价性不在当前结论中。
+pi已实际运行未经修改的原版Agent与loop，5组受控探针中4组暴露差异；普通回答仅有部分观察值匹配。[原版优先的验证设计](docs/native-fidelity.md) · [原始记录与差异](reports/fidelity-pi-probe.json)。native门禁当前应失败，教学回归的绿灯不能覆盖它。
+
+19 个对象有固定源码 commit 与 Git blob hash；Claude Code 单独标为官方文档指导的行为参考。原版对照将分别比较原框架→Python、原框架→TS；双语言彼此一致只作为辅助信号。
 
 ## 先运行
 
@@ -91,7 +94,18 @@ node typescript/cli.ts llamaindex --case mixed_direct_stops
 
 最后两个实验输入相同的 direct/非 direct 混合工具批次：LangChain 教学版继续请求模型，LlamaIndex 教学版在收齐工具结果后直接结束。两个结论分别对照固定源码，并有独立预期；不是拿两个实现相等作为唯一标准。
 
-## 验证
+## 原版一致性验证
+
+```sh
+npm ci --prefix fidelity --ignore-scripts
+python fidelity/bootstrap.py
+python fidelity/compare_pi.py
+python fidelity/compare_pi.py --strict
+```
+
+首次取依赖/源码需要联网；模型IO为本地剧本，执行前阻止模型网络请求。bootstrap和native runner逐份校验原始源码Git blob。严格模式当前返回失败，报告不同与尚未观察的必需维度。[验证设计与20项原生接入表](docs/native-fidelity.md)。
+
+## 保留的教学回归
 
 ```sh
 python scripts/verify.py
@@ -103,7 +117,7 @@ python scripts/verify.py
 
 已记录的本地结果：**{report['shared_cases']} 个显式场景 × 2 种语言 = {report['language_case_runs']} 次场景执行；{report['full_trace_parity_cases']} 次完整轨迹对照；{report['python_regressions']} 个 Python + {report['typescript_regressions']} 个 TS 并发/取消/恢复回归测试；{report['oracle_negative_checks']} 个失败结果负向检查；严格 TS 类型检查通过。**
 
-通过清单：[verification.json](reports/verification.json)；完整修复轨迹：[repair-traces.json](reports/repair-traces.json)。CI 在 Windows 和 Ubuntu 上执行同一验证。上游原生套件、真实模型任务与原生差分对照目前未运行。
+教学回归清单：[verification.json](reports/verification.json)；完整修复轨迹：[repair-traces.json](reports/repair-traces.json)。这些验证在 Windows 和 Ubuntu 运行。pi之外尚未执行原生差分；原版离线套件和真实模型任务均未执行。当前教学契约中与原版相反的预期不作为native判据。
 
 ## 20 个对象
 
@@ -114,6 +128,7 @@ python scripts/verify.py
 - [选择指标与组合覆盖](docs/selection.md)：机制增量、源码证据、mock 可验证性、提取难度、双语言表达、读者相关性与版本状态。
 - [实际实现和省略项](docs/implemented-scopes.md)：每一项具体承诺什么。
 - [验证方法与证明边界](docs/testing.md)：显式预期、双语言轨迹、异步 gate、审批/检查点恢复。
+- [原版优先的验收标准](docs/native-fidelity.md)：原版作为裁判、完整观察、适配器资格、生成式差分、变异测试与发布门禁。
 - [编码 agent 源码锁定](docs/sources-coding.json) / [框架源码锁定](docs/sources-frameworks.json)：19 项完整 commit、源码 blob、上游测试与文档行为例外。
 - [编码 agent 源码说明](docs/coding-source-notes.md) / [框架源码说明](docs/framework-source-notes.md)：当前实现与历史版本、迁移和范围陷阱。
 - [编码审查](docs/review-coding.json) / [框架审查](docs/review-frameworks.json)：独立复查发现、修复与边界。

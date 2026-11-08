@@ -1,0 +1,3991 @@
+{
+  "target": "pi",
+  "status": "different",
+  "native_source": {
+    "repository": "earendil-works/pi",
+    "commit": "6e2222a8dda06e3d69fad46d630f152f5873567a",
+    "boundary": "Original Agent class and runAgentLoop, without edits",
+    "dependencies": "Registry dependency artifacts are separately locked in fidelity/package-lock.json; version 1.5.0 does not assert equivalence to the Git commit.",
+    "files": [
+      {
+        "path": "packages/agent/src/agent-loop.ts",
+        "sha": "cfc9401e5581847f6d5a9bb1815ab0f0e663f2e5"
+      },
+      {
+        "path": "packages/agent/src/agent.ts",
+        "sha": "c0a482d3a499b6baabd61cd1c4eed3f93cb2a9a6"
+      },
+      {
+        "path": "packages/agent/src/types.ts",
+        "sha": "24bdd7531caf7035653255acab9c04e0ef5f485f"
+      },
+      {
+        "path": "packages/agent/src/stream-fn.ts",
+        "sha": "337d16b368623b5981499bdf5947a21e28837b66"
+      }
+    ]
+  },
+  "scope": "Five native-executed probes, LIMITED observable projection; no full-fidelity certification",
+  "native_runs_per_case": 2,
+  "network": "blocked before framework import",
+  "source_blob_verification": "performed before every native run",
+  "qualification": {
+    "original_projection_repeated": true,
+    "comparator_negative_controls": 5,
+    "adapter_semantic_mutation_suite": "not_run",
+    "reproduction_mutation_suite": "not_run"
+  },
+  "acceptance": {
+    "passed": false,
+    "reasons": [
+      "observed_original_reproduction_differences",
+      "mandatory_observation_dimensions_incomplete",
+      "semantic_mutation_qualification_not_run"
+    ]
+  },
+  "environment": {
+    "python": "3.11.9",
+    "node": "v24.14.0",
+    "native_dependency_lock_sha256": "b6910977c475aa7f2de971b995796fe181b2dca3e1e399fd8b2b88fbe21c0c58"
+  },
+  "required_but_not_yet_compared": [
+    "full native model input incl. system/tool declarations and metadata",
+    "all native lifecycle events",
+    "hook contexts and decisions",
+    "stream protocol and options",
+    "complete agent state/queues",
+    "cancellation/concurrency schedules"
+  ],
+  "cases": [
+    {
+      "name": "plain_answer",
+      "comparisons": {
+        "python": {
+          "status": "partial_match",
+          "differences": {}
+        },
+        "typescript": {
+          "status": "partial_match",
+          "differences": {}
+        }
+      },
+      "original": {
+        "name": "plain_answer",
+        "projection": {
+          "request_count": 1,
+          "request_user_messages": [
+            [
+              "task"
+            ]
+          ],
+          "effects": [],
+          "tool_result_messages": [],
+          "final_user_messages": [
+            "task"
+          ]
+        },
+        "raw": {
+          "requests": [
+            {
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "task"
+                    }
+                  ],
+                  "timestamp": 1794121396924
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": "agent_start"
+            },
+            {
+              "type": "turn_start"
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "task"
+                  }
+                ],
+                "timestamp": 1794121396924
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "task"
+                  }
+                ],
+                "timestamp": 1794121396924
+              }
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "done"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "done"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "turn_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "done"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              },
+              "toolResults": []
+            },
+            {
+              "type": "agent_end",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "task"
+                    }
+                  ],
+                  "timestamp": 1794121396924
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "done"
+                    }
+                  ],
+                  "api": "openai-responses",
+                  "provider": "openai",
+                  "model": "scripted",
+                  "usage": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 0,
+                    "cost": {
+                      "input": 0,
+                      "output": 0,
+                      "cacheRead": 0,
+                      "cacheWrite": 0,
+                      "total": 0
+                    }
+                  },
+                  "stopReason": "stop",
+                  "timestamp": 0,
+                  "thinkingLevel": "off"
+                }
+              ]
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "task"
+                }
+              ],
+              "timestamp": 1794121396924
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "done"
+                }
+              ],
+              "api": "openai-responses",
+              "provider": "openai",
+              "model": "scripted",
+              "usage": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "totalTokens": 0,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "stop",
+              "timestamp": 0,
+              "thinkingLevel": "off"
+            }
+          ],
+          "hookDecisions": [],
+          "has_queued_messages": false,
+          "next_queued_messages": []
+        }
+      },
+      "python": {
+        "name": "plain_answer",
+        "projection": {
+          "request_count": 1,
+          "request_user_messages": [
+            [
+              "task"
+            ]
+          ],
+          "effects": [],
+          "tool_result_messages": [],
+          "final_user_messages": [
+            "task"
+          ]
+        },
+        "raw": {
+          "reason": "completed",
+          "messages": [
+            {
+              "role": "user",
+              "content": "task"
+            },
+            {
+              "role": "assistant",
+              "content": "done",
+              "turn": {
+                "text": "done"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "run.start"
+            },
+            {
+              "type": "turn.start",
+              "turn": 1
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 1
+            },
+            {
+              "type": "turn.end",
+              "turn": 1
+            },
+            {
+              "type": "run.end",
+              "reason": "completed"
+            }
+          ],
+          "effects": [],
+          "files": {},
+          "memory": {},
+          "requests": [
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "typescript": {
+        "name": "plain_answer",
+        "projection": {
+          "request_count": 1,
+          "request_user_messages": [
+            [
+              "task"
+            ]
+          ],
+          "effects": [],
+          "tool_result_messages": [],
+          "final_user_messages": [
+            "task"
+          ]
+        },
+        "raw": {
+          "reason": "completed",
+          "messages": [
+            {
+              "role": "user",
+              "content": "task"
+            },
+            {
+              "role": "assistant",
+              "content": "done",
+              "turn": {
+                "text": "done"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "run.start"
+            },
+            {
+              "type": "turn.start",
+              "turn": 1
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 1
+            },
+            {
+              "type": "turn.end",
+              "turn": 1
+            },
+            {
+              "type": "run.end",
+              "reason": "completed"
+            }
+          ],
+          "effects": [],
+          "files": {},
+          "memory": {},
+          "requests": [
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "default_steering_admission",
+      "comparisons": {
+        "python": {
+          "status": "different",
+          "differences": {
+            "request_count": {
+              "original": 2,
+              "reproduction": 1
+            },
+            "request_user_messages": {
+              "original": [
+                [
+                  "task",
+                  "steer-1"
+                ],
+                [
+                  "task",
+                  "steer-1",
+                  "steer-2"
+                ]
+              ],
+              "reproduction": [
+                [
+                  "task",
+                  "steer-1",
+                  "steer-2"
+                ]
+              ]
+            }
+          }
+        },
+        "typescript": {
+          "status": "different",
+          "differences": {
+            "request_count": {
+              "original": 2,
+              "reproduction": 1
+            },
+            "request_user_messages": {
+              "original": [
+                [
+                  "task",
+                  "steer-1"
+                ],
+                [
+                  "task",
+                  "steer-1",
+                  "steer-2"
+                ]
+              ],
+              "reproduction": [
+                [
+                  "task",
+                  "steer-1",
+                  "steer-2"
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "original": {
+        "name": "default_steering_admission",
+        "projection": {
+          "request_count": 2,
+          "request_user_messages": [
+            [
+              "task",
+              "steer-1"
+            ],
+            [
+              "task",
+              "steer-1",
+              "steer-2"
+            ]
+          ],
+          "effects": [],
+          "tool_result_messages": [],
+          "final_user_messages": [
+            "task",
+            "steer-1",
+            "steer-2"
+          ]
+        },
+        "raw": {
+          "requests": [
+            {
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "task"
+                    }
+                  ],
+                  "timestamp": 1794121396930
+                },
+                {
+                  "role": "user",
+                  "content": "steer-1",
+                  "timestamp": 0
+                }
+              ]
+            },
+            {
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "task"
+                    }
+                  ],
+                  "timestamp": 1794121396930
+                },
+                {
+                  "role": "user",
+                  "content": "steer-1",
+                  "timestamp": 0
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "first"
+                    }
+                  ],
+                  "api": "openai-responses",
+                  "provider": "openai",
+                  "model": "scripted",
+                  "usage": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 0,
+                    "cost": {
+                      "input": 0,
+                      "output": 0,
+                      "cacheRead": 0,
+                      "cacheWrite": 0,
+                      "total": 0
+                    }
+                  },
+                  "stopReason": "stop",
+                  "timestamp": 0,
+                  "thinkingLevel": "off"
+                },
+                {
+                  "role": "user",
+                  "content": "steer-2",
+                  "timestamp": 0
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": "agent_start"
+            },
+            {
+              "type": "turn_start"
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "task"
+                  }
+                ],
+                "timestamp": 1794121396930
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "task"
+                  }
+                ],
+                "timestamp": 1794121396930
+              }
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "user",
+                "content": "steer-1",
+                "timestamp": 0
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "user",
+                "content": "steer-1",
+                "timestamp": 0
+              }
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "first"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "first"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "turn_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "first"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              },
+              "toolResults": []
+            },
+            {
+              "type": "turn_start"
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "user",
+                "content": "steer-2",
+                "timestamp": 0
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "user",
+                "content": "steer-2",
+                "timestamp": 0
+              }
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "second"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "second"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "turn_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "second"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              },
+              "toolResults": []
+            },
+            {
+              "type": "agent_end",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "task"
+                    }
+                  ],
+                  "timestamp": 1794121396930
+                },
+                {
+                  "role": "user",
+                  "content": "steer-1",
+                  "timestamp": 0
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "first"
+                    }
+                  ],
+                  "api": "openai-responses",
+                  "provider": "openai",
+                  "model": "scripted",
+                  "usage": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 0,
+                    "cost": {
+                      "input": 0,
+                      "output": 0,
+                      "cacheRead": 0,
+                      "cacheWrite": 0,
+                      "total": 0
+                    }
+                  },
+                  "stopReason": "stop",
+                  "timestamp": 0,
+                  "thinkingLevel": "off"
+                },
+                {
+                  "role": "user",
+                  "content": "steer-2",
+                  "timestamp": 0
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "second"
+                    }
+                  ],
+                  "api": "openai-responses",
+                  "provider": "openai",
+                  "model": "scripted",
+                  "usage": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 0,
+                    "cost": {
+                      "input": 0,
+                      "output": 0,
+                      "cacheRead": 0,
+                      "cacheWrite": 0,
+                      "total": 0
+                    }
+                  },
+                  "stopReason": "stop",
+                  "timestamp": 0,
+                  "thinkingLevel": "off"
+                }
+              ]
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "task"
+                }
+              ],
+              "timestamp": 1794121396930
+            },
+            {
+              "role": "user",
+              "content": "steer-1",
+              "timestamp": 0
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "first"
+                }
+              ],
+              "api": "openai-responses",
+              "provider": "openai",
+              "model": "scripted",
+              "usage": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "totalTokens": 0,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "stop",
+              "timestamp": 0,
+              "thinkingLevel": "off"
+            },
+            {
+              "role": "user",
+              "content": "steer-2",
+              "timestamp": 0
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "second"
+                }
+              ],
+              "api": "openai-responses",
+              "provider": "openai",
+              "model": "scripted",
+              "usage": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "totalTokens": 0,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "stop",
+              "timestamp": 0,
+              "thinkingLevel": "off"
+            }
+          ],
+          "hookDecisions": [],
+          "has_queued_messages": false,
+          "next_queued_messages": []
+        }
+      },
+      "python": {
+        "name": "default_steering_admission",
+        "projection": {
+          "request_count": 1,
+          "request_user_messages": [
+            [
+              "task",
+              "steer-1",
+              "steer-2"
+            ]
+          ],
+          "effects": [],
+          "tool_result_messages": [],
+          "final_user_messages": [
+            "task",
+            "steer-1",
+            "steer-2"
+          ]
+        },
+        "raw": {
+          "reason": "completed",
+          "messages": [
+            {
+              "role": "user",
+              "content": "task"
+            },
+            {
+              "role": "user",
+              "content": "steer-1"
+            },
+            {
+              "role": "user",
+              "content": "steer-2"
+            },
+            {
+              "role": "assistant",
+              "content": "first",
+              "turn": {
+                "text": "first"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "run.start"
+            },
+            {
+              "type": "steering",
+              "text": "steer-1"
+            },
+            {
+              "type": "steering",
+              "text": "steer-2"
+            },
+            {
+              "type": "turn.start",
+              "turn": 1
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 1
+            },
+            {
+              "type": "turn.end",
+              "turn": 1
+            },
+            {
+              "type": "run.end",
+              "reason": "completed"
+            }
+          ],
+          "effects": [],
+          "files": {},
+          "memory": {},
+          "requests": [
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                },
+                {
+                  "role": "user",
+                  "content": "steer-1"
+                },
+                {
+                  "role": "user",
+                  "content": "steer-2"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "typescript": {
+        "name": "default_steering_admission",
+        "projection": {
+          "request_count": 1,
+          "request_user_messages": [
+            [
+              "task",
+              "steer-1",
+              "steer-2"
+            ]
+          ],
+          "effects": [],
+          "tool_result_messages": [],
+          "final_user_messages": [
+            "task",
+            "steer-1",
+            "steer-2"
+          ]
+        },
+        "raw": {
+          "reason": "completed",
+          "messages": [
+            {
+              "role": "user",
+              "content": "task"
+            },
+            {
+              "role": "user",
+              "content": "steer-1"
+            },
+            {
+              "role": "user",
+              "content": "steer-2"
+            },
+            {
+              "role": "assistant",
+              "content": "first",
+              "turn": {
+                "text": "first"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "run.start"
+            },
+            {
+              "type": "steering",
+              "text": "steer-1"
+            },
+            {
+              "type": "steering",
+              "text": "steer-2"
+            },
+            {
+              "type": "turn.start",
+              "turn": 1
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 1
+            },
+            {
+              "type": "turn.end",
+              "turn": 1
+            },
+            {
+              "type": "run.end",
+              "reason": "completed"
+            }
+          ],
+          "effects": [],
+          "files": {},
+          "memory": {},
+          "requests": [
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                },
+                {
+                  "role": "user",
+                  "content": "steer-1"
+                },
+                {
+                  "role": "user",
+                  "content": "steer-2"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "followup_all_mode",
+      "comparisons": {
+        "python": {
+          "status": "different",
+          "differences": {
+            "request_count": {
+              "original": 2,
+              "reproduction": 3
+            },
+            "request_user_messages": {
+              "original": [
+                [
+                  "task"
+                ],
+                [
+                  "task",
+                  "follow-1",
+                  "follow-2"
+                ]
+              ],
+              "reproduction": [
+                [
+                  "task"
+                ],
+                [
+                  "task",
+                  "follow-1"
+                ],
+                [
+                  "task",
+                  "follow-1",
+                  "follow-2"
+                ]
+              ]
+            }
+          }
+        },
+        "typescript": {
+          "status": "different",
+          "differences": {
+            "request_count": {
+              "original": 2,
+              "reproduction": 3
+            },
+            "request_user_messages": {
+              "original": [
+                [
+                  "task"
+                ],
+                [
+                  "task",
+                  "follow-1",
+                  "follow-2"
+                ]
+              ],
+              "reproduction": [
+                [
+                  "task"
+                ],
+                [
+                  "task",
+                  "follow-1"
+                ],
+                [
+                  "task",
+                  "follow-1",
+                  "follow-2"
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "original": {
+        "name": "followup_all_mode",
+        "projection": {
+          "request_count": 2,
+          "request_user_messages": [
+            [
+              "task"
+            ],
+            [
+              "task",
+              "follow-1",
+              "follow-2"
+            ]
+          ],
+          "effects": [],
+          "tool_result_messages": [],
+          "final_user_messages": [
+            "task",
+            "follow-1",
+            "follow-2"
+          ]
+        },
+        "raw": {
+          "requests": [
+            {
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "task"
+                    }
+                  ],
+                  "timestamp": 1794121396930
+                }
+              ]
+            },
+            {
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "task"
+                    }
+                  ],
+                  "timestamp": 1794121396930
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "first"
+                    }
+                  ],
+                  "api": "openai-responses",
+                  "provider": "openai",
+                  "model": "scripted",
+                  "usage": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 0,
+                    "cost": {
+                      "input": 0,
+                      "output": 0,
+                      "cacheRead": 0,
+                      "cacheWrite": 0,
+                      "total": 0
+                    }
+                  },
+                  "stopReason": "stop",
+                  "timestamp": 0,
+                  "thinkingLevel": "off"
+                },
+                {
+                  "role": "user",
+                  "content": "follow-1",
+                  "timestamp": 0
+                },
+                {
+                  "role": "user",
+                  "content": "follow-2",
+                  "timestamp": 0
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": "agent_start"
+            },
+            {
+              "type": "turn_start"
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "task"
+                  }
+                ],
+                "timestamp": 1794121396930
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "task"
+                  }
+                ],
+                "timestamp": 1794121396930
+              }
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "first"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "first"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "turn_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "first"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              },
+              "toolResults": []
+            },
+            {
+              "type": "turn_start"
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "user",
+                "content": "follow-1",
+                "timestamp": 0
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "user",
+                "content": "follow-1",
+                "timestamp": 0
+              }
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "user",
+                "content": "follow-2",
+                "timestamp": 0
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "user",
+                "content": "follow-2",
+                "timestamp": 0
+              }
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "second"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "second"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "turn_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "second"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              },
+              "toolResults": []
+            },
+            {
+              "type": "agent_end",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "task"
+                    }
+                  ],
+                  "timestamp": 1794121396930
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "first"
+                    }
+                  ],
+                  "api": "openai-responses",
+                  "provider": "openai",
+                  "model": "scripted",
+                  "usage": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 0,
+                    "cost": {
+                      "input": 0,
+                      "output": 0,
+                      "cacheRead": 0,
+                      "cacheWrite": 0,
+                      "total": 0
+                    }
+                  },
+                  "stopReason": "stop",
+                  "timestamp": 0,
+                  "thinkingLevel": "off"
+                },
+                {
+                  "role": "user",
+                  "content": "follow-1",
+                  "timestamp": 0
+                },
+                {
+                  "role": "user",
+                  "content": "follow-2",
+                  "timestamp": 0
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "second"
+                    }
+                  ],
+                  "api": "openai-responses",
+                  "provider": "openai",
+                  "model": "scripted",
+                  "usage": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 0,
+                    "cost": {
+                      "input": 0,
+                      "output": 0,
+                      "cacheRead": 0,
+                      "cacheWrite": 0,
+                      "total": 0
+                    }
+                  },
+                  "stopReason": "stop",
+                  "timestamp": 0,
+                  "thinkingLevel": "off"
+                }
+              ]
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "task"
+                }
+              ],
+              "timestamp": 1794121396930
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "first"
+                }
+              ],
+              "api": "openai-responses",
+              "provider": "openai",
+              "model": "scripted",
+              "usage": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "totalTokens": 0,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "stop",
+              "timestamp": 0,
+              "thinkingLevel": "off"
+            },
+            {
+              "role": "user",
+              "content": "follow-1",
+              "timestamp": 0
+            },
+            {
+              "role": "user",
+              "content": "follow-2",
+              "timestamp": 0
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "second"
+                }
+              ],
+              "api": "openai-responses",
+              "provider": "openai",
+              "model": "scripted",
+              "usage": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "totalTokens": 0,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "stop",
+              "timestamp": 0,
+              "thinkingLevel": "off"
+            }
+          ],
+          "hookDecisions": [],
+          "has_queued_messages": false,
+          "next_queued_messages": []
+        }
+      },
+      "python": {
+        "name": "followup_all_mode",
+        "projection": {
+          "request_count": 3,
+          "request_user_messages": [
+            [
+              "task"
+            ],
+            [
+              "task",
+              "follow-1"
+            ],
+            [
+              "task",
+              "follow-1",
+              "follow-2"
+            ]
+          ],
+          "effects": [],
+          "tool_result_messages": [],
+          "final_user_messages": [
+            "task",
+            "follow-1",
+            "follow-2"
+          ]
+        },
+        "raw": {
+          "reason": "completed",
+          "messages": [
+            {
+              "role": "user",
+              "content": "task"
+            },
+            {
+              "role": "assistant",
+              "content": "first",
+              "turn": {
+                "text": "first"
+              }
+            },
+            {
+              "role": "user",
+              "content": "follow-1"
+            },
+            {
+              "role": "assistant",
+              "content": "second",
+              "turn": {
+                "text": "second"
+              }
+            },
+            {
+              "role": "user",
+              "content": "follow-2"
+            },
+            {
+              "role": "assistant",
+              "content": "third",
+              "turn": {
+                "text": "third"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "run.start"
+            },
+            {
+              "type": "turn.start",
+              "turn": 1
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 1
+            },
+            {
+              "type": "turn.end",
+              "turn": 1
+            },
+            {
+              "type": "follow_up",
+              "text": "follow-1"
+            },
+            {
+              "type": "turn.start",
+              "turn": 2
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 2
+            },
+            {
+              "type": "turn.end",
+              "turn": 2
+            },
+            {
+              "type": "follow_up",
+              "text": "follow-2"
+            },
+            {
+              "type": "turn.start",
+              "turn": 3
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 3
+            },
+            {
+              "type": "turn.end",
+              "turn": 3
+            },
+            {
+              "type": "run.end",
+              "reason": "completed"
+            }
+          ],
+          "effects": [],
+          "files": {},
+          "memory": {},
+          "requests": [
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                }
+              ]
+            },
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                },
+                {
+                  "role": "assistant",
+                  "content": "first",
+                  "turn": {
+                    "text": "first"
+                  }
+                },
+                {
+                  "role": "user",
+                  "content": "follow-1"
+                }
+              ]
+            },
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                },
+                {
+                  "role": "assistant",
+                  "content": "first",
+                  "turn": {
+                    "text": "first"
+                  }
+                },
+                {
+                  "role": "user",
+                  "content": "follow-1"
+                },
+                {
+                  "role": "assistant",
+                  "content": "second",
+                  "turn": {
+                    "text": "second"
+                  }
+                },
+                {
+                  "role": "user",
+                  "content": "follow-2"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "typescript": {
+        "name": "followup_all_mode",
+        "projection": {
+          "request_count": 3,
+          "request_user_messages": [
+            [
+              "task"
+            ],
+            [
+              "task",
+              "follow-1"
+            ],
+            [
+              "task",
+              "follow-1",
+              "follow-2"
+            ]
+          ],
+          "effects": [],
+          "tool_result_messages": [],
+          "final_user_messages": [
+            "task",
+            "follow-1",
+            "follow-2"
+          ]
+        },
+        "raw": {
+          "reason": "completed",
+          "messages": [
+            {
+              "role": "user",
+              "content": "task"
+            },
+            {
+              "role": "assistant",
+              "content": "first",
+              "turn": {
+                "text": "first"
+              }
+            },
+            {
+              "role": "user",
+              "content": "follow-1"
+            },
+            {
+              "role": "assistant",
+              "content": "second",
+              "turn": {
+                "text": "second"
+              }
+            },
+            {
+              "role": "user",
+              "content": "follow-2"
+            },
+            {
+              "role": "assistant",
+              "content": "third",
+              "turn": {
+                "text": "third"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "run.start"
+            },
+            {
+              "type": "turn.start",
+              "turn": 1
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 1
+            },
+            {
+              "type": "turn.end",
+              "turn": 1
+            },
+            {
+              "type": "follow_up",
+              "text": "follow-1"
+            },
+            {
+              "type": "turn.start",
+              "turn": 2
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 2
+            },
+            {
+              "type": "turn.end",
+              "turn": 2
+            },
+            {
+              "type": "follow_up",
+              "text": "follow-2"
+            },
+            {
+              "type": "turn.start",
+              "turn": 3
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 3
+            },
+            {
+              "type": "turn.end",
+              "turn": 3
+            },
+            {
+              "type": "run.end",
+              "reason": "completed"
+            }
+          ],
+          "effects": [],
+          "files": {},
+          "memory": {},
+          "requests": [
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                }
+              ]
+            },
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                },
+                {
+                  "role": "assistant",
+                  "content": "first",
+                  "turn": {
+                    "text": "first"
+                  }
+                },
+                {
+                  "role": "user",
+                  "content": "follow-1"
+                }
+              ]
+            },
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                },
+                {
+                  "role": "assistant",
+                  "content": "first",
+                  "turn": {
+                    "text": "first"
+                  }
+                },
+                {
+                  "role": "user",
+                  "content": "follow-1"
+                },
+                {
+                  "role": "assistant",
+                  "content": "second",
+                  "turn": {
+                    "text": "second"
+                  }
+                },
+                {
+                  "role": "user",
+                  "content": "follow-2"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "finish_turn_continue",
+      "comparisons": {
+        "python": {
+          "status": "different",
+          "differences": {
+            "request_count": {
+              "original": 2,
+              "reproduction": 1
+            },
+            "request_user_messages": {
+              "original": [
+                [
+                  "task"
+                ],
+                [
+                  "task"
+                ]
+              ],
+              "reproduction": [
+                [
+                  "task"
+                ]
+              ]
+            }
+          }
+        },
+        "typescript": {
+          "status": "different",
+          "differences": {
+            "request_count": {
+              "original": 2,
+              "reproduction": 1
+            },
+            "request_user_messages": {
+              "original": [
+                [
+                  "task"
+                ],
+                [
+                  "task"
+                ]
+              ],
+              "reproduction": [
+                [
+                  "task"
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "original": {
+        "name": "finish_turn_continue",
+        "projection": {
+          "request_count": 2,
+          "request_user_messages": [
+            [
+              "task"
+            ],
+            [
+              "task"
+            ]
+          ],
+          "effects": [],
+          "tool_result_messages": [],
+          "final_user_messages": [
+            "task"
+          ]
+        },
+        "raw": {
+          "requests": [
+            {
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "task"
+                    }
+                  ],
+                  "timestamp": 1794121396931
+                }
+              ]
+            },
+            {
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "task"
+                    }
+                  ],
+                  "timestamp": 1794121396931
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "first"
+                    }
+                  ],
+                  "api": "openai-responses",
+                  "provider": "openai",
+                  "model": "scripted",
+                  "usage": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 0,
+                    "cost": {
+                      "input": 0,
+                      "output": 0,
+                      "cacheRead": 0,
+                      "cacheWrite": 0,
+                      "total": 0
+                    }
+                  },
+                  "stopReason": "stop",
+                  "timestamp": 0,
+                  "thinkingLevel": "off"
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": "agent_start"
+            },
+            {
+              "type": "turn_start"
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "task"
+                  }
+                ],
+                "timestamp": 1794121396931
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "task"
+                  }
+                ],
+                "timestamp": 1794121396931
+              }
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "first"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "first"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "turn_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "first"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              },
+              "toolResults": []
+            },
+            {
+              "type": "turn_start"
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "second"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "second"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "turn_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "second"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              },
+              "toolResults": []
+            },
+            {
+              "type": "agent_end",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "task"
+                    }
+                  ],
+                  "timestamp": 1794121396931
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "first"
+                    }
+                  ],
+                  "api": "openai-responses",
+                  "provider": "openai",
+                  "model": "scripted",
+                  "usage": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 0,
+                    "cost": {
+                      "input": 0,
+                      "output": 0,
+                      "cacheRead": 0,
+                      "cacheWrite": 0,
+                      "total": 0
+                    }
+                  },
+                  "stopReason": "stop",
+                  "timestamp": 0,
+                  "thinkingLevel": "off"
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "second"
+                    }
+                  ],
+                  "api": "openai-responses",
+                  "provider": "openai",
+                  "model": "scripted",
+                  "usage": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 0,
+                    "cost": {
+                      "input": 0,
+                      "output": 0,
+                      "cacheRead": 0,
+                      "cacheWrite": 0,
+                      "total": 0
+                    }
+                  },
+                  "stopReason": "stop",
+                  "timestamp": 0,
+                  "thinkingLevel": "off"
+                }
+              ]
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "task"
+                }
+              ],
+              "timestamp": 1794121396931
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "first"
+                }
+              ],
+              "api": "openai-responses",
+              "provider": "openai",
+              "model": "scripted",
+              "usage": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "totalTokens": 0,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "stop",
+              "timestamp": 0,
+              "thinkingLevel": "off"
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "second"
+                }
+              ],
+              "api": "openai-responses",
+              "provider": "openai",
+              "model": "scripted",
+              "usage": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "totalTokens": 0,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "stop",
+              "timestamp": 0,
+              "thinkingLevel": "off"
+            }
+          ],
+          "hookDecisions": [
+            {
+              "action": "continue"
+            },
+            null
+          ],
+          "has_queued_messages": false,
+          "next_queued_messages": []
+        }
+      },
+      "python": {
+        "name": "finish_turn_continue",
+        "projection": {
+          "request_count": 1,
+          "request_user_messages": [
+            [
+              "task"
+            ]
+          ],
+          "effects": [],
+          "tool_result_messages": [],
+          "final_user_messages": [
+            "task"
+          ]
+        },
+        "raw": {
+          "reason": "completed",
+          "messages": [
+            {
+              "role": "user",
+              "content": "task"
+            },
+            {
+              "role": "assistant",
+              "content": "first",
+              "turn": {
+                "text": "first"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "run.start"
+            },
+            {
+              "type": "turn.start",
+              "turn": 1
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 1
+            },
+            {
+              "type": "turn.end",
+              "turn": 1
+            },
+            {
+              "type": "run.end",
+              "reason": "completed"
+            }
+          ],
+          "effects": [],
+          "files": {},
+          "memory": {},
+          "requests": [
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "typescript": {
+        "name": "finish_turn_continue",
+        "projection": {
+          "request_count": 1,
+          "request_user_messages": [
+            [
+              "task"
+            ]
+          ],
+          "effects": [],
+          "tool_result_messages": [],
+          "final_user_messages": [
+            "task"
+          ]
+        },
+        "raw": {
+          "reason": "completed",
+          "messages": [
+            {
+              "role": "user",
+              "content": "task"
+            },
+            {
+              "role": "assistant",
+              "content": "first",
+              "turn": {
+                "text": "first"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "run.start"
+            },
+            {
+              "type": "turn.start",
+              "turn": 1
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 1
+            },
+            {
+              "type": "turn.end",
+              "turn": 1
+            },
+            {
+              "type": "run.end",
+              "reason": "completed"
+            }
+          ],
+          "effects": [],
+          "files": {},
+          "memory": {},
+          "requests": [
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "truncated_tool_payload",
+      "comparisons": {
+        "python": {
+          "status": "different",
+          "differences": {
+            "tool_result_messages": {
+              "original": [
+                {
+                  "id": "a",
+                  "text": "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments.",
+                  "error": true
+                }
+              ],
+              "reproduction": [
+                {
+                  "id": "a",
+                  "text": "TRUNCATED_ARGUMENTS",
+                  "error": true
+                }
+              ]
+            }
+          }
+        },
+        "typescript": {
+          "status": "different",
+          "differences": {
+            "tool_result_messages": {
+              "original": [
+                {
+                  "id": "a",
+                  "text": "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments.",
+                  "error": true
+                }
+              ],
+              "reproduction": [
+                {
+                  "id": "a",
+                  "text": "TRUNCATED_ARGUMENTS",
+                  "error": true
+                }
+              ]
+            }
+          }
+        }
+      },
+      "original": {
+        "name": "truncated_tool_payload",
+        "projection": {
+          "request_count": 2,
+          "request_user_messages": [
+            [
+              "task"
+            ],
+            [
+              "task"
+            ]
+          ],
+          "effects": [],
+          "tool_result_messages": [
+            {
+              "id": "a",
+              "text": "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments.",
+              "error": true
+            }
+          ],
+          "final_user_messages": [
+            "task"
+          ]
+        },
+        "raw": {
+          "requests": [
+            {
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "",
+                  "toolsAdded": [
+                    {
+                      "name": "echo",
+                      "description": "Echo text",
+                      "parameters": {
+                        "type": "object",
+                        "properties": {
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  ],
+                  "timestamp": 0
+                },
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "task"
+                    }
+                  ],
+                  "timestamp": 1794121396932
+                }
+              ]
+            },
+            {
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "",
+                  "toolsAdded": [
+                    {
+                      "name": "echo",
+                      "description": "Echo text",
+                      "parameters": {
+                        "type": "object",
+                        "properties": {
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  ],
+                  "timestamp": 0
+                },
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "task"
+                    }
+                  ],
+                  "timestamp": 1794121396932
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "toolCall",
+                      "id": "a",
+                      "name": "echo",
+                      "arguments": {
+                        "text": "partial"
+                      }
+                    }
+                  ],
+                  "api": "openai-responses",
+                  "provider": "openai",
+                  "model": "scripted",
+                  "usage": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 0,
+                    "cost": {
+                      "input": 0,
+                      "output": 0,
+                      "cacheRead": 0,
+                      "cacheWrite": 0,
+                      "total": 0
+                    }
+                  },
+                  "stopReason": "length",
+                  "timestamp": 0,
+                  "thinkingLevel": "off"
+                },
+                {
+                  "role": "toolResult",
+                  "toolCallId": "a",
+                  "toolName": "echo",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments."
+                    }
+                  ],
+                  "details": {},
+                  "isError": true,
+                  "timestamp": 1794121396934
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": "agent_start"
+            },
+            {
+              "type": "turn_start"
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "task"
+                  }
+                ],
+                "timestamp": 1794121396932
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "task"
+                  }
+                ],
+                "timestamp": 1794121396932
+              }
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "toolCall",
+                    "id": "a",
+                    "name": "echo",
+                    "arguments": {
+                      "text": "partial"
+                    }
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "length",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "toolCall",
+                    "id": "a",
+                    "name": "echo",
+                    "arguments": {
+                      "text": "partial"
+                    }
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "length",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "tool_execution_start",
+              "toolCallId": "a",
+              "toolName": "echo",
+              "args": {
+                "text": "partial"
+              }
+            },
+            {
+              "type": "tool_execution_end",
+              "toolCallId": "a",
+              "toolName": "echo",
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments."
+                  }
+                ],
+                "details": {}
+              },
+              "isError": true
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "toolResult",
+                "toolCallId": "a",
+                "toolName": "echo",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments."
+                  }
+                ],
+                "details": {},
+                "isError": true,
+                "timestamp": 1794121396934
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "toolResult",
+                "toolCallId": "a",
+                "toolName": "echo",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments."
+                  }
+                ],
+                "details": {},
+                "isError": true,
+                "timestamp": 1794121396934
+              }
+            },
+            {
+              "type": "turn_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "toolCall",
+                    "id": "a",
+                    "name": "echo",
+                    "arguments": {
+                      "text": "partial"
+                    }
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "length",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              },
+              "toolResults": [
+                {
+                  "role": "toolResult",
+                  "toolCallId": "a",
+                  "toolName": "echo",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments."
+                    }
+                  ],
+                  "details": {},
+                  "isError": true,
+                  "timestamp": 1794121396934
+                }
+              ]
+            },
+            {
+              "type": "turn_start"
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "recovered"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "recovered"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "turn_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "recovered"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              },
+              "toolResults": []
+            },
+            {
+              "type": "agent_end",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "task"
+                    }
+                  ],
+                  "timestamp": 1794121396932
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "toolCall",
+                      "id": "a",
+                      "name": "echo",
+                      "arguments": {
+                        "text": "partial"
+                      }
+                    }
+                  ],
+                  "api": "openai-responses",
+                  "provider": "openai",
+                  "model": "scripted",
+                  "usage": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 0,
+                    "cost": {
+                      "input": 0,
+                      "output": 0,
+                      "cacheRead": 0,
+                      "cacheWrite": 0,
+                      "total": 0
+                    }
+                  },
+                  "stopReason": "length",
+                  "timestamp": 0,
+                  "thinkingLevel": "off"
+                },
+                {
+                  "role": "toolResult",
+                  "toolCallId": "a",
+                  "toolName": "echo",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments."
+                    }
+                  ],
+                  "details": {},
+                  "isError": true,
+                  "timestamp": 1794121396934
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "recovered"
+                    }
+                  ],
+                  "api": "openai-responses",
+                  "provider": "openai",
+                  "model": "scripted",
+                  "usage": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 0,
+                    "cost": {
+                      "input": 0,
+                      "output": 0,
+                      "cacheRead": 0,
+                      "cacheWrite": 0,
+                      "total": 0
+                    }
+                  },
+                  "stopReason": "stop",
+                  "timestamp": 0,
+                  "thinkingLevel": "off"
+                }
+              ]
+            }
+          ],
+          "messages": [
+            {
+              "role": "system",
+              "content": "",
+              "toolsAdded": [
+                {
+                  "name": "echo",
+                  "description": "Echo text",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "text"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              ],
+              "timestamp": 0
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "task"
+                }
+              ],
+              "timestamp": 1794121396932
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "toolCall",
+                  "id": "a",
+                  "name": "echo",
+                  "arguments": {
+                    "text": "partial"
+                  }
+                }
+              ],
+              "api": "openai-responses",
+              "provider": "openai",
+              "model": "scripted",
+              "usage": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "totalTokens": 0,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "length",
+              "timestamp": 0,
+              "thinkingLevel": "off"
+            },
+            {
+              "role": "toolResult",
+              "toolCallId": "a",
+              "toolName": "echo",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments."
+                }
+              ],
+              "details": {},
+              "isError": true,
+              "timestamp": 1794121396934
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "recovered"
+                }
+              ],
+              "api": "openai-responses",
+              "provider": "openai",
+              "model": "scripted",
+              "usage": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "totalTokens": 0,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "stop",
+              "timestamp": 0,
+              "thinkingLevel": "off"
+            }
+          ],
+          "hookDecisions": [],
+          "has_queued_messages": false,
+          "next_queued_messages": []
+        }
+      },
+      "python": {
+        "name": "truncated_tool_payload",
+        "projection": {
+          "request_count": 2,
+          "request_user_messages": [
+            [
+              "task"
+            ],
+            [
+              "task"
+            ]
+          ],
+          "effects": [],
+          "tool_result_messages": [
+            {
+              "id": "a",
+              "text": "TRUNCATED_ARGUMENTS",
+              "error": true
+            }
+          ],
+          "final_user_messages": [
+            "task"
+          ]
+        },
+        "raw": {
+          "reason": "completed",
+          "messages": [
+            {
+              "role": "user",
+              "content": "task"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "stop": "length",
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "echo",
+                    "args": {
+                      "text": "partial"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "TRUNCATED_ARGUMENTS",
+              "id": "a",
+              "error": true
+            },
+            {
+              "role": "assistant",
+              "content": "recovered",
+              "turn": {
+                "text": "recovered"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "run.start"
+            },
+            {
+              "type": "turn.start",
+              "turn": 1
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "tool.skipped",
+              "id": "a"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 1
+            },
+            {
+              "type": "turn.end",
+              "turn": 1
+            },
+            {
+              "type": "turn.start",
+              "turn": 2
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 2
+            },
+            {
+              "type": "turn.end",
+              "turn": 2
+            },
+            {
+              "type": "run.end",
+              "reason": "completed"
+            }
+          ],
+          "effects": [],
+          "files": {},
+          "memory": {},
+          "requests": [
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                }
+              ]
+            },
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                },
+                {
+                  "role": "assistant",
+                  "content": "",
+                  "turn": {
+                    "stop": "length",
+                    "calls": [
+                      {
+                        "id": "a",
+                        "name": "echo",
+                        "args": {
+                          "text": "partial"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "role": "tool",
+                  "content": "TRUNCATED_ARGUMENTS",
+                  "id": "a",
+                  "error": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "typescript": {
+        "name": "truncated_tool_payload",
+        "projection": {
+          "request_count": 2,
+          "request_user_messages": [
+            [
+              "task"
+            ],
+            [
+              "task"
+            ]
+          ],
+          "effects": [],
+          "tool_result_messages": [
+            {
+              "id": "a",
+              "text": "TRUNCATED_ARGUMENTS",
+              "error": true
+            }
+          ],
+          "final_user_messages": [
+            "task"
+          ]
+        },
+        "raw": {
+          "reason": "completed",
+          "messages": [
+            {
+              "role": "user",
+              "content": "task"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "stop": "length",
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "echo",
+                    "args": {
+                      "text": "partial"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "TRUNCATED_ARGUMENTS",
+              "id": "a",
+              "error": true
+            },
+            {
+              "role": "assistant",
+              "content": "recovered",
+              "turn": {
+                "text": "recovered"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "run.start"
+            },
+            {
+              "type": "turn.start",
+              "turn": 1
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "tool.skipped",
+              "id": "a"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 1
+            },
+            {
+              "type": "turn.end",
+              "turn": 1
+            },
+            {
+              "type": "turn.start",
+              "turn": 2
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 2
+            },
+            {
+              "type": "turn.end",
+              "turn": 2
+            },
+            {
+              "type": "run.end",
+              "reason": "completed"
+            }
+          ],
+          "effects": [],
+          "files": {},
+          "memory": {},
+          "requests": [
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                }
+              ]
+            },
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                },
+                {
+                  "role": "assistant",
+                  "content": "",
+                  "turn": {
+                    "stop": "length",
+                    "calls": [
+                      {
+                        "id": "a",
+                        "name": "echo",
+                        "args": {
+                          "text": "partial"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "role": "tool",
+                  "content": "TRUNCATED_ARGUMENTS",
+                  "id": "a",
+                  "error": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

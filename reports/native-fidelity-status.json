@@ -1,0 +1,107 @@
+{
+  "required_targets": 20,
+  "matched_for_contract": 0,
+  "native_execution_targets": 1,
+  "targets": [
+    {
+      "id": "pi",
+      "status": "different",
+      "evidence": "native limited probes"
+    },
+    {
+      "id": "claude_code",
+      "status": "not_run",
+      "evidence": "official documentation only"
+    },
+    {
+      "id": "opencode",
+      "status": "not_run",
+      "evidence": "source review only"
+    },
+    {
+      "id": "codex",
+      "status": "not_run",
+      "evidence": "source review only"
+    },
+    {
+      "id": "gemini_cli",
+      "status": "not_run",
+      "evidence": "source review only"
+    },
+    {
+      "id": "aider",
+      "status": "not_run",
+      "evidence": "source review only"
+    },
+    {
+      "id": "mini_swe_agent",
+      "status": "not_run",
+      "evidence": "source review only"
+    },
+    {
+      "id": "openhands",
+      "status": "not_run",
+      "evidence": "source review only"
+    },
+    {
+      "id": "deepseek_harness",
+      "status": "not_run",
+      "evidence": "source review only"
+    },
+    {
+      "id": "smolagents",
+      "status": "not_run",
+      "evidence": "source review only"
+    },
+    {
+      "id": "pydantic_ai",
+      "status": "not_run",
+      "evidence": "source review only"
+    },
+    {
+      "id": "openai_agents",
+      "status": "not_run",
+      "evidence": "source review only"
+    },
+    {
+      "id": "letta",
+      "status": "not_run",
+      "evidence": "source review only"
+    },
+    {
+      "id": "rlm",
+      "status": "not_run",
+      "evidence": "source review only"
+    },
+    {
+      "id": "google_adk",
+      "status": "not_run",
+      "evidence": "source review only"
+    },
+    {
+      "id": "ag2",
+      "status": "not_run",
+      "evidence": "source review only"
+    },
+    {
+      "id": "metagpt",
+      "status": "not_run",
+      "evidence": "source review only"
+    },
+    {
+      "id": "langgraph",
+      "status": "not_run",
+      "evidence": "source review only"
+    },
+    {
+      "id": "llamaindex",
+      "status": "not_run",
+      "evidence": "source review only"
+    },
+    {
+      "id": "mastra",
+      "status": "not_run",
+      "evidence": "source review only"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-name: Verify offline loops
+name: Teaching regression (not native fidelity)
 on:
   push:
   pull_request:
