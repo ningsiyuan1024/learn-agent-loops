@@ -1,0 +1,107 @@
+# Twenty Agent Loops / 20 个 Agent Loop 双语言复现
+
+**同一个可检查的修复任务，经过 20 个 agent 执行切片。每项独立写成 Python 和 TypeScript，用无需大模型的 mock 检验状态、工具、队列和停止行为。**
+
+[![Offline verification](https://github.com/ningsiyuan1024/twenty-agent-loops/actions/workflows/verify.yml/badge.svg)](https://github.com/ningsiyuan1024/twenty-agent-loops/actions/workflows/verify.yml)
+
+19 个对象有固定源码 commit 与 Git blob hash；Claude Code 单独标为官方文档指导的行为参考。实现是选定机制的教学复现，完整产品移植与原生等价性不在当前结论中。
+
+## 先运行
+
+需要 Python 3.11+、Node.js 24+。运行示例无需安装第三方运行时包、配置 API key 或连接模型服务。
+
+```sh
+git clone https://github.com/ningsiyuan1024/twenty-agent-loops.git
+cd twenty-agent-loops
+python run.py pi --case repair
+node typescript/cli.ts pi --case repair
+
+# 所有对象处理同一个修复目标
+python run.py --all --case repair
+
+# 查看每个对象的实验
+python run.py --list
+```
+
+终端显示模型请求、工具开始/完成、队列输入和停止原因。`--json` 输出完整消息历史、请求快照、事件、副作用与结果。
+
+修复目标是把内存项目 calculator.json 的 subtract 改成 add，然后检查 2+3=5。模型按剧本回答，因此该任务验证 loop 的执行路径与工具检查，不表示模型自主推理能力。Aider 通过编辑加自动检查完成；CodeAgent/RLM 通过真实 fixture 代码动作完成，其他对象保留各自调度方式。
+
+## 一眼看到行为差异
+
+```sh
+python run.py pi --case queues
+node typescript/cli.ts gemini_cli --case first_detection_recovers_once
+node typescript/cli.ts langgraph --case mixed_direct_continues
+node typescript/cli.ts llamaindex --case mixed_direct_stops
+```
+
+最后两个实验输入相同的 direct/非 direct 混合工具批次：LangChain 教学版继续请求模型，LlamaIndex 教学版在收齐工具结果后直接结束。两个结论分别对照固定源码，并有独立预期；不是拿两个实现相等作为唯一标准。
+
+## 验证
+
+```sh
+python scripts/verify.py
+
+# 可选：安装固定开发工具，同时检查严格 TS 类型
+npm ci --ignore-scripts
+python scripts/verify.py
+```
+
+已记录的本地结果：**92 个显式场景 × 2 种语言 = 184 次场景执行；92 次完整轨迹对照；15 个 Python + 15 个 TS 并发/取消/恢复回归测试；严格 TS 类型检查通过。**
+
+通过清单：[verification.json](reports/verification.json)；完整修复轨迹：[repair-traces.json](reports/repair-traces.json)。CI 在 Windows 和 Ubuntu 上执行同一验证。上游原生套件、真实模型任务与原生差分对照目前未运行。
+
+## 20 个对象
+
+| 对标对象 | 本次研究机制 | 实现与逐项对照 | 场景/语言 |
+|---|---|---|---:|
+| pi agent core | 内外层循环、动态 steering/follow-up 队列、并行工具完成与消息保存顺序、截断、结束边界、顺序覆盖和边界取消 | [逐项对照](docs/loops/pi.md) | 8 |
+| Claude Code behavioral reference | 公开文档指导的模型/工具/结果循环、allow/deny/ask 权限边界、教学 stop gate 与边界取消 | [逐项对照](docs/loops/claude_code.md) | 4 |
+| OpenCode session runner | Completed/Retry/Compacted/OutputLimit 的选定结果分支、模型失败重试、简化溢出恢复、工具结果与事件记录 | [逐项对照](docs/loops/opencode.md) | 5 |
+| Codex CLI turn loop | 活动轮次、工具后继续、pending input 阻止自然结束、显式完成/取消、可选并行工具 | [逐项对照](docs/loops/codex.md) | 4 |
+| Gemini CLI | 相同调用重复检测、首次检测的一次恢复、再次检测结束、AfterAgent 阻止停止 | [逐项对照](docs/loops/gemini_cli.md) | 5 |
+| Aider Coder | 唯一文本编辑应用、失败反馈的有界反思、可选自动检查、成功后停止、直接编辑前取消 | [逐项对照](docs/loops/aider.md) | 4 |
+| mini-swe-agent DefaultAgent | query→归一化环境动作→观察、格式错误连续预算、查询前步数限制、显式退出 | [逐项对照](docs/loops/mini_swe_agent.md) | 4 |
+| OpenHands Software Agent SDK | 未匹配动作优先恢复、审批暂停/拒绝、finish 截断后续动作、动作/观察配对 | [逐项对照](docs/loops/openhands.md) | 4 |
+| DeepSeek Harness ReactLoopAgent | 追加式消息日志投影、每步输入与自然轮次后的输入、记录 turn.end | [逐项对照](docs/loops/deepseek_harness.md) | 5 |
+| smolagents CodeAgent | 真实执行可信代码动作、跨步骤变量、工具观察、执行错误反馈、显式 final_answer | [逐项对照](docs/loops/smolagents.md) | 4 |
+| Pydantic AI | 最终输出校验、run-wide 输出重试、各工具重试预算和成功重置 | [逐项对照](docs/loops/pydantic_ai.md) | 4 |
+| OpenAI Agents SDK | 当前 agent handoff、工具执行、审批中断、序列化快照恢复未完成调用 | [逐项对照](docs/loops/openai_agents.md) | 4 |
+| Letta Code | 已提交记忆快照投影、追加 transcript 后按 step-count/compaction-event 触发注入的反思 worker | [逐项对照](docs/loops/letta.md) | 5 |
+| Recursive Language Models | REPL context、真实父子模型调用栈、子环境隔离、深度边界退化普通调用、answer.ready 终止 | [逐项对照](docs/loops/rlm.md) | 4 |
+| Google ADK | 当前 Workflow 的 ready-node/FIRST_COMPLETED 调度、显式/default 路由、分叉/汇合、循环 join 静态前缀 | [逐项对照](docs/loops/google_adk.md) | 6 |
+| AG2 Network | 当前 Network channel 的 substantive envelope、context-only 更新、包内上下文先更新后路由、发言者校验、finish 优先 | [逐项对照](docs/loops/ag2.md) | 5 |
+| MetaGPT | 历史 SOP 的 cause 订阅、每角色消息去重、无消息时 idle、动作后环境发布 | [逐项对照](docs/loops/metagpt.md) | 4 |
+| LangChain create_agent / LangGraph | LangChain model/tools/END 图、全部工具 direct 才直接结束、next-node 检查点与恢复 | [逐项对照](docs/loops/langgraph.md) | 4 |
+| LlamaIndex Workflows | 事件分发、工具 fan-out、按预期数量 fan-in、任一成功 direct 结果结束、上限时清理任务 | [逐项对照](docs/loops/llamaindex.md) | 4 |
+| Mastra | model/tools/mapping/background/signals/complete/goal 阶段、外层继续判断、tripwire 优先、阶段游标恢复 | [逐项对照](docs/loops/mastra.md) | 5 |
+
+## 怎样选，怎样读
+
+- [选择指标与组合覆盖](docs/selection.md)：机制增量、源码证据、mock 可验证性、提取难度、双语言表达、读者相关性与版本状态。
+- [实际实现和省略项](docs/implemented-scopes.md)：每一项具体承诺什么。
+- [验证方法与证明边界](docs/testing.md)：显式预期、双语言轨迹、异步 gate、审批/检查点恢复。
+- [编码 agent 源码锁定](docs/sources-coding.json) / [框架源码锁定](docs/sources-frameworks.json)：19 项完整 commit、源码 blob、上游测试与文档行为例外。
+- [编码 agent 源码说明](docs/coding-source-notes.md) / [框架源码说明](docs/framework-source-notes.md)：当前实现与历史版本、迁移和范围陷阱。
+- [编码审查](docs/review-coding.json) / [框架审查](docs/review-frameworks.json)：独立复查发现、修复与边界。
+
+pi 测试参考包括：工具完成事件与历史顺序不同、批次结束后注入 steering、截断调用不执行、finishTurn 边界、硬退出和队列保留。源测试位置与本地对应项见 [测试说明](docs/testing.md#参考-pi-的无模型验证)。
+
+20 个对象位于不同运行层，共享部分技术谱系；本仓库用同一任务和实验观察它们，不将其包装为 20 种互斥算法或框架性能排行榜。MetaGPT 是标明日期的历史 SOP 参考；ADK 对标当前 Workflow，AG2 对标当前 Network，Letta 使用迁移后的 letta-code。
+
+## 项目结构
+
+```text
+python/loop_lab/       20 个 Python 控制流 + 共用 IO doubles
+typescript/           20 个 TS 控制流 + 共用 IO doubles + CLI
+fixtures/             带独立 expect 的确定性输入
+tests/                gate、取消、恢复、独立结果检查
+docs/loops/           每个对象的源码 → 实现 → 场景入口
+docs/sources-*.json    固定上游提交和 blob 证据
+reports/              本次验证清单与可读轨迹
+```
+
+## 许可与来源
+
+本仓库独立编写的代码采用 MIT，见 [LICENSE](LICENSE)。对标项目保留各自的许可证；源码仅用于阅读和定位，仓库不发布本地检查缓存，也不含 Claude Code 私有或泄露源码。上游链接、版本和许可证记录在源码锁定清单。

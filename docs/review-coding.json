@@ -1,0 +1,278 @@
+{
+  "reviewed_on": "2026-11-08",
+  "scope": "Read-only independent comparison of the nine coding-loop Python and TypeScript modules against the pinned sources in docs/sources-coding.json. Targeted Python executions confirm three failures and one lifecycle omission; no code modified.",
+  "findings": [
+    {
+      "id": "openhands",
+      "severity": "high",
+      "issue": "FinishAction semantics are absent. A synthetic finish call is sent to the ordinary tool world, returns UNKNOWN_TOOL, and later calls in the same batch still execute. Confirmed: a finish followed by write mutates the file.",
+      "recommendation": "Recognize finish before generic dispatch, truncate later batch actions, mark completed, and bypass ordinary confirmation for the supported finish-only case. Add finish-followed-by-write and finish-with-confirmation-ask tests.",
+      "files": [
+        "python/loop_lab/openhands.py",
+        "typescript/openhands.ts"
+      ],
+      "status": "resolved",
+      "validation": [
+        "openhands/finish_truncates",
+        "test_openhands_pending_action_resume_without_resampling",
+        "OpenHands resumes unmatched action before new sampling"
+      ],
+      "final_disposition": "Finish is recognized and prevents later batch effects; pending approval resumes before sampling. This does not cover every native ThinkAction/FinishAction combination."
+    },
+    {
+      "id": "aider",
+      "severity": "high",
+      "issue": "Any successful patch or tool response forces another model request. The source Coder.run_one repeats only if reflected_message is present. Confirmed: a single successful patch with no failed validation changes the file, then raises MODEL_SCRIPT_EXHAUSTED.",
+      "recommendation": "Model the reflected corrective message as the continuation condition. Successful edit plus successful configured checks should complete without requiring a redundant final LLM response; retain ordinary multi-step tool continuation only as an explicitly documented teaching extension.",
+      "files": [
+        "python/loop_lab/aider.py",
+        "typescript/aider.ts"
+      ],
+      "status": "resolved",
+      "validation": [
+        "aider/successful_edit_stops",
+        "aider/edit_reflection",
+        "aider/reflection_limit",
+        "aider/repair"
+      ],
+      "final_disposition": "Successful patches now finish without another model request. Errors trigger bounded reflection and configured auto_test can request correction."
+    },
+    {
+      "id": "cancellation",
+      "severity": "high",
+      "issue": "Several loop modules only check cancellation before ask or before the next iteration, so cancellation delivered by model.response still permits tool side effects. Confirmed in claude_code: result is cancelled but a subsequent write has already executed. The same pattern appears in Gemini, Aider, mini-swe, OpenHands and DeepSeek.",
+      "recommendation": "Define the supported cooperative cancellation boundaries explicitly, check immediately after ask and before each not-yet-started tool, and return an unambiguous stop state. Add post-model and between-tool tests for each claimed boundary. True cancellation of an awaited tool requires a propagated cancellation token/task, not only the boolean flag.",
+      "affected": [
+        "claude_code",
+        "gemini_cli",
+        "aider",
+        "mini_swe_agent",
+        "openhands",
+        "deepseek_harness"
+      ],
+      "status": "resolved",
+      "validation": [
+        "test_cancel_at_model_boundary_has_no_effect",
+        "cancel at model boundary has no side effects",
+        "test_aider_cancel_before_direct_edit",
+        "Aider cancellation before direct edit preserves file",
+        "test_pi_cancel_between_tools_preserves_result_pairing"
+      ],
+      "final_disposition": "Tested post-model cancellation is fixed for pi, Claude behavioral reference, Codex, OpenCode and Aider direct edits. The fixture World also rejects effects when cancelled. This is not a claim of native in-flight process or every module's cancellation parity."
+    },
+    {
+      "id": "pi",
+      "severity": "high",
+      "issue": "The default path is sequential (`config.get('parallel')` / `config.parallel`), whereas the pinned source supports default parallel execution and any tool declaring sequential forces the whole batch sequential.",
+      "recommendation": "Default to parallel for ordinary tools and implement or explicitly exclude per-tool sequential declarations. Use explicit gates to prove overlap and assert completion-order events plus source-order persisted tool results.",
+      "files": [
+        "python/loop_lab/pi.py",
+        "typescript/pi.ts"
+      ],
+      "status": "resolved",
+      "validation": [
+        "test_pi_parallel_completion_vs_transcript_and_steering",
+        "pi parallel completion vs transcript ordering and whole-batch steering",
+        "test_pi_sequential_declaration_overrides_parallel_default",
+        "pi sequential declaration overrides parallel default"
+      ],
+      "final_disposition": "Pi now defaults parallel, supports sequential_tools override, preserves source-order tool messages, and uses mutable config queues for late steering."
+    },
+    {
+      "id": "pi",
+      "severity": "medium",
+      "issue": "Error/aborted assistant responses return before finish_turn. The pinned upstream invokes finishTurn on these hard-exit responses, then emits turn_end and agent_end; a continuation verdict cannot override the hard exit. Confirmed current event trace omits finish_turn.",
+      "recommendation": "Invoke or emit the finish-turn boundary before turn_end on hard exits while preserving no-queue-polling/no-extra-request behavior. Add lifecycle ordering and continuation-cannot-override-hard-exit tests.",
+      "files": [
+        "python/loop_lab/pi.py",
+        "typescript/pi.ts"
+      ],
+      "status": "resolved",
+      "validation": [
+        "pi/error",
+        "pi/aborted"
+      ],
+      "final_disposition": "Hard exits emit finish_turn before turn.end and stop without consuming follow-up input."
+    },
+    {
+      "id": "pi",
+      "severity": "medium",
+      "issue": "finish_turn is currently an event, not a callback with a decision. There is end_after_turn but no source-style explicit continuation or hook-visible finalized turn context. Pending steering/follow-up queues are local copies and are not returned, so preservation cannot be tested from the result.",
+      "recommendation": "Implement the selected finishTurn callback/decision semantics and expose unconsumed queue state, or narrow the documented reproduction to event placement and one fixed end flag. Do not claim source finishTurn parity from event presence alone.",
+      "files": [
+        "python/loop_lab/pi.py",
+        "typescript/pi.ts"
+      ],
+      "status": "documented_scope",
+      "validation": [
+        "pi/explicit_end",
+        "pi/queues"
+      ],
+      "final_disposition": "The implementation exposes the finish_turn observation boundary and a fixed end_after_turn decision, not the complete upstream finishTurn callback/explicit-continuation and preparation API. Remaining queues are observable on explicit end."
+    },
+    {
+      "id": "gemini_cli",
+      "severity": "medium",
+      "issue": "The first exact-call detector hit ends immediately. The source distinguishes first detection with a recovery path from later detections; only the repetition predicate is currently labelled as an approximation.",
+      "recommendation": "Either reproduce one recovery attempt followed by terminal repeat detection and test it, or explicitly exclude production recovery policy as well as text/cycle detector details.",
+      "files": [
+        "python/loop_lab/gemini_cli.py",
+        "typescript/gemini_cli.ts"
+      ],
+      "status": "resolved",
+      "validation": [
+        "gemini_cli/first_detection_recovers_once",
+        "gemini_cli/repeated_call",
+        "gemini_cli/different_arguments",
+        "gemini_cli/after_agent"
+      ],
+      "final_disposition": "One first-detection recovery is implemented. Repetition uses an exact normalized-call teaching predicate, not all production text/cycle/model-assisted heuristics."
+    },
+    {
+      "id": "opencode",
+      "severity": "medium",
+      "issue": "The module describes durable events but only appends in-memory trace objects. Cancellation during the parallel tool batch is not converted into terminal failure records, and exhaustion of retries returns without a terminal step outcome.",
+      "recommendation": "Use precise teaching terminology for in-memory event records, emit terminal step outcomes on each exit path, and test interruption cleanup if included in the claimed scope. Do not claim persistence or interruption parity without an event-store adapter.",
+      "files": [
+        "python/loop_lab/opencode.py",
+        "typescript/opencode.ts"
+      ],
+      "status": "documented_scope",
+      "validation": [
+        "opencode/retry",
+        "opencode/overflow",
+        "opencode/retry_limit",
+        "opencode/output_limit",
+        "test_cancel_at_model_boundary_has_no_effect"
+      ],
+      "final_disposition": "Selected retry/overflow/output-limit/step-outcome contracts are covered. Events are in-memory teaching records, not durable persistence or complete cancellation settlement for all native schedules."
+    },
+    {
+      "id": "deepseek_harness",
+      "severity": "medium",
+      "issue": "The implementation has a single inbox and journal of messages. The audited source separates next-step/next-turn queues and records step/attempt/tool-recovery facts. Current module does not preserve those control contracts, although the source manifest lists them as mechanisms.",
+      "recommendation": "Narrow the advertised implemented scope to log-derived model context, or implement separate queue admission and failed-step settlement. Ensure source mechanisms and implemented mechanisms are distinct fields in generated documentation.",
+      "files": [
+        "python/loop_lab/deepseek_harness.py",
+        "typescript/deepseek_harness.ts"
+      ],
+      "status": "documented_scope",
+      "validation": [
+        "deepseek_harness/log_rebuild",
+        "deepseek_harness/step_before_turn_queue",
+        "deepseek_harness/failure_observation"
+      ],
+      "final_disposition": "Log-derived context and next-step/next-turn ordering are implemented. Native assistant-attempt identity, plugin lifecycle, stream frames and failed-step recovery records remain outside this subset."
+    },
+    {
+      "id": "mini_swe_agent",
+      "severity": "medium",
+      "issue": "Exit is represented as a model `stop='exit'` flag, while upstream exits when normalized observation/flow-control messages append an exit role. Empty actions are always treated as format errors, although normalized adapter behavior can intentionally return empty actions.",
+      "recommendation": "Document the fixture adapter's explicit synthetic exit mapping. Keep parsing/format-error decisions at that adapter boundary or implement an environment-provided exit observation, and avoid claiming all current model adapters use the same empty-action policy.",
+      "files": [
+        "python/loop_lab/mini_swe_agent.py",
+        "typescript/mini_swe_agent.ts"
+      ],
+      "status": "documented_scope",
+      "validation": [
+        "mini_swe_agent/format_repair",
+        "mini_swe_agent/format_limit",
+        "mini_swe_agent/explicit_exit"
+      ],
+      "final_disposition": "The fixture adapter maps explicit exit to stop='exit' and empty ordinary responses to format feedback. This is an explicit adapter convention, not a claim about all upstream model adapters."
+    },
+    {
+      "id": "codex",
+      "severity": "medium",
+      "issue": "Source scope is narrower than the audit's proposed contracts: no stop-hook continuation is modeled and all queued input is a plain list rather than distinguishing steering/mail. A response with stop='error' plus calls is not recognized as a hard model failure by this module.",
+      "recommendation": "Document pending-input list as a teaching projection; implement and test any advertised stop-hook rule; define model adapter treatment of error/aborted responses so failures cannot be silently reported as completion or produce later side effects.",
+      "files": [
+        "python/loop_lab/codex.py",
+        "typescript/codex.ts"
+      ],
+      "status": "documented_scope",
+      "validation": [
+        "codex/pending_input",
+        "codex/continue",
+        "codex/limit",
+        "test_cancel_at_model_boundary_has_no_effect"
+      ],
+      "final_disposition": "The selected core covers queued user input and model/tool continuation. Production mailbox causality, stop-hook continuation, Rust task scheduling and full provider failure mapping are excluded."
+    },
+    {
+      "id": "claude_code",
+      "severity": "low",
+      "issue": "The current module does not implement the documented queued-correction behavior or approval resume, despite the source audit listing those as candidate mechanisms. The audit must not become an automatic implementation claim.",
+      "recommendation": "Keep this entry explicitly documentation-based, list permission-gate/stop-hook behavior actually covered, and add queue/resume only with matching behavioral tests.",
+      "files": [
+        "python/loop_lab/claude_code.py",
+        "typescript/claude_code.ts"
+      ],
+      "status": "documented_scope",
+      "validation": [
+        "claude_code/deny",
+        "claude_code/approval",
+        "claude_code/stop_gate",
+        "test_cancel_at_model_boundary_has_no_effect"
+      ],
+      "final_disposition": "The documentation-based reference implements policy gates, stop-gate continuation and tested boundary cancellation. It does not claim native source equivalence, full queued-input delivery or serialized approval recovery."
+    }
+  ],
+  "verified_reproductions": [
+    {
+      "case": "successful Aider patch",
+      "observed": "file changed correctly, then MODEL_SCRIPT_EXHAUSTED"
+    },
+    {
+      "case": "OpenHands finish then write",
+      "observed": "write after finish executed"
+    },
+    {
+      "case": "CC cancellation at model.response",
+      "observed": "reason cancelled but write side effect executed"
+    },
+    {
+      "case": "Pi hard error",
+      "observed": "turn.end emitted without finish_turn"
+    }
+  ],
+  "review_status": "concrete regressions resolved; remaining differences explicitly limited to teaching scope",
+  "rechecked_on": "2026-11-08",
+  "recheck_scope": "Re-read all nine Python modules and TypeScript counterparts. Independently ran 92 shared scenarios in each language with explicit oracle checks and full-trace equality, plus Python 15/15 and TypeScript 15/15 advanced tests. Source audit proposals are not claims of implemented/native parity.",
+  "final_probe_results": [
+    {
+      "case": "Aider successful edit",
+      "result": "completed; exactly one request"
+    },
+    {
+      "case": "OpenHands finish followed by write",
+      "result": "completed; zero side effects"
+    },
+    {
+      "case": "CC cancellation on model.response",
+      "result": "cancelled; zero side effects"
+    },
+    {
+      "case": "Pi hard error",
+      "result": "finish_turn then turn.end then run.end"
+    },
+    {
+      "case": "Aider cancellation on model.response before direct patch",
+      "result": "cancelled; file unchanged; covered in both advanced test suites"
+    }
+  ],
+  "independent_validation": {
+    "shared_cases": 92,
+    "language_runs": 184,
+    "full_trace_parity": 92,
+    "python_advanced_tests": 15,
+    "typescript_advanced_tests": 15,
+    "upstream_native_tests_executed": 0
+  },
+  "source_audit_claim_check": {
+    "json": "proposed_mock_cases names proposals explicitly",
+    "notes": "Opening paragraph explicitly limits claims to selected teaching mechanisms and distinguishes upstream reading from upstream execution",
+    "required_public_scope_document": "docs/implemented-scopes.md",
+    "note": "This review's validation references only actual local tests/scenarios. Native source equivalence, production durability, sandbox security and unrestricted model execution are not proven."
+  }
+}

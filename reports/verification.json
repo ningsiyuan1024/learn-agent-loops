@@ -1,0 +1,658 @@
+{
+  "scope": "selected teaching contracts; not native upstream equivalence",
+  "loops": 20,
+  "shared_cases": 92,
+  "language_case_runs": 184,
+  "full_trace_parity_cases": 92,
+  "python_regressions": 15,
+  "typescript_regressions": 15,
+  "typescript_strict_typecheck": "pass",
+  "source_pinned": 19,
+  "documentation_behavioral": 1,
+  "cases": [
+    {
+      "id": "pi",
+      "case": "repair",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "claude_code",
+      "case": "repair",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "opencode",
+      "case": "repair",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "codex",
+      "case": "repair",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "gemini_cli",
+      "case": "repair",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "aider",
+      "case": "repair",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "mini_swe_agent",
+      "case": "repair",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "openhands",
+      "case": "repair",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "deepseek_harness",
+      "case": "repair",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "smolagents",
+      "case": "repair",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "pydantic_ai",
+      "case": "repair",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "openai_agents",
+      "case": "repair",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "letta",
+      "case": "repair",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "rlm",
+      "case": "repair",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "google_adk",
+      "case": "repair",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "ag2",
+      "case": "repair",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "metagpt",
+      "case": "repair",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "langgraph",
+      "case": "repair",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "llamaindex",
+      "case": "repair",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "mastra",
+      "case": "repair",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "pi",
+      "case": "direct",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "pi",
+      "case": "queues",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "pi",
+      "case": "truncated",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "pi",
+      "case": "error",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "pi",
+      "case": "aborted",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "pi",
+      "case": "explicit_end",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "pi",
+      "case": "turn_limit",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "claude_code",
+      "case": "deny",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "claude_code",
+      "case": "approval",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "claude_code",
+      "case": "stop_gate",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "opencode",
+      "case": "retry",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "opencode",
+      "case": "overflow",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "opencode",
+      "case": "retry_limit",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "opencode",
+      "case": "output_limit",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "codex",
+      "case": "pending_input",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "codex",
+      "case": "continue",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "codex",
+      "case": "limit",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "gemini_cli",
+      "case": "repeated_call",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "gemini_cli",
+      "case": "first_detection_recovers_once",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "gemini_cli",
+      "case": "different_arguments",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "gemini_cli",
+      "case": "after_agent",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "aider",
+      "case": "edit_reflection",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "aider",
+      "case": "successful_edit_stops",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "aider",
+      "case": "reflection_limit",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "mini_swe_agent",
+      "case": "format_repair",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "mini_swe_agent",
+      "case": "format_limit",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "mini_swe_agent",
+      "case": "explicit_exit",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "openhands",
+      "case": "confirmation",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "openhands",
+      "case": "pending_first",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "openhands",
+      "case": "finish_truncates",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "deepseek_harness",
+      "case": "log_rebuild",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "deepseek_harness",
+      "case": "queued_input",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "deepseek_harness",
+      "case": "failure_observation",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "deepseek_harness",
+      "case": "step_before_turn_queue",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "smolagents",
+      "case": "persistent_code",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "smolagents",
+      "case": "code_error",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "smolagents",
+      "case": "explicit_final_required",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "pydantic_ai",
+      "case": "output_retry",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "pydantic_ai",
+      "case": "output_budget_survives_tools",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "pydantic_ai",
+      "case": "tool_budget_resets_on_success",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "openai_agents",
+      "case": "handoff",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "openai_agents",
+      "case": "approval",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "openai_agents",
+      "case": "denied_feedback",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "letta",
+      "case": "memory_projection",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "letta",
+      "case": "reflection_order",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "letta",
+      "case": "wrong_trigger_does_not_launch",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "letta",
+      "case": "compaction_trigger_only",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "rlm",
+      "case": "recursive_child",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "rlm",
+      "case": "persistent_scope",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "rlm",
+      "case": "depth_zero",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "google_adk",
+      "case": "explicit_route",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "google_adk",
+      "case": "fork_join",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "google_adk",
+      "case": "backedge",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "google_adk",
+      "case": "dag_join_consumes_all_arrivals",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "google_adk",
+      "case": "cyclic_join_keeps_setup",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "ag2",
+      "case": "context_then_route",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "ag2",
+      "case": "wrong_sender",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "ag2",
+      "case": "finish_wins_limit",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "ag2",
+      "case": "packet_context_before_route",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "metagpt",
+      "case": "sop",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "metagpt",
+      "case": "unrelated_message",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "metagpt",
+      "case": "duplicate_message",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "langgraph",
+      "case": "mixed_direct_continues",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "langgraph",
+      "case": "all_direct_stops",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "langgraph",
+      "case": "interrupt_before_tools",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "llamaindex",
+      "case": "mixed_direct_stops",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "llamaindex",
+      "case": "failed_direct_continues",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "llamaindex",
+      "case": "collect_entire_batch",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "mastra",
+      "case": "goal_continue",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "mastra",
+      "case": "tripwire_wins",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "mastra",
+      "case": "suspend_before_tools",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    },
+    {
+      "id": "mastra",
+      "case": "drain_signal",
+      "python": "pass",
+      "typescript": "pass",
+      "parity": "pass"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+// Pi: nested steering/tool loop, outer follow-up loop, source-ordered persistence.
+import {Context, type Result} from "./core.ts";
+export async function run(ctx: Context): Promise<Result> {
+  const steering = (ctx.config.steering ??= []) as string[];
+  const followUp = (ctx.config.follow_up ??= []) as string[];
+  let injected = false, turns = 0;
+  ctx.emit("run.start");
+  while (true) {
+    while (true) {
+      if (ctx.cancelled) return ctx.finish("cancelled");
+      if (turns >= Number(ctx.config.max_turns ?? 12)) return ctx.finish("turn_limit");
+      while (steering.length) { const text = steering.shift()!; ctx.append("user", text); ctx.emit("steering", {text}); }
+      turns++; ctx.emit("turn.start", {turn: turns});
+      const response = await ctx.ask(), calls = response.calls ?? [], stop = response.stop ?? "stop";
+      if (["error", "aborted"].includes(stop) || ctx.cancelled) {
+        ctx.emit("finish_turn", {turn: turns});
+        ctx.emit("turn.end", {turn: turns}); return ctx.finish(stop === "error" ? "model_error" : "cancelled");
+      }
+      if (stop === "length") {
+        for (const call of calls) { ctx.append("tool", "TRUNCATED_ARGUMENTS", {id: call.id, error: true}); ctx.emit("tool.skipped", {id: call.id}); }
+      } else if (ctx.config.parallel !== false && !calls.some(c => (ctx.config.sequential_tools as string[] ?? []).includes(c.name))) {
+        const results = await Promise.all(calls.map(call => ctx.tool(call, false)));
+        for (const result of results) ctx.append("tool", result.value, {id: result.id, error: result.error});
+      } else {
+        for (const call of calls) {
+          if (ctx.cancelled) ctx.append("tool", "CANCELLED", {id: call.id, error: true});
+          else await ctx.tool(call);
+        }
+      }
+      ctx.emit("finish_turn", {turn: turns}); ctx.emit("turn.end", {turn: turns});
+      if (ctx.config.end_after_turn) return ctx.finish("hook_end", {steering_remaining: steering, follow_up_remaining: followUp});
+      if (ctx.cancelled) return ctx.finish("cancelled");
+      if (calls.length && !injected) { steering.push(...(ctx.config.steering_after_tools as string[] ?? [])); injected = true; }
+      if (calls.length || steering.length) continue;
+      break;
+    }
+    if (!followUp.length) return ctx.finish("completed");
+    const text = followUp.shift()!; ctx.append("user", text); ctx.emit("follow_up", {text});
+  }
+}

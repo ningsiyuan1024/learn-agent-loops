@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "audited_on": "2026-11-08",
+  "scope": "coding-agent source evidence; no upstream-native differential tests executed",
+  "entries": [
+    {
+      "id": "pi",
+      "name": "pi agent core",
+      "repository": "https://github.com/earendil-works/pi",
+      "commit": "6e2222a8dda06e3d69fad46d630f152f5873567a",
+      "default_branch": "main",
+      "license": "MIT",
+      "latest_commit_at": "2026-11-07T23:51:39Z",
+      "observed_on": "2026-11-08",
+      "evidence_kind": "source-read; upstream test design inspected, not executed",
+      "files": [
+        {
+          "path": "packages/agent/src/agent-loop.ts",
+          "url": "https://github.com/earendil-works/pi/blob/6e2222a8dda06e3d69fad46d630f152f5873567a/packages/agent/src/agent-loop.ts",
+          "sha": "cfc9401e5581847f6d5a9bb1815ab0f0e663f2e5"
+        }
+      ],
+      "mechanisms": [
+        "Nested tool/steering loop inside follow-up loop",
+        "Truncated tool-call batches fail without execution",
+        "Parallel completion events preserve source-ordered transcript results",
+        "finishTurn can end or request one continuation"
+      ],
+      "excluded": [
+        "Provider wire protocols and incomplete JSON parsing",
+        "Dynamic tool declarations and all upstream hooks unless individually implemented",
+        "Native API, upstream event schema compatibility, benchmark equivalence"
+      ],
+      "upstream_tests": [
+        {
+          "path": "packages/agent/test/agent-loop.test.ts",
+          "url": "https://github.com/earendil-works/pi/blob/6e2222a8dda06e3d69fad46d630f152f5873567a/packages/agent/test/agent-loop.test.ts",
+          "sha": "b3ea8c25982dc302e362274ad08f3ca3e770d6cd"
+        },
+        {
+          "path": "packages/agent/test/agent.test.ts",
+          "url": "https://github.com/earendil-works/pi/blob/6e2222a8dda06e3d69fad46d630f152f5873567a/packages/agent/test/agent.test.ts",
+          "sha": "9c8bddc39ee0496fb7118603e8effea2321d075a"
+        }
+      ],
+      "proposed_mock_cases": [
+        "tool batch settles before queued steering is injected",
+        "follow-up starts after a natural stop",
+        "parallel completion order differs from transcript order",
+        "length stop produces errors without tool side effects",
+        "finishTurn:end keeps queues unconsumed",
+        "error/abort hard-exits despite continuation hook"
+      ]
+    },
+    {
+      "id": "claude_code",
+      "name": "Claude Code behavioral reference",
+      "repository": "https://github.com/anthropics/claude-code",
+      "commit": null,
+      "default_branch": null,
+      "license": "No source-code reproduction claim; official documentation reference",
+      "observed_on": "2026-11-08",
+      "evidence_kind": "official-documentation behavioral reconstruction; no native differential validation",
+      "files": [
+        {
+          "path": "official-doc/how-claude-code-works",
+          "url": "https://code.claude.com/docs/en/how-claude-code-works",
+          "sha": null
+        }
+      ],
+      "mechanisms": [
+        "Context gathering, actions and verification feed subsequent decisions",
+        "Queued user corrections are consumed after active tool calls finish",
+        "Interrupt stops active work and awaits user instruction",
+        "Permission decisions precede requested effects"
+      ],
+      "excluded": [
+        "Undocumented native loop control flow",
+        "Claims of exact Claude Code implementation or event compatibility",
+        "Native cancellation and permission enforcement guarantees"
+      ],
+      "upstream_tests": [],
+      "proposed_mock_cases": [
+        "denied action causes no tool side effect",
+        "queued correction appears after tool batch before next request",
+        "interrupt ends run before a later tool starts",
+        "verification failure leads to another model step"
+      ]
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode session runner",
+      "repository": "https://github.com/anomalyco/opencode",
+      "commit": "ece56ca58419083275f2a2a81ac28d05f4a1b89b",
+      "default_branch": "dev",
+      "license": "MIT",
+      "latest_commit_at": "2026-11-08T04:55:26Z",
+      "observed_on": "2026-11-08",
+      "evidence_kind": "source-read; upstream test design inspected, not executed",
+      "files": [
+        {
+          "path": "packages/core/src/session/runner/index.ts",
+          "url": "https://github.com/anomalyco/opencode/blob/ece56ca58419083275f2a2a81ac28d05f4a1b89b/packages/core/src/session/runner/index.ts",
+          "sha": "9f32886248b33237f0f0735961be84fcd57fbeb1"
+        },
+        {
+          "path": "packages/core/src/session/runner/step.ts",
+          "url": "https://github.com/anomalyco/opencode/blob/ece56ca58419083275f2a2a81ac28d05f4a1b89b/packages/core/src/session/runner/step.ts",
+          "sha": "4fa3178277e8328b66687a976bc0e58c9c1d5e82"
+        },
+        {
+          "path": "packages/core/src/session/execution.ts",
+          "url": "https://github.com/anomalyco/opencode/blob/ece56ca58419083275f2a2a81ac28d05f4a1b89b/packages/core/src/session/execution.ts",
+          "sha": "ce11a7a0f97dc235bcd351eca3e60ebc02a02588"
+        }
+      ],
+      "mechanisms": [
+        "Step outcome union separates completion, retry, compaction and output limits",
+        "Provider and local tool activity publish lifecycle facts",
+        "Interruption settles tool and step records",
+        "Execution coalesces process-local drains"
+      ],
+      "excluded": [
+        "Effect runtime and durable store semantics",
+        "Complete Location movement and reload protocol",
+        "Provider adapters and application UI"
+      ],
+      "upstream_tests": [
+        {
+          "path": "packages/core/test/session-runner-tool-events.test.ts",
+          "url": "https://github.com/anomalyco/opencode/blob/ece56ca58419083275f2a2a81ac28d05f4a1b89b/packages/core/test/session-runner-tool-events.test.ts",
+          "sha": "57ace9e4531e48fc57a936ac9c7c64da67b9b645"
+        }
+      ],
+      "proposed_mock_cases": [
+        "retry appends failure evidence before next attempt",
+        "interrupted tool retains terminal failure state",
+        "compaction outcome schedules a replacement model request",
+        "no success event follows provider failure"
+      ]
+    },
+    {
+      "id": "codex",
+      "name": "Codex CLI turn loop",
+      "repository": "https://github.com/openai/codex",
+      "commit": "c9b4267c370a755da12ec1c8648c2451163212b7",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "latest_commit_at": "2026-11-08T02:27:59Z",
+      "observed_on": "2026-11-08",
+      "evidence_kind": "source-read; upstream test design inspected, not executed",
+      "files": [
+        {
+          "path": "codex-rs/core/src/session/turn.rs",
+          "url": "https://github.com/openai/codex/blob/c9b4267c370a755da12ec1c8648c2451163212b7/codex-rs/core/src/session/turn.rs",
+          "sha": "1fdf62faca3d396b4f1b6b7c64d879f99be7b2e9"
+        },
+        {
+          "path": "codex-rs/core/src/session/input_queue.rs",
+          "url": "https://github.com/openai/codex/blob/c9b4267c370a755da12ec1c8648c2451163212b7/codex-rs/core/src/session/input_queue.rs",
+          "sha": "955491e708aaaaf5d066a873b713a99fb69e6e9c"
+        }
+      ],
+      "mechanisms": [
+        "run_turn samples until neither model work nor pending input remains",
+        "Pending input distinguishes user steering and agent mail",
+        "Stop hooks can add continuation input at proposed termination",
+        "Cancellation token participates in sampling and task execution"
+      ],
+      "excluded": [
+        "Responses transport and Rust task scheduler",
+        "All approvals, permissions, sandbox and process guarantees",
+        "Complete async compaction and mailbox causality"
+      ],
+      "upstream_tests": [
+        {
+          "path": "codex-rs/core/src/session/input_queue.rs",
+          "url": "https://github.com/openai/codex/blob/c9b4267c370a755da12ec1c8648c2451163212b7/codex-rs/core/src/session/input_queue.rs",
+          "sha": "955491e708aaaaf5d066a873b713a99fb69e6e9c"
+        }
+      ],
+      "proposed_mock_cases": [
+        "tool follow-up keeps sampling active",
+        "pending user input prevents natural turn completion",
+        "blocking stop hook yields one extra request",
+        "queued agent mail drains in delivery order"
+      ]
+    },
+    {
+      "id": "gemini_cli",
+      "name": "Gemini CLI",
+      "repository": "https://github.com/google-gemini/gemini-cli",
+      "commit": "62bab5b232c15b925d31e655ce844ab939c882b7",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "latest_commit_at": "2026-11-06T21:43:53Z",
+      "observed_on": "2026-11-08",
+      "evidence_kind": "source-read; upstream test design inspected, not executed",
+      "files": [
+        {
+          "path": "packages/core/src/core/client.ts",
+          "url": "https://github.com/google-gemini/gemini-cli/blob/62bab5b232c15b925d31e655ce844ab939c882b7/packages/core/src/core/client.ts",
+          "sha": "a65e3c3a95e52c3eb16fcfa657533946147fa610"
+        },
+        {
+          "path": "packages/core/src/services/loopDetectionService.ts",
+          "url": "https://github.com/google-gemini/gemini-cli/blob/62bab5b232c15b925d31e655ce844ab939c882b7/packages/core/src/services/loopDetectionService.ts",
+          "sha": "62c693aef1ff76a8456ac2439030541ffc456f31"
+        }
+      ],
+      "mechanisms": [
+        "Streaming processTurn and bounded continuation",
+        "Repeated tool calls and cyclic/text patterns feed loop detection",
+        "First detected loop may recover; later detection ends sequence",
+        "Before/after agent hooks can stop or request continuation"
+      ],
+      "excluded": [
+        "Production detector thresholds, model-assisted detection and every text/code-fence heuristic",
+        "Google provider protocol and routing",
+        "Full context-management pipeline"
+      ],
+      "upstream_tests": [
+        {
+          "path": "packages/core/src/services/loopDetectionService.test.ts",
+          "url": "https://github.com/google-gemini/gemini-cli/blob/62bab5b232c15b925d31e655ce844ab939c882b7/packages/core/src/services/loopDetectionService.test.ts",
+          "sha": "f40e897a840a761cdbf45a6214d38772355f66a9"
+        }
+      ],
+      "proposed_mock_cases": [
+        "repeated identical tool calls trigger configured detector",
+        "different arguments do not falsely match an identical-call fixture",
+        "first detection recovers, repeated detection stops",
+        "turn limit terminates without another request"
+      ]
+    },
+    {
+      "id": "aider",
+      "name": "Aider Coder",
+      "repository": "https://github.com/Aider-AI/aider",
+      "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "latest_commit_at": "2026-05-22T14:02:20Z",
+      "observed_on": "2026-11-08",
+      "evidence_kind": "source-read; upstream test design inspected, not executed",
+      "files": [
+        {
+          "path": "aider/coders/base_coder.py",
+          "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/coders/base_coder.py",
+          "sha": "56613782b02e756085d930554b8f9deeadeebb28"
+        }
+      ],
+      "mechanisms": [
+        "run_one repeats send_message when reflected_message is set",
+        "Reflection count bounds automatic repair attempts",
+        "Edit application and configured lint/test feedback can drive another model request"
+      ],
+      "excluded": [
+        "Full edit parsers and fuzzy matching",
+        "Repository map, git commits, provider integrations",
+        "Production shell execution and edit safety"
+      ],
+      "upstream_tests": [
+        {
+          "path": "tests/basic/test_coder.py",
+          "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/tests/basic/test_coder.py",
+          "sha": "9dd0ce37ad8bdb92edb7bf984c1e9290cd0117a9"
+        }
+      ],
+      "proposed_mock_cases": [
+        "failed edit or verification becomes next model-visible feedback",
+        "successful verification ends reflection",
+        "reflection limit stops before extra generation",
+        "partial response does not erase earlier message history"
+      ]
+    },
+    {
+      "id": "mini_swe_agent",
+      "name": "mini-swe-agent DefaultAgent",
+      "repository": "https://github.com/SWE-agent/mini-swe-agent",
+      "commit": "04d809ceab9df28f9adaed044884180159172930",
+      "default_branch": "main",
+      "license": "MIT",
+      "latest_commit_at": "2026-09-03T05:05:59Z",
+      "observed_on": "2026-11-08",
+      "evidence_kind": "source-read; upstream test design inspected, not executed",
+      "files": [
+        {
+          "path": "src/minisweagent/agents/default.py",
+          "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/agents/default.py",
+          "sha": "ca310e37d7c61888c576f73f5e1790ac769407b1"
+        }
+      ],
+      "mechanisms": [
+        "step composes query and execute_actions",
+        "Actions are normalized model extras and observations are formatted back into history",
+        "run handles format errors and stops on an exit-role message",
+        "Step, cost and wall-time checks occur before another query"
+      ],
+      "excluded": [
+        "Real shell/container environment and parser details",
+        "Cost accounting for provider-specific payloads",
+        "All save formats and timestamps"
+      ],
+      "upstream_tests": [
+        {
+          "path": "tests/agents/test_default.py",
+          "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/tests/agents/test_default.py",
+          "sha": "cb8587475a25abd23612107dd655435187bb12d9"
+        }
+      ],
+      "proposed_mock_cases": [
+        "environment observation is present in next request",
+        "exit observation ends run without another model query",
+        "consecutive format failures hit dedicated budget",
+        "step limit blocks another query"
+      ]
+    },
+    {
+      "id": "openhands",
+      "name": "OpenHands Software Agent SDK",
+      "repository": "https://github.com/OpenHands/software-agent-sdk",
+      "commit": "51ad22388a154d48353fac7a82cfd5255dbeefc1",
+      "default_branch": "main",
+      "license": "MIT",
+      "latest_commit_at": "2026-11-08T00:01:28Z",
+      "observed_on": "2026-11-08",
+      "evidence_kind": "source-read; upstream test design inspected, not executed",
+      "files": [
+        {
+          "path": "openhands-sdk/openhands/sdk/agent/agent.py",
+          "url": "https://github.com/OpenHands/software-agent-sdk/blob/51ad22388a154d48353fac7a82cfd5255dbeefc1/openhands-sdk/openhands/sdk/agent/agent.py",
+          "sha": "294dd9bf23a2675c75c082cbb628087de7788c13"
+        }
+      ],
+      "mechanisms": [
+        "Unmatched pending action events execute before new model sampling",
+        "Confirmation pauses an action batch and later resumes it",
+        "Action/observation pairs are conversation state",
+        "Finish actions truncate later work in a batch"
+      ],
+      "excluded": [
+        "Remote server and durable event-tree implementation",
+        "Security analyzer validity and operating-system isolation",
+        "Full condensation, critics and parallel tool executor"
+      ],
+      "upstream_tests": [
+        {
+          "path": "tests/sdk/conversation/local/test_confirmation_mode.py",
+          "url": "https://github.com/OpenHands/software-agent-sdk/blob/51ad22388a154d48353fac7a82cfd5255dbeefc1/tests/sdk/conversation/local/test_confirmation_mode.py",
+          "sha": "e04499160e2e88c2fb13c19c6f9f2362cd9fc6e5"
+        }
+      ],
+      "proposed_mock_cases": [
+        "waiting confirmation does not execute pending action",
+        "approved pending action executes without resampling",
+        "rejected action creates observation without side effect",
+        "finish action prevents later batch actions"
+      ]
+    },
+    {
+      "id": "deepseek_harness",
+      "name": "DeepSeek Harness ReactLoopAgent",
+      "repository": "https://github.com/deepseek-ai/deepseek-harness",
+      "commit": "fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159",
+      "default_branch": "master",
+      "license": "MIT",
+      "latest_commit_at": "2026-11-04T08:40:00Z",
+      "observed_on": "2026-11-08",
+      "evidence_kind": "source-read; upstream test design inspected, not executed",
+      "files": [
+        {
+          "path": "packages/core/agent-loop/src/agent.ts",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/packages/core/agent-loop/src/agent.ts",
+          "sha": "c4daa50c47c13fb86b94466774dfcac32b214076"
+        }
+      ],
+      "mechanisms": [
+        "Model requests reconstruct from session log and projected context",
+        "Inbox separates next-step and next-turn messages",
+        "Step/turn boundaries and assistant attempts are recorded",
+        "Recovery closes outstanding tool results on a failed step"
+      ],
+      "excluded": [
+        "Cordis plugin container and full event-sourced storage",
+        "Exact dense stream frames, surface projections and admission lifecycle",
+        "All retry/cache/cancellation causality contracts"
+      ],
+      "upstream_tests": [
+        {
+          "path": "packages/core/agent-loop/tests/loop.spec.ts",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/packages/core/agent-loop/tests/loop.spec.ts",
+          "sha": "170de98fb6260c021c84e70341407b1c9876b5cf"
+        },
+        {
+          "path": "packages/core/agent-loop/tests/inbox.spec.ts",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/packages/core/agent-loop/tests/inbox.spec.ts",
+          "sha": "d8ae3b3ba5576bf12a8314d18ab591e6abe66735"
+        },
+        {
+          "path": "packages/core/agent-loop/tests/mock-adapter.ts",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/packages/core/agent-loop/tests/mock-adapter.ts",
+          "sha": "f186aeb0a08af5d1fd176dc98227b5eb6899420b"
+        }
+      ],
+      "proposed_mock_cases": [
+        "next-step input is consumed before next-turn input",
+        "successful assistant attempt is committed once",
+        "failed attempt settles before retry",
+        "cancelled step closes pending tool records"
+      ]
+    }
+  ]
+}

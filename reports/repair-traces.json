@@ -1,0 +1,7700 @@
+[
+  {
+    "id": "pi",
+    "name": "repair",
+    "result": {
+      "reason": "completed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fix calculator.json and check that 2 + 3 equals 5"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "a",
+                "name": "read",
+                "args": {
+                  "path": "calculator.json"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "{\"operation\":\"subtract\"}",
+          "id": "a",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "b",
+                "name": "write",
+                "args": {
+                  "path": "calculator.json",
+                  "text": "{\"operation\":\"add\"}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "written",
+          "id": "b",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "c",
+                "name": "test",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "id": "c",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "Fixed and checked",
+          "turn": {
+            "text": "Fixed and checked",
+            "kind": "final",
+            "value": {
+              "answer": 5
+            },
+            "stop": "exit"
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "run.start"
+        },
+        {
+          "type": "turn.start",
+          "turn": 1
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "a",
+          "name": "read"
+        },
+        {
+          "type": "tool.end",
+          "id": "a",
+          "value": "{\"operation\":\"subtract\"}",
+          "error": false
+        },
+        {
+          "type": "finish_turn",
+          "turn": 1
+        },
+        {
+          "type": "turn.end",
+          "turn": 1
+        },
+        {
+          "type": "turn.start",
+          "turn": 2
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "b",
+          "name": "write"
+        },
+        {
+          "type": "tool.end",
+          "id": "b",
+          "value": "written",
+          "error": false
+        },
+        {
+          "type": "finish_turn",
+          "turn": 2
+        },
+        {
+          "type": "turn.end",
+          "turn": 2
+        },
+        {
+          "type": "turn.start",
+          "turn": 3
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "c",
+          "name": "test"
+        },
+        {
+          "type": "tool.end",
+          "id": "c",
+          "value": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "error": false
+        },
+        {
+          "type": "finish_turn",
+          "turn": 3
+        },
+        {
+          "type": "turn.end",
+          "turn": 3
+        },
+        {
+          "type": "turn.start",
+          "turn": 4
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "finish_turn",
+          "turn": 4
+        },
+        {
+          "type": "turn.end",
+          "turn": 4
+        },
+        {
+          "type": "run.end",
+          "reason": "completed"
+        }
+      ],
+      "effects": [
+        {
+          "id": "a",
+          "name": "read",
+          "args": {
+            "path": "calculator.json"
+          }
+        },
+        {
+          "id": "b",
+          "name": "write",
+          "args": {
+            "path": "calculator.json",
+            "text": "{\"operation\":\"add\"}"
+          }
+        },
+        {
+          "id": "c",
+          "name": "test",
+          "args": {}
+        }
+      ],
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      },
+      "memory": {},
+      "requests": [
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "c",
+                    "name": "test",
+                    "args": {}
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "passed": true,
+                "actual": 5,
+                "expected": 5
+              },
+              "id": "c",
+              "error": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "claude_code",
+    "name": "repair",
+    "result": {
+      "reason": "completed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fix calculator.json and check that 2 + 3 equals 5"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "a",
+                "name": "read",
+                "args": {
+                  "path": "calculator.json"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "{\"operation\":\"subtract\"}",
+          "id": "a",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "b",
+                "name": "write",
+                "args": {
+                  "path": "calculator.json",
+                  "text": "{\"operation\":\"add\"}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "written",
+          "id": "b",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "c",
+                "name": "test",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "id": "c",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "Fixed and checked",
+          "turn": {
+            "text": "Fixed and checked",
+            "kind": "final",
+            "value": {
+              "answer": 5
+            },
+            "stop": "exit"
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "permission",
+          "id": "a",
+          "decision": "allow"
+        },
+        {
+          "type": "tool.start",
+          "id": "a",
+          "name": "read"
+        },
+        {
+          "type": "tool.end",
+          "id": "a",
+          "value": "{\"operation\":\"subtract\"}",
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "permission",
+          "id": "b",
+          "decision": "allow"
+        },
+        {
+          "type": "tool.start",
+          "id": "b",
+          "name": "write"
+        },
+        {
+          "type": "tool.end",
+          "id": "b",
+          "value": "written",
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "permission",
+          "id": "c",
+          "decision": "allow"
+        },
+        {
+          "type": "tool.start",
+          "id": "c",
+          "name": "test"
+        },
+        {
+          "type": "tool.end",
+          "id": "c",
+          "value": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "stop_hook",
+          "verdict": "end"
+        },
+        {
+          "type": "run.end",
+          "reason": "completed"
+        }
+      ],
+      "effects": [
+        {
+          "id": "a",
+          "name": "read",
+          "args": {
+            "path": "calculator.json"
+          }
+        },
+        {
+          "id": "b",
+          "name": "write",
+          "args": {
+            "path": "calculator.json",
+            "text": "{\"operation\":\"add\"}"
+          }
+        },
+        {
+          "id": "c",
+          "name": "test",
+          "args": {}
+        }
+      ],
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      },
+      "memory": {},
+      "requests": [
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "c",
+                    "name": "test",
+                    "args": {}
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "passed": true,
+                "actual": 5,
+                "expected": 5
+              },
+              "id": "c",
+              "error": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "opencode",
+    "name": "repair",
+    "result": {
+      "reason": "completed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fix calculator.json and check that 2 + 3 equals 5"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "a",
+                "name": "read",
+                "args": {
+                  "path": "calculator.json"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "{\"operation\":\"subtract\"}",
+          "id": "a",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "b",
+                "name": "write",
+                "args": {
+                  "path": "calculator.json",
+                  "text": "{\"operation\":\"add\"}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "written",
+          "id": "b",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "c",
+                "name": "test",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "id": "c",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "Fixed and checked",
+          "turn": {
+            "text": "Fixed and checked",
+            "kind": "final",
+            "value": {
+              "answer": 5
+            },
+            "stop": "exit"
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "step.started",
+          "step": 0
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "a",
+          "name": "read"
+        },
+        {
+          "type": "tool.end",
+          "id": "a",
+          "value": "{\"operation\":\"subtract\"}",
+          "error": false
+        },
+        {
+          "type": "step.outcome",
+          "outcome": "Completed",
+          "needs_continuation": true
+        },
+        {
+          "type": "step.started",
+          "step": 1
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "b",
+          "name": "write"
+        },
+        {
+          "type": "tool.end",
+          "id": "b",
+          "value": "written",
+          "error": false
+        },
+        {
+          "type": "step.outcome",
+          "outcome": "Completed",
+          "needs_continuation": true
+        },
+        {
+          "type": "step.started",
+          "step": 2
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "c",
+          "name": "test"
+        },
+        {
+          "type": "tool.end",
+          "id": "c",
+          "value": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "error": false
+        },
+        {
+          "type": "step.outcome",
+          "outcome": "Completed",
+          "needs_continuation": true
+        },
+        {
+          "type": "step.started",
+          "step": 3
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "step.outcome",
+          "outcome": "Completed",
+          "needs_continuation": false
+        },
+        {
+          "type": "run.end",
+          "reason": "completed"
+        }
+      ],
+      "effects": [
+        {
+          "id": "a",
+          "name": "read",
+          "args": {
+            "path": "calculator.json"
+          }
+        },
+        {
+          "id": "b",
+          "name": "write",
+          "args": {
+            "path": "calculator.json",
+            "text": "{\"operation\":\"add\"}"
+          }
+        },
+        {
+          "id": "c",
+          "name": "test",
+          "args": {}
+        }
+      ],
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      },
+      "memory": {},
+      "requests": [
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "c",
+                    "name": "test",
+                    "args": {}
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "passed": true,
+                "actual": 5,
+                "expected": 5
+              },
+              "id": "c",
+              "error": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "codex",
+    "name": "repair",
+    "result": {
+      "reason": "completed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fix calculator.json and check that 2 + 3 equals 5"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "a",
+                "name": "read",
+                "args": {
+                  "path": "calculator.json"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "{\"operation\":\"subtract\"}",
+          "id": "a",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "b",
+                "name": "write",
+                "args": {
+                  "path": "calculator.json",
+                  "text": "{\"operation\":\"add\"}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "written",
+          "id": "b",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "c",
+                "name": "test",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "id": "c",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "Fixed and checked",
+          "turn": {
+            "text": "Fixed and checked",
+            "kind": "final",
+            "value": {
+              "answer": 5
+            },
+            "stop": "exit"
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "turn.started"
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "a",
+          "name": "read"
+        },
+        {
+          "type": "tool.end",
+          "id": "a",
+          "value": "{\"operation\":\"subtract\"}",
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "b",
+          "name": "write"
+        },
+        {
+          "type": "tool.end",
+          "id": "b",
+          "value": "written",
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "c",
+          "name": "test"
+        },
+        {
+          "type": "tool.end",
+          "id": "c",
+          "value": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "turn.completed"
+        },
+        {
+          "type": "run.end",
+          "reason": "completed"
+        }
+      ],
+      "effects": [
+        {
+          "id": "a",
+          "name": "read",
+          "args": {
+            "path": "calculator.json"
+          }
+        },
+        {
+          "id": "b",
+          "name": "write",
+          "args": {
+            "path": "calculator.json",
+            "text": "{\"operation\":\"add\"}"
+          }
+        },
+        {
+          "id": "c",
+          "name": "test",
+          "args": {}
+        }
+      ],
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      },
+      "memory": {},
+      "requests": [
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "c",
+                    "name": "test",
+                    "args": {}
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "passed": true,
+                "actual": 5,
+                "expected": 5
+              },
+              "id": "c",
+              "error": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "gemini_cli",
+    "name": "repair",
+    "result": {
+      "reason": "completed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fix calculator.json and check that 2 + 3 equals 5"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "a",
+                "name": "read",
+                "args": {
+                  "path": "calculator.json"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "{\"operation\":\"subtract\"}",
+          "id": "a",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "b",
+                "name": "write",
+                "args": {
+                  "path": "calculator.json",
+                  "text": "{\"operation\":\"add\"}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "written",
+          "id": "b",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "c",
+                "name": "test",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "id": "c",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "Fixed and checked",
+          "turn": {
+            "text": "Fixed and checked",
+            "kind": "final",
+            "value": {
+              "answer": 5
+            },
+            "stop": "exit"
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "a",
+          "name": "read"
+        },
+        {
+          "type": "tool.end",
+          "id": "a",
+          "value": "{\"operation\":\"subtract\"}",
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "b",
+          "name": "write"
+        },
+        {
+          "type": "tool.end",
+          "id": "b",
+          "value": "written",
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "c",
+          "name": "test"
+        },
+        {
+          "type": "tool.end",
+          "id": "c",
+          "value": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "after_agent",
+          "decision": "allow"
+        },
+        {
+          "type": "run.end",
+          "reason": "completed"
+        }
+      ],
+      "effects": [
+        {
+          "id": "a",
+          "name": "read",
+          "args": {
+            "path": "calculator.json"
+          }
+        },
+        {
+          "id": "b",
+          "name": "write",
+          "args": {
+            "path": "calculator.json",
+            "text": "{\"operation\":\"add\"}"
+          }
+        },
+        {
+          "id": "c",
+          "name": "test",
+          "args": {}
+        }
+      ],
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      },
+      "memory": {},
+      "requests": [
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "c",
+                    "name": "test",
+                    "args": {}
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "passed": true,
+                "actual": 5,
+                "expected": 5
+              },
+              "id": "c",
+              "error": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "aider",
+    "name": "repair",
+    "result": {
+      "reason": "completed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fix calculator.json and check that 2 + 3 equals 5"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "kind": "patch",
+            "value": {
+              "path": "calculator.json",
+              "old": "subtract",
+              "new": "add"
+            }
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "id": "auto-test",
+          "error": false
+        }
+      ],
+      "events": [
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "edit.applied",
+          "path": "calculator.json"
+        },
+        {
+          "type": "tool.start",
+          "id": "auto-test",
+          "name": "test"
+        },
+        {
+          "type": "tool.end",
+          "id": "auto-test",
+          "value": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "error": false
+        },
+        {
+          "type": "run.end",
+          "reason": "completed"
+        }
+      ],
+      "effects": [
+        {
+          "id": "auto-test",
+          "name": "test",
+          "args": {}
+        }
+      ],
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      },
+      "memory": {},
+      "requests": [
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "mini_swe_agent",
+    "name": "repair",
+    "result": {
+      "reason": "completed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fix calculator.json and check that 2 + 3 equals 5"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "a",
+                "name": "read",
+                "args": {
+                  "path": "calculator.json"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "{\"operation\":\"subtract\"}",
+          "id": "a",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "b",
+                "name": "write",
+                "args": {
+                  "path": "calculator.json",
+                  "text": "{\"operation\":\"add\"}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "written",
+          "id": "b",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "c",
+                "name": "test",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "id": "c",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "Fixed and checked",
+          "turn": {
+            "text": "Fixed and checked",
+            "kind": "final",
+            "value": {
+              "answer": 5
+            },
+            "stop": "exit"
+          }
+        },
+        {
+          "role": "exit",
+          "content": "Fixed and checked"
+        }
+      ],
+      "events": [
+        {
+          "type": "environment.query",
+          "step": 0
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "a",
+          "name": "read"
+        },
+        {
+          "type": "tool.end",
+          "id": "a",
+          "value": "{\"operation\":\"subtract\"}",
+          "error": false
+        },
+        {
+          "type": "observation.formatted",
+          "count": 1
+        },
+        {
+          "type": "environment.query",
+          "step": 1
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "b",
+          "name": "write"
+        },
+        {
+          "type": "tool.end",
+          "id": "b",
+          "value": "written",
+          "error": false
+        },
+        {
+          "type": "observation.formatted",
+          "count": 1
+        },
+        {
+          "type": "environment.query",
+          "step": 2
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "c",
+          "name": "test"
+        },
+        {
+          "type": "tool.end",
+          "id": "c",
+          "value": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "error": false
+        },
+        {
+          "type": "observation.formatted",
+          "count": 1
+        },
+        {
+          "type": "environment.query",
+          "step": 3
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "run.end",
+          "reason": "completed"
+        }
+      ],
+      "effects": [
+        {
+          "id": "a",
+          "name": "read",
+          "args": {
+            "path": "calculator.json"
+          }
+        },
+        {
+          "id": "b",
+          "name": "write",
+          "args": {
+            "path": "calculator.json",
+            "text": "{\"operation\":\"add\"}"
+          }
+        },
+        {
+          "id": "c",
+          "name": "test",
+          "args": {}
+        }
+      ],
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      },
+      "memory": {},
+      "requests": [
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "c",
+                    "name": "test",
+                    "args": {}
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "passed": true,
+                "actual": 5,
+                "expected": 5
+              },
+              "id": "c",
+              "error": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "openhands",
+    "name": "repair",
+    "result": {
+      "reason": "completed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fix calculator.json and check that 2 + 3 equals 5"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "a",
+                "name": "read",
+                "args": {
+                  "path": "calculator.json"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "{\"operation\":\"subtract\"}",
+          "id": "a",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "b",
+                "name": "write",
+                "args": {
+                  "path": "calculator.json",
+                  "text": "{\"operation\":\"add\"}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "written",
+          "id": "b",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "c",
+                "name": "test",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "id": "c",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "Fixed and checked",
+          "turn": {
+            "text": "Fixed and checked",
+            "kind": "final",
+            "value": {
+              "answer": 5
+            },
+            "stop": "exit"
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "a",
+          "name": "read"
+        },
+        {
+          "type": "tool.end",
+          "id": "a",
+          "value": "{\"operation\":\"subtract\"}",
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "b",
+          "name": "write"
+        },
+        {
+          "type": "tool.end",
+          "id": "b",
+          "value": "written",
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "c",
+          "name": "test"
+        },
+        {
+          "type": "tool.end",
+          "id": "c",
+          "value": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "run.end",
+          "reason": "completed"
+        }
+      ],
+      "effects": [
+        {
+          "id": "a",
+          "name": "read",
+          "args": {
+            "path": "calculator.json"
+          }
+        },
+        {
+          "id": "b",
+          "name": "write",
+          "args": {
+            "path": "calculator.json",
+            "text": "{\"operation\":\"add\"}"
+          }
+        },
+        {
+          "id": "c",
+          "name": "test",
+          "args": {}
+        }
+      ],
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      },
+      "memory": {},
+      "requests": [
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "c",
+                    "name": "test",
+                    "args": {}
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "passed": true,
+                "actual": 5,
+                "expected": 5
+              },
+              "id": "c",
+              "error": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "deepseek_harness",
+    "name": "repair",
+    "result": {
+      "reason": "completed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fix calculator.json and check that 2 + 3 equals 5"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "a",
+                "name": "read",
+                "args": {
+                  "path": "calculator.json"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "{\"operation\":\"subtract\"}",
+          "id": "a",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "b",
+                "name": "write",
+                "args": {
+                  "path": "calculator.json",
+                  "text": "{\"operation\":\"add\"}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "written",
+          "id": "b",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "c",
+                "name": "test",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "id": "c",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "Fixed and checked",
+          "turn": {
+            "text": "Fixed and checked",
+            "kind": "final",
+            "value": {
+              "answer": 5
+            },
+            "stop": "exit"
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "context.projected",
+          "step": 0,
+          "entries": 1
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "a",
+          "name": "read"
+        },
+        {
+          "type": "tool.end",
+          "id": "a",
+          "value": "{\"operation\":\"subtract\"}",
+          "error": false
+        },
+        {
+          "type": "context.projected",
+          "step": 1,
+          "entries": 3
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "b",
+          "name": "write"
+        },
+        {
+          "type": "tool.end",
+          "id": "b",
+          "value": "written",
+          "error": false
+        },
+        {
+          "type": "context.projected",
+          "step": 2,
+          "entries": 5
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "c",
+          "name": "test"
+        },
+        {
+          "type": "tool.end",
+          "id": "c",
+          "value": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "error": false
+        },
+        {
+          "type": "context.projected",
+          "step": 3,
+          "entries": 7
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "run.end",
+          "reason": "completed"
+        }
+      ],
+      "effects": [
+        {
+          "id": "a",
+          "name": "read",
+          "args": {
+            "path": "calculator.json"
+          }
+        },
+        {
+          "id": "b",
+          "name": "write",
+          "args": {
+            "path": "calculator.json",
+            "text": "{\"operation\":\"add\"}"
+          }
+        },
+        {
+          "id": "c",
+          "name": "test",
+          "args": {}
+        }
+      ],
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      },
+      "memory": {},
+      "requests": [
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "c",
+                    "name": "test",
+                    "args": {}
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "passed": true,
+                "actual": 5,
+                "expected": 5
+              },
+              "id": "c",
+              "error": false
+            }
+          ]
+        }
+      ],
+      "journal": [
+        {
+          "type": "message",
+          "message": {
+            "role": "user",
+            "content": "Fix calculator.json and check that 2 + 3 equals 5"
+          }
+        },
+        {
+          "type": "message",
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "turn": {
+              "calls": [
+                {
+                  "id": "a",
+                  "name": "read",
+                  "args": {
+                    "path": "calculator.json"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "message",
+          "message": {
+            "role": "tool",
+            "content": "{\"operation\":\"subtract\"}",
+            "id": "a",
+            "error": false
+          }
+        },
+        {
+          "type": "message",
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "turn": {
+              "calls": [
+                {
+                  "id": "b",
+                  "name": "write",
+                  "args": {
+                    "path": "calculator.json",
+                    "text": "{\"operation\":\"add\"}"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "message",
+          "message": {
+            "role": "tool",
+            "content": "written",
+            "id": "b",
+            "error": false
+          }
+        },
+        {
+          "type": "message",
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "turn": {
+              "calls": [
+                {
+                  "id": "c",
+                  "name": "test",
+                  "args": {}
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "message",
+          "message": {
+            "role": "tool",
+            "content": {
+              "passed": true,
+              "actual": 5,
+              "expected": 5
+            },
+            "id": "c",
+            "error": false
+          }
+        },
+        {
+          "type": "message",
+          "message": {
+            "role": "assistant",
+            "content": "Fixed and checked",
+            "turn": {
+              "text": "Fixed and checked",
+              "kind": "final",
+              "value": {
+                "answer": 5
+              },
+              "stop": "exit"
+            }
+          }
+        },
+        {
+          "type": "turn.end",
+          "reason": "completed"
+        }
+      ]
+    }
+  },
+  {
+    "id": "smolagents",
+    "name": "repair",
+    "result": {
+      "reason": "completed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fix calculator.json and check that 2 + 3 equals 5"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "code_py": "state_result = await tool('read', {'path': 'calculator.json'})",
+            "code_ts": "state_result = await tool(\"read\", {\"path\": \"calculator.json\"});"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "{\"operation\":\"subtract\"}",
+          "id": "code-1",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "code_py": "state_result = await tool('write', {'path': 'calculator.json', 'text': '{\"operation\":\"add\"}'})",
+            "code_ts": "state_result = await tool(\"write\", {\"path\": \"calculator.json\", \"text\": \"{\\\"operation\\\":\\\"add\\\"}\"});"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "written",
+          "id": "code-2",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "code_py": "state_result = await tool('test', {})",
+            "code_ts": "state_result = await tool(\"test\", {});"
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "id": "code-3",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "code_py": "final_answer(5)",
+            "code_ts": "final_answer(5);"
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "action_step",
+          "step": 0
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "code-1",
+          "name": "read"
+        },
+        {
+          "type": "tool.end",
+          "id": "code-1",
+          "value": "{\"operation\":\"subtract\"}",
+          "error": false
+        },
+        {
+          "type": "code.executed"
+        },
+        {
+          "type": "action_step",
+          "step": 1
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "code-2",
+          "name": "write"
+        },
+        {
+          "type": "tool.end",
+          "id": "code-2",
+          "value": "written",
+          "error": false
+        },
+        {
+          "type": "code.executed"
+        },
+        {
+          "type": "action_step",
+          "step": 2
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "code-3",
+          "name": "test"
+        },
+        {
+          "type": "tool.end",
+          "id": "code-3",
+          "value": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "error": false
+        },
+        {
+          "type": "code.executed"
+        },
+        {
+          "type": "action_step",
+          "step": 3
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "code.executed"
+        },
+        {
+          "type": "run.end",
+          "reason": "completed"
+        }
+      ],
+      "effects": [
+        {
+          "id": "code-1",
+          "name": "read",
+          "args": {
+            "path": "calculator.json"
+          }
+        },
+        {
+          "id": "code-2",
+          "name": "write",
+          "args": {
+            "path": "calculator.json",
+            "text": "{\"operation\":\"add\"}"
+          }
+        },
+        {
+          "id": "code-3",
+          "name": "test",
+          "args": {}
+        }
+      ],
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      },
+      "memory": {},
+      "requests": [
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "code_py": "state_result = await tool('read', {'path': 'calculator.json'})",
+                "code_ts": "state_result = await tool(\"read\", {\"path\": \"calculator.json\"});"
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "code-1",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "code_py": "state_result = await tool('read', {'path': 'calculator.json'})",
+                "code_ts": "state_result = await tool(\"read\", {\"path\": \"calculator.json\"});"
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "code-1",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "code_py": "state_result = await tool('write', {'path': 'calculator.json', 'text': '{\"operation\":\"add\"}'})",
+                "code_ts": "state_result = await tool(\"write\", {\"path\": \"calculator.json\", \"text\": \"{\\\"operation\\\":\\\"add\\\"}\"});"
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "code-2",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "code_py": "state_result = await tool('read', {'path': 'calculator.json'})",
+                "code_ts": "state_result = await tool(\"read\", {\"path\": \"calculator.json\"});"
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "code-1",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "code_py": "state_result = await tool('write', {'path': 'calculator.json', 'text': '{\"operation\":\"add\"}'})",
+                "code_ts": "state_result = await tool(\"write\", {\"path\": \"calculator.json\", \"text\": \"{\\\"operation\\\":\\\"add\\\"}\"});"
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "code-2",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "code_py": "state_result = await tool('test', {})",
+                "code_ts": "state_result = await tool(\"test\", {});"
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "passed": true,
+                "actual": 5,
+                "expected": 5
+              },
+              "id": "code-3",
+              "error": false
+            }
+          ]
+        }
+      ],
+      "answer": 5,
+      "state": {}
+    }
+  },
+  {
+    "id": "pydantic_ai",
+    "name": "repair",
+    "result": {
+      "reason": "completed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fix calculator.json and check that 2 + 3 equals 5"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "a",
+                "name": "read",
+                "args": {
+                  "path": "calculator.json"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "{\"operation\":\"subtract\"}",
+          "id": "a",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "b",
+                "name": "write",
+                "args": {
+                  "path": "calculator.json",
+                  "text": "{\"operation\":\"add\"}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "written",
+          "id": "b",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "c",
+                "name": "test",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "id": "c",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "Fixed and checked",
+          "turn": {
+            "text": "Fixed and checked",
+            "kind": "final",
+            "value": {
+              "answer": 5
+            },
+            "stop": "exit"
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "a",
+          "name": "read"
+        },
+        {
+          "type": "tool.end",
+          "id": "a",
+          "value": "{\"operation\":\"subtract\"}",
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "b",
+          "name": "write"
+        },
+        {
+          "type": "tool.end",
+          "id": "b",
+          "value": "written",
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "c",
+          "name": "test"
+        },
+        {
+          "type": "tool.end",
+          "id": "c",
+          "value": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "output.validated",
+          "valid": true
+        },
+        {
+          "type": "run.end",
+          "reason": "completed"
+        }
+      ],
+      "effects": [
+        {
+          "id": "a",
+          "name": "read",
+          "args": {
+            "path": "calculator.json"
+          }
+        },
+        {
+          "id": "b",
+          "name": "write",
+          "args": {
+            "path": "calculator.json",
+            "text": "{\"operation\":\"add\"}"
+          }
+        },
+        {
+          "id": "c",
+          "name": "test",
+          "args": {}
+        }
+      ],
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      },
+      "memory": {},
+      "requests": [
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "c",
+                    "name": "test",
+                    "args": {}
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "passed": true,
+                "actual": 5,
+                "expected": 5
+              },
+              "id": "c",
+              "error": false
+            }
+          ]
+        }
+      ],
+      "output": {
+        "answer": 5
+      }
+    }
+  },
+  {
+    "id": "openai_agents",
+    "name": "repair",
+    "result": {
+      "reason": "completed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fix calculator.json and check that 2 + 3 equals 5"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "a",
+                "name": "read",
+                "args": {
+                  "path": "calculator.json"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "{\"operation\":\"subtract\"}",
+          "id": "a",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "b",
+                "name": "write",
+                "args": {
+                  "path": "calculator.json",
+                  "text": "{\"operation\":\"add\"}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "written",
+          "id": "b",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "c",
+                "name": "test",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "id": "c",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "Fixed and checked",
+          "turn": {
+            "text": "Fixed and checked",
+            "kind": "final",
+            "value": {
+              "answer": 5
+            },
+            "stop": "exit"
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "a",
+          "name": "read"
+        },
+        {
+          "type": "tool.end",
+          "id": "a",
+          "value": "{\"operation\":\"subtract\"}",
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "b",
+          "name": "write"
+        },
+        {
+          "type": "tool.end",
+          "id": "b",
+          "value": "written",
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "c",
+          "name": "test"
+        },
+        {
+          "type": "tool.end",
+          "id": "c",
+          "value": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "run.end",
+          "reason": "completed"
+        }
+      ],
+      "effects": [
+        {
+          "id": "a",
+          "name": "read",
+          "args": {
+            "path": "calculator.json"
+          }
+        },
+        {
+          "id": "b",
+          "name": "write",
+          "args": {
+            "path": "calculator.json",
+            "text": "{\"operation\":\"add\"}"
+          }
+        },
+        {
+          "id": "c",
+          "name": "test",
+          "args": {}
+        }
+      ],
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      },
+      "memory": {},
+      "requests": [
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "c",
+                    "name": "test",
+                    "args": {}
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "passed": true,
+                "actual": 5,
+                "expected": 5
+              },
+              "id": "c",
+              "error": false
+            }
+          ]
+        }
+      ],
+      "active_agent": "main"
+    }
+  },
+  {
+    "id": "letta",
+    "name": "repair",
+    "result": {
+      "reason": "completed",
+      "messages": [
+        {
+          "role": "system",
+          "content": {}
+        },
+        {
+          "role": "user",
+          "content": "Fix calculator.json and check that 2 + 3 equals 5"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "a",
+                "name": "read",
+                "args": {
+                  "path": "calculator.json"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "{\"operation\":\"subtract\"}",
+          "id": "a",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "b",
+                "name": "write",
+                "args": {
+                  "path": "calculator.json",
+                  "text": "{\"operation\":\"add\"}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "written",
+          "id": "b",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "c",
+                "name": "test",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "id": "c",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "Fixed and checked",
+          "turn": {
+            "text": "Fixed and checked",
+            "kind": "final",
+            "value": {
+              "answer": 5
+            },
+            "stop": "exit"
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "memory.projected",
+          "keys": []
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "a",
+          "name": "read"
+        },
+        {
+          "type": "tool.end",
+          "id": "a",
+          "value": "{\"operation\":\"subtract\"}",
+          "error": false
+        },
+        {
+          "type": "memory.projected",
+          "keys": []
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "b",
+          "name": "write"
+        },
+        {
+          "type": "tool.end",
+          "id": "b",
+          "value": "written",
+          "error": false
+        },
+        {
+          "type": "memory.projected",
+          "keys": []
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "c",
+          "name": "test"
+        },
+        {
+          "type": "tool.end",
+          "id": "c",
+          "value": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "error": false
+        },
+        {
+          "type": "memory.projected",
+          "keys": []
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "transcript.appended",
+          "steps": 4
+        },
+        {
+          "type": "reflection.trigger_consumed",
+          "compaction": false
+        },
+        {
+          "type": "run.end",
+          "reason": "completed"
+        }
+      ],
+      "effects": [
+        {
+          "id": "a",
+          "name": "read",
+          "args": {
+            "path": "calculator.json"
+          }
+        },
+        {
+          "id": "b",
+          "name": "write",
+          "args": {
+            "path": "calculator.json",
+            "text": "{\"operation\":\"add\"}"
+          }
+        },
+        {
+          "id": "c",
+          "name": "test",
+          "args": {}
+        }
+      ],
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      },
+      "memory": {},
+      "requests": [
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "system",
+              "content": {}
+            },
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "system",
+              "content": {}
+            },
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "system",
+              "content": {}
+            },
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "system",
+              "content": {}
+            },
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "c",
+                    "name": "test",
+                    "args": {}
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "passed": true,
+                "actual": 5,
+                "expected": 5
+              },
+              "id": "c",
+              "error": false
+            }
+          ]
+        }
+      ],
+      "steps": 4
+    }
+  },
+  {
+    "id": "rlm",
+    "name": "repair",
+    "result": {
+      "reason": "completed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fix calculator.json and check that 2 + 3 equals 5"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "code_py": "state_result = await tool('read', {'path': 'calculator.json'})",
+            "code_ts": "state_result = await tool(\"read\", {\"path\": \"calculator.json\"});"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "{\"operation\":\"subtract\"}",
+          "id": "repl-0-1",
+          "error": false
+        },
+        {
+          "role": "tool",
+          "content": "REPL_OK"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "code_py": "state_result = await tool('write', {'path': 'calculator.json', 'text': '{\"operation\":\"add\"}'})",
+            "code_ts": "state_result = await tool(\"write\", {\"path\": \"calculator.json\", \"text\": \"{\\\"operation\\\":\\\"add\\\"}\"});"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "written",
+          "id": "repl-0-2",
+          "error": false
+        },
+        {
+          "role": "tool",
+          "content": "REPL_OK"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "code_py": "state_result = await tool('test', {})",
+            "code_ts": "state_result = await tool(\"test\", {});"
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "id": "repl-0-3",
+          "error": false
+        },
+        {
+          "role": "tool",
+          "content": "REPL_OK"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "code_py": "answer['content'] = 5\nanswer['ready'] = True",
+            "code_ts": "answer.content = 5; answer.ready = true;"
+          }
+        },
+        {
+          "role": "tool",
+          "content": "REPL_OK"
+        }
+      ],
+      "events": [
+        {
+          "type": "model.request",
+          "agent": "root"
+        },
+        {
+          "type": "model.response",
+          "agent": "root"
+        },
+        {
+          "type": "tool.start",
+          "id": "repl-0-1",
+          "name": "read"
+        },
+        {
+          "type": "tool.end",
+          "id": "repl-0-1",
+          "value": "{\"operation\":\"subtract\"}",
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "root"
+        },
+        {
+          "type": "model.response",
+          "agent": "root"
+        },
+        {
+          "type": "tool.start",
+          "id": "repl-0-2",
+          "name": "write"
+        },
+        {
+          "type": "tool.end",
+          "id": "repl-0-2",
+          "value": "written",
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "root"
+        },
+        {
+          "type": "model.response",
+          "agent": "root"
+        },
+        {
+          "type": "tool.start",
+          "id": "repl-0-3",
+          "name": "test"
+        },
+        {
+          "type": "tool.end",
+          "id": "repl-0-3",
+          "value": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "root"
+        },
+        {
+          "type": "model.response",
+          "agent": "root"
+        },
+        {
+          "type": "run.end",
+          "reason": "completed"
+        }
+      ],
+      "effects": [
+        {
+          "id": "repl-0-1",
+          "name": "read",
+          "args": {
+            "path": "calculator.json"
+          }
+        },
+        {
+          "id": "repl-0-2",
+          "name": "write",
+          "args": {
+            "path": "calculator.json",
+            "text": "{\"operation\":\"add\"}"
+          }
+        },
+        {
+          "id": "repl-0-3",
+          "name": "test",
+          "args": {}
+        }
+      ],
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      },
+      "memory": {},
+      "requests": [
+        {
+          "agent": "root",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            }
+          ]
+        },
+        {
+          "agent": "root",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "code_py": "state_result = await tool('read', {'path': 'calculator.json'})",
+                "code_ts": "state_result = await tool(\"read\", {\"path\": \"calculator.json\"});"
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "repl-0-1",
+              "error": false
+            },
+            {
+              "role": "tool",
+              "content": "REPL_OK"
+            }
+          ]
+        },
+        {
+          "agent": "root",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "code_py": "state_result = await tool('read', {'path': 'calculator.json'})",
+                "code_ts": "state_result = await tool(\"read\", {\"path\": \"calculator.json\"});"
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "repl-0-1",
+              "error": false
+            },
+            {
+              "role": "tool",
+              "content": "REPL_OK"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "code_py": "state_result = await tool('write', {'path': 'calculator.json', 'text': '{\"operation\":\"add\"}'})",
+                "code_ts": "state_result = await tool(\"write\", {\"path\": \"calculator.json\", \"text\": \"{\\\"operation\\\":\\\"add\\\"}\"});"
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "repl-0-2",
+              "error": false
+            },
+            {
+              "role": "tool",
+              "content": "REPL_OK"
+            }
+          ]
+        },
+        {
+          "agent": "root",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "code_py": "state_result = await tool('read', {'path': 'calculator.json'})",
+                "code_ts": "state_result = await tool(\"read\", {\"path\": \"calculator.json\"});"
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "repl-0-1",
+              "error": false
+            },
+            {
+              "role": "tool",
+              "content": "REPL_OK"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "code_py": "state_result = await tool('write', {'path': 'calculator.json', 'text': '{\"operation\":\"add\"}'})",
+                "code_ts": "state_result = await tool(\"write\", {\"path\": \"calculator.json\", \"text\": \"{\\\"operation\\\":\\\"add\\\"}\"});"
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "repl-0-2",
+              "error": false
+            },
+            {
+              "role": "tool",
+              "content": "REPL_OK"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "code_py": "state_result = await tool('test', {})",
+                "code_ts": "state_result = await tool(\"test\", {});"
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "passed": true,
+                "actual": 5,
+                "expected": 5
+              },
+              "id": "repl-0-3",
+              "error": false
+            },
+            {
+              "role": "tool",
+              "content": "REPL_OK"
+            }
+          ]
+        }
+      ],
+      "answer": 5
+    }
+  },
+  {
+    "id": "google_adk",
+    "name": "repair",
+    "result": {
+      "reason": "completed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fix calculator.json and check that 2 + 3 equals 5"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "a",
+                "name": "read",
+                "args": {
+                  "path": "calculator.json"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "{\"operation\":\"subtract\"}",
+          "id": "a",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "b",
+                "name": "write",
+                "args": {
+                  "path": "calculator.json",
+                  "text": "{\"operation\":\"add\"}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "written",
+          "id": "b",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "c",
+                "name": "test",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "id": "c",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "Fixed and checked",
+          "turn": {
+            "text": "Fixed and checked",
+            "kind": "final",
+            "value": {
+              "answer": 5
+            },
+            "stop": "exit"
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "node.start",
+          "node": "model"
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "node.done",
+          "node": "model"
+        },
+        {
+          "type": "node.start",
+          "node": "tools"
+        },
+        {
+          "type": "tool.start",
+          "id": "a",
+          "name": "read"
+        },
+        {
+          "type": "tool.end",
+          "id": "a",
+          "value": "{\"operation\":\"subtract\"}",
+          "error": false
+        },
+        {
+          "type": "node.done",
+          "node": "tools"
+        },
+        {
+          "type": "node.start",
+          "node": "model"
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "node.done",
+          "node": "model"
+        },
+        {
+          "type": "node.start",
+          "node": "tools"
+        },
+        {
+          "type": "tool.start",
+          "id": "b",
+          "name": "write"
+        },
+        {
+          "type": "tool.end",
+          "id": "b",
+          "value": "written",
+          "error": false
+        },
+        {
+          "type": "node.done",
+          "node": "tools"
+        },
+        {
+          "type": "node.start",
+          "node": "model"
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "node.done",
+          "node": "model"
+        },
+        {
+          "type": "node.start",
+          "node": "tools"
+        },
+        {
+          "type": "tool.start",
+          "id": "c",
+          "name": "test"
+        },
+        {
+          "type": "tool.end",
+          "id": "c",
+          "value": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "error": false
+        },
+        {
+          "type": "node.done",
+          "node": "tools"
+        },
+        {
+          "type": "node.start",
+          "node": "model"
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "node.done",
+          "node": "model"
+        },
+        {
+          "type": "run.end",
+          "reason": "completed"
+        }
+      ],
+      "effects": [
+        {
+          "id": "a",
+          "name": "read",
+          "args": {
+            "path": "calculator.json"
+          }
+        },
+        {
+          "id": "b",
+          "name": "write",
+          "args": {
+            "path": "calculator.json",
+            "text": "{\"operation\":\"add\"}"
+          }
+        },
+        {
+          "id": "c",
+          "name": "test",
+          "args": {}
+        }
+      ],
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      },
+      "memory": {},
+      "requests": [
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "c",
+                    "name": "test",
+                    "args": {}
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "passed": true,
+                "actual": 5,
+                "expected": 5
+              },
+              "id": "c",
+              "error": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "ag2",
+    "name": "repair",
+    "result": {
+      "reason": "completed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fix calculator.json and check that 2 + 3 equals 5"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "a",
+                "name": "read",
+                "args": {
+                  "path": "calculator.json"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "{\"operation\":\"subtract\"}",
+          "id": "a",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "b",
+                "name": "write",
+                "args": {
+                  "path": "calculator.json",
+                  "text": "{\"operation\":\"add\"}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "written",
+          "id": "b",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "c",
+                "name": "test",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "id": "c",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "Fixed and checked",
+          "turn": {
+            "text": "Fixed and checked",
+            "kind": "final",
+            "value": {
+              "answer": 5
+            },
+            "stop": "exit"
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "envelope.accepted",
+          "sender": "main",
+          "turn": 1
+        },
+        {
+          "type": "tool.start",
+          "id": "a",
+          "name": "read"
+        },
+        {
+          "type": "tool.end",
+          "id": "a",
+          "value": "{\"operation\":\"subtract\"}",
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "envelope.accepted",
+          "sender": "main",
+          "turn": 2
+        },
+        {
+          "type": "tool.start",
+          "id": "b",
+          "name": "write"
+        },
+        {
+          "type": "tool.end",
+          "id": "b",
+          "value": "written",
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "envelope.accepted",
+          "sender": "main",
+          "turn": 3
+        },
+        {
+          "type": "tool.start",
+          "id": "c",
+          "name": "test"
+        },
+        {
+          "type": "tool.end",
+          "id": "c",
+          "value": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "error": false
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "envelope.accepted",
+          "sender": "main",
+          "turn": 4
+        },
+        {
+          "type": "run.end",
+          "reason": "completed"
+        }
+      ],
+      "effects": [
+        {
+          "id": "a",
+          "name": "read",
+          "args": {
+            "path": "calculator.json"
+          }
+        },
+        {
+          "id": "b",
+          "name": "write",
+          "args": {
+            "path": "calculator.json",
+            "text": "{\"operation\":\"add\"}"
+          }
+        },
+        {
+          "id": "c",
+          "name": "test",
+          "args": {}
+        }
+      ],
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      },
+      "memory": {},
+      "requests": [
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "c",
+                    "name": "test",
+                    "args": {}
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "passed": true,
+                "actual": 5,
+                "expected": 5
+              },
+              "id": "c",
+              "error": false
+            }
+          ]
+        }
+      ],
+      "envelopes": [
+        {
+          "sender": "main",
+          "text": "",
+          "turn": 1
+        },
+        {
+          "sender": "main",
+          "text": "",
+          "turn": 2
+        },
+        {
+          "sender": "main",
+          "text": "",
+          "turn": 3
+        },
+        {
+          "sender": "main",
+          "text": "Fixed and checked",
+          "turn": 4
+        }
+      ],
+      "context": {}
+    }
+  },
+  {
+    "id": "metagpt",
+    "name": "repair",
+    "result": {
+      "reason": "completed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fix calculator.json and check that 2 + 3 equals 5"
+        },
+        {
+          "role": "user",
+          "content": [
+            "Fix calculator.json and check that 2 + 3 equals 5"
+          ],
+          "role_name": "worker"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "a",
+                "name": "read",
+                "args": {
+                  "path": "calculator.json"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "{\"operation\":\"subtract\"}",
+          "id": "a",
+          "error": false
+        },
+        {
+          "role": "user",
+          "content": [
+            ""
+          ],
+          "role_name": "worker"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "b",
+                "name": "write",
+                "args": {
+                  "path": "calculator.json",
+                  "text": "{\"operation\":\"add\"}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "written",
+          "id": "b",
+          "error": false
+        },
+        {
+          "role": "user",
+          "content": [
+            ""
+          ],
+          "role_name": "worker"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "c",
+                "name": "test",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "id": "c",
+          "error": false
+        },
+        {
+          "role": "user",
+          "content": [
+            ""
+          ],
+          "role_name": "worker"
+        },
+        {
+          "role": "assistant",
+          "content": "Fixed and checked",
+          "turn": {
+            "text": "Fixed and checked",
+            "kind": "final",
+            "value": {
+              "answer": 5
+            },
+            "stop": "exit"
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "role.observe",
+          "role": "worker",
+          "ids": [
+            "initial"
+          ]
+        },
+        {
+          "type": "model.request",
+          "agent": "worker"
+        },
+        {
+          "type": "model.response",
+          "agent": "worker"
+        },
+        {
+          "type": "tool.start",
+          "id": "a",
+          "name": "read"
+        },
+        {
+          "type": "tool.end",
+          "id": "a",
+          "value": "{\"operation\":\"subtract\"}",
+          "error": false
+        },
+        {
+          "type": "role.publish",
+          "role": "worker",
+          "cause": "task"
+        },
+        {
+          "type": "role.observe",
+          "role": "worker",
+          "ids": [
+            "message-1"
+          ]
+        },
+        {
+          "type": "model.request",
+          "agent": "worker"
+        },
+        {
+          "type": "model.response",
+          "agent": "worker"
+        },
+        {
+          "type": "tool.start",
+          "id": "b",
+          "name": "write"
+        },
+        {
+          "type": "tool.end",
+          "id": "b",
+          "value": "written",
+          "error": false
+        },
+        {
+          "type": "role.publish",
+          "role": "worker",
+          "cause": "task"
+        },
+        {
+          "type": "role.observe",
+          "role": "worker",
+          "ids": [
+            "message-2"
+          ]
+        },
+        {
+          "type": "model.request",
+          "agent": "worker"
+        },
+        {
+          "type": "model.response",
+          "agent": "worker"
+        },
+        {
+          "type": "tool.start",
+          "id": "c",
+          "name": "test"
+        },
+        {
+          "type": "tool.end",
+          "id": "c",
+          "value": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "error": false
+        },
+        {
+          "type": "role.publish",
+          "role": "worker",
+          "cause": "task"
+        },
+        {
+          "type": "role.observe",
+          "role": "worker",
+          "ids": [
+            "message-3"
+          ]
+        },
+        {
+          "type": "model.request",
+          "agent": "worker"
+        },
+        {
+          "type": "model.response",
+          "agent": "worker"
+        },
+        {
+          "type": "role.publish",
+          "role": "worker",
+          "cause": "done"
+        },
+        {
+          "type": "run.end",
+          "reason": "completed"
+        }
+      ],
+      "effects": [
+        {
+          "id": "a",
+          "name": "read",
+          "args": {
+            "path": "calculator.json"
+          }
+        },
+        {
+          "id": "b",
+          "name": "write",
+          "args": {
+            "path": "calculator.json",
+            "text": "{\"operation\":\"add\"}"
+          }
+        },
+        {
+          "id": "c",
+          "name": "test",
+          "args": {}
+        }
+      ],
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      },
+      "memory": {},
+      "requests": [
+        {
+          "agent": "worker",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "user",
+              "content": [
+                "Fix calculator.json and check that 2 + 3 equals 5"
+              ],
+              "role_name": "worker"
+            }
+          ]
+        },
+        {
+          "agent": "worker",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "user",
+              "content": [
+                "Fix calculator.json and check that 2 + 3 equals 5"
+              ],
+              "role_name": "worker"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "user",
+              "content": [
+                ""
+              ],
+              "role_name": "worker"
+            }
+          ]
+        },
+        {
+          "agent": "worker",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "user",
+              "content": [
+                "Fix calculator.json and check that 2 + 3 equals 5"
+              ],
+              "role_name": "worker"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "user",
+              "content": [
+                ""
+              ],
+              "role_name": "worker"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            },
+            {
+              "role": "user",
+              "content": [
+                ""
+              ],
+              "role_name": "worker"
+            }
+          ]
+        },
+        {
+          "agent": "worker",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "user",
+              "content": [
+                "Fix calculator.json and check that 2 + 3 equals 5"
+              ],
+              "role_name": "worker"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "user",
+              "content": [
+                ""
+              ],
+              "role_name": "worker"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            },
+            {
+              "role": "user",
+              "content": [
+                ""
+              ],
+              "role_name": "worker"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "c",
+                    "name": "test",
+                    "args": {}
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "passed": true,
+                "actual": 5,
+                "expected": 5
+              },
+              "id": "c",
+              "error": false
+            },
+            {
+              "role": "user",
+              "content": [
+                ""
+              ],
+              "role_name": "worker"
+            }
+          ]
+        }
+      ],
+      "bus": [
+        {
+          "id": "initial",
+          "cause": "task",
+          "text": "Fix calculator.json and check that 2 + 3 equals 5"
+        },
+        {
+          "id": "message-1",
+          "cause": "task",
+          "text": ""
+        },
+        {
+          "id": "message-2",
+          "cause": "task",
+          "text": ""
+        },
+        {
+          "id": "message-3",
+          "cause": "task",
+          "text": ""
+        },
+        {
+          "id": "message-4",
+          "cause": "done",
+          "text": "Fixed and checked"
+        }
+      ]
+    }
+  },
+  {
+    "id": "langgraph",
+    "name": "repair",
+    "result": {
+      "reason": "completed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fix calculator.json and check that 2 + 3 equals 5"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "a",
+                "name": "read",
+                "args": {
+                  "path": "calculator.json"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "{\"operation\":\"subtract\"}",
+          "id": "a",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "b",
+                "name": "write",
+                "args": {
+                  "path": "calculator.json",
+                  "text": "{\"operation\":\"add\"}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "written",
+          "id": "b",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "c",
+                "name": "test",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "id": "c",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "Fixed and checked",
+          "turn": {
+            "text": "Fixed and checked",
+            "kind": "final",
+            "value": {
+              "answer": 5
+            },
+            "stop": "exit"
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "graph.node",
+          "node": "model"
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "graph.node",
+          "node": "tools"
+        },
+        {
+          "type": "tool.start",
+          "id": "a",
+          "name": "read"
+        },
+        {
+          "type": "tool.end",
+          "id": "a",
+          "value": "{\"operation\":\"subtract\"}",
+          "error": false
+        },
+        {
+          "type": "graph.node",
+          "node": "model"
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "graph.node",
+          "node": "tools"
+        },
+        {
+          "type": "tool.start",
+          "id": "b",
+          "name": "write"
+        },
+        {
+          "type": "tool.end",
+          "id": "b",
+          "value": "written",
+          "error": false
+        },
+        {
+          "type": "graph.node",
+          "node": "model"
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "graph.node",
+          "node": "tools"
+        },
+        {
+          "type": "tool.start",
+          "id": "c",
+          "name": "test"
+        },
+        {
+          "type": "tool.end",
+          "id": "c",
+          "value": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "error": false
+        },
+        {
+          "type": "graph.node",
+          "node": "model"
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "run.end",
+          "reason": "completed"
+        }
+      ],
+      "effects": [
+        {
+          "id": "a",
+          "name": "read",
+          "args": {
+            "path": "calculator.json"
+          }
+        },
+        {
+          "id": "b",
+          "name": "write",
+          "args": {
+            "path": "calculator.json",
+            "text": "{\"operation\":\"add\"}"
+          }
+        },
+        {
+          "id": "c",
+          "name": "test",
+          "args": {}
+        }
+      ],
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      },
+      "memory": {},
+      "requests": [
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "c",
+                    "name": "test",
+                    "args": {}
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "passed": true,
+                "actual": 5,
+                "expected": 5
+              },
+              "id": "c",
+              "error": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "llamaindex",
+    "name": "repair",
+    "result": {
+      "reason": "completed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fix calculator.json and check that 2 + 3 equals 5"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "a",
+                "name": "read",
+                "args": {
+                  "path": "calculator.json"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "{\"operation\":\"subtract\"}",
+          "id": "a",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "b",
+                "name": "write",
+                "args": {
+                  "path": "calculator.json",
+                  "text": "{\"operation\":\"add\"}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "written",
+          "id": "b",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "c",
+                "name": "test",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "id": "c",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "Fixed and checked",
+          "turn": {
+            "text": "Fixed and checked",
+            "kind": "final",
+            "value": {
+              "answer": 5
+            },
+            "stop": "exit"
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "workflow.event",
+          "kind": "AgentInput"
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "a",
+          "name": "read"
+        },
+        {
+          "type": "tool.end",
+          "id": "a",
+          "value": "{\"operation\":\"subtract\"}",
+          "error": false
+        },
+        {
+          "type": "workflow.event",
+          "kind": "ToolResult"
+        },
+        {
+          "type": "tool_results.collected",
+          "count": 1
+        },
+        {
+          "type": "workflow.event",
+          "kind": "AgentInput"
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "b",
+          "name": "write"
+        },
+        {
+          "type": "tool.end",
+          "id": "b",
+          "value": "written",
+          "error": false
+        },
+        {
+          "type": "workflow.event",
+          "kind": "ToolResult"
+        },
+        {
+          "type": "tool_results.collected",
+          "count": 1
+        },
+        {
+          "type": "workflow.event",
+          "kind": "AgentInput"
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "tool.start",
+          "id": "c",
+          "name": "test"
+        },
+        {
+          "type": "tool.end",
+          "id": "c",
+          "value": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "error": false
+        },
+        {
+          "type": "workflow.event",
+          "kind": "ToolResult"
+        },
+        {
+          "type": "tool_results.collected",
+          "count": 1
+        },
+        {
+          "type": "workflow.event",
+          "kind": "AgentInput"
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "run.end",
+          "reason": "completed"
+        }
+      ],
+      "effects": [
+        {
+          "id": "a",
+          "name": "read",
+          "args": {
+            "path": "calculator.json"
+          }
+        },
+        {
+          "id": "b",
+          "name": "write",
+          "args": {
+            "path": "calculator.json",
+            "text": "{\"operation\":\"add\"}"
+          }
+        },
+        {
+          "id": "c",
+          "name": "test",
+          "args": {}
+        }
+      ],
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      },
+      "memory": {},
+      "requests": [
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "c",
+                    "name": "test",
+                    "args": {}
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "passed": true,
+                "actual": 5,
+                "expected": 5
+              },
+              "id": "c",
+              "error": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "mastra",
+    "name": "repair",
+    "result": {
+      "reason": "completed",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Fix calculator.json and check that 2 + 3 equals 5"
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "a",
+                "name": "read",
+                "args": {
+                  "path": "calculator.json"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "{\"operation\":\"subtract\"}",
+          "id": "a",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "b",
+                "name": "write",
+                "args": {
+                  "path": "calculator.json",
+                  "text": "{\"operation\":\"add\"}"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": "written",
+          "id": "b",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "turn": {
+            "calls": [
+              {
+                "id": "c",
+                "name": "test",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "id": "c",
+          "error": false
+        },
+        {
+          "role": "assistant",
+          "content": "Fixed and checked",
+          "turn": {
+            "text": "Fixed and checked",
+            "kind": "final",
+            "value": {
+              "answer": 5
+            },
+            "stop": "exit"
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "workflow.stage",
+          "stage": "model",
+          "iteration": 0
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "tools",
+          "iteration": 0
+        },
+        {
+          "type": "tool.start",
+          "id": "a",
+          "name": "read"
+        },
+        {
+          "type": "tool.end",
+          "id": "a",
+          "value": "{\"operation\":\"subtract\"}",
+          "error": false
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "mapping",
+          "iteration": 0
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "background",
+          "iteration": 0
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "signals",
+          "iteration": 0
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "complete",
+          "iteration": 0
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "goal",
+          "iteration": 0
+        },
+        {
+          "type": "continuation.decided",
+          "verdict": "done"
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "model",
+          "iteration": 1
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "tools",
+          "iteration": 1
+        },
+        {
+          "type": "tool.start",
+          "id": "b",
+          "name": "write"
+        },
+        {
+          "type": "tool.end",
+          "id": "b",
+          "value": "written",
+          "error": false
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "mapping",
+          "iteration": 1
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "background",
+          "iteration": 1
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "signals",
+          "iteration": 1
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "complete",
+          "iteration": 1
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "goal",
+          "iteration": 1
+        },
+        {
+          "type": "continuation.decided",
+          "verdict": "done"
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "model",
+          "iteration": 2
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "tools",
+          "iteration": 2
+        },
+        {
+          "type": "tool.start",
+          "id": "c",
+          "name": "test"
+        },
+        {
+          "type": "tool.end",
+          "id": "c",
+          "value": {
+            "passed": true,
+            "actual": 5,
+            "expected": 5
+          },
+          "error": false
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "mapping",
+          "iteration": 2
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "background",
+          "iteration": 2
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "signals",
+          "iteration": 2
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "complete",
+          "iteration": 2
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "goal",
+          "iteration": 2
+        },
+        {
+          "type": "continuation.decided",
+          "verdict": "done"
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "model",
+          "iteration": 3
+        },
+        {
+          "type": "model.request",
+          "agent": "main"
+        },
+        {
+          "type": "model.response",
+          "agent": "main"
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "tools",
+          "iteration": 3
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "mapping",
+          "iteration": 3
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "background",
+          "iteration": 3
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "signals",
+          "iteration": 3
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "complete",
+          "iteration": 3
+        },
+        {
+          "type": "workflow.stage",
+          "stage": "goal",
+          "iteration": 3
+        },
+        {
+          "type": "continuation.decided",
+          "verdict": "done"
+        },
+        {
+          "type": "run.end",
+          "reason": "completed"
+        }
+      ],
+      "effects": [
+        {
+          "id": "a",
+          "name": "read",
+          "args": {
+            "path": "calculator.json"
+          }
+        },
+        {
+          "id": "b",
+          "name": "write",
+          "args": {
+            "path": "calculator.json",
+            "text": "{\"operation\":\"add\"}"
+          }
+        },
+        {
+          "id": "c",
+          "name": "test",
+          "args": {}
+        }
+      ],
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      },
+      "memory": {},
+      "requests": [
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            }
+          ]
+        },
+        {
+          "agent": "main",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Fix calculator.json and check that 2 + 3 equals 5"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "a",
+                    "name": "read",
+                    "args": {
+                      "path": "calculator.json"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "{\"operation\":\"subtract\"}",
+              "id": "a",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "b",
+                    "name": "write",
+                    "args": {
+                      "path": "calculator.json",
+                      "text": "{\"operation\":\"add\"}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "written",
+              "id": "b",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "c",
+                    "name": "test",
+                    "args": {}
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": {
+                "passed": true,
+                "actual": 5,
+                "expected": 5
+              },
+              "id": "c",
+              "error": false
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,20 @@
+test_adk_fast_successor_runs_before_slow_sibling_finishes (test_python.SchedulingTests.test_adk_fast_successor_runs_before_slow_sibling_finishes) ... ok
+test_adk_limit_settles_started_work_before_return (test_python.SchedulingTests.test_adk_limit_settles_started_work_before_return) ... ok
+test_aider_cancel_before_direct_edit (test_python.SchedulingTests.test_aider_cancel_before_direct_edit) ... ok
+test_cancel_at_model_boundary_has_no_effect (test_python.SchedulingTests.test_cancel_at_model_boundary_has_no_effect) ... ok
+test_langgraph_checkpoint_resumes_at_tools (test_python.SchedulingTests.test_langgraph_checkpoint_resumes_at_tools) ... ok
+test_llama_event_limit_cleans_up_blocked_tools (test_python.SchedulingTests.test_llama_event_limit_cleans_up_blocked_tools) ... ok
+test_llama_fanin_waits_for_every_tool (test_python.SchedulingTests.test_llama_fanin_waits_for_every_tool) ... ok
+test_mastra_resume_after_signal_drain_preserves_continuation (test_python.SchedulingTests.test_mastra_resume_after_signal_drain_preserves_continuation) ... ok
+test_openhands_pending_action_resume_without_resampling (test_python.SchedulingTests.test_openhands_pending_action_resume_without_resampling) ... ok
+test_pi_cancel_between_tools_preserves_result_pairing (test_python.SchedulingTests.test_pi_cancel_between_tools_preserves_result_pairing) ... ok
+test_pi_parallel_completion_vs_transcript_and_steering (test_python.SchedulingTests.test_pi_parallel_completion_vs_transcript_and_steering) ... ok
+test_pi_sequential_declaration_overrides_parallel_default (test_python.SchedulingTests.test_pi_sequential_declaration_overrides_parallel_default) ... ok
+test_rlm_recursive_environments_are_isolated (test_python.SchedulingTests.test_rlm_recursive_environments_are_isolated) ... ok
+test_script_exhaustion_is_a_failure (test_python.SchedulingTests.test_script_exhaustion_is_a_failure) ... ok
+test_sdk_serialized_approval_resume_does_not_replay_effects (test_python.SchedulingTests.test_sdk_serialized_approval_resume_does_not_replay_effects) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.813s
+
+OK

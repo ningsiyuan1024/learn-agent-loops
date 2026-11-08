@@ -1,0 +1,3282 @@
+[
+  {
+    "id": "pi",
+    "name": "repair",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "read",
+            "args": {
+              "path": "calculator.json"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "b",
+            "name": "write",
+            "args": {
+              "path": "calculator.json",
+              "text": "{\"operation\":\"add\"}"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "c",
+            "name": "test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "text": "Fixed and checked",
+        "kind": "final",
+        "value": {
+          "answer": 5
+        },
+        "stop": "exit"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [
+        "read",
+        "write",
+        "test"
+      ],
+      "requests": 4,
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      }
+    },
+    "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
+    "files": {
+      "calculator.json": "{\"operation\":\"subtract\"}"
+    },
+    "config": {}
+  },
+  {
+    "id": "claude_code",
+    "name": "repair",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "read",
+            "args": {
+              "path": "calculator.json"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "b",
+            "name": "write",
+            "args": {
+              "path": "calculator.json",
+              "text": "{\"operation\":\"add\"}"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "c",
+            "name": "test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "text": "Fixed and checked",
+        "kind": "final",
+        "value": {
+          "answer": 5
+        },
+        "stop": "exit"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [
+        "read",
+        "write",
+        "test"
+      ],
+      "requests": 4,
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      }
+    },
+    "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
+    "files": {
+      "calculator.json": "{\"operation\":\"subtract\"}"
+    },
+    "config": {}
+  },
+  {
+    "id": "opencode",
+    "name": "repair",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "read",
+            "args": {
+              "path": "calculator.json"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "b",
+            "name": "write",
+            "args": {
+              "path": "calculator.json",
+              "text": "{\"operation\":\"add\"}"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "c",
+            "name": "test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "text": "Fixed and checked",
+        "kind": "final",
+        "value": {
+          "answer": 5
+        },
+        "stop": "exit"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [
+        "read",
+        "write",
+        "test"
+      ],
+      "requests": 4,
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      }
+    },
+    "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
+    "files": {
+      "calculator.json": "{\"operation\":\"subtract\"}"
+    },
+    "config": {}
+  },
+  {
+    "id": "codex",
+    "name": "repair",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "read",
+            "args": {
+              "path": "calculator.json"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "b",
+            "name": "write",
+            "args": {
+              "path": "calculator.json",
+              "text": "{\"operation\":\"add\"}"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "c",
+            "name": "test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "text": "Fixed and checked",
+        "kind": "final",
+        "value": {
+          "answer": 5
+        },
+        "stop": "exit"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [
+        "read",
+        "write",
+        "test"
+      ],
+      "requests": 4,
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      }
+    },
+    "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
+    "files": {
+      "calculator.json": "{\"operation\":\"subtract\"}"
+    },
+    "config": {}
+  },
+  {
+    "id": "gemini_cli",
+    "name": "repair",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "read",
+            "args": {
+              "path": "calculator.json"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "b",
+            "name": "write",
+            "args": {
+              "path": "calculator.json",
+              "text": "{\"operation\":\"add\"}"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "c",
+            "name": "test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "text": "Fixed and checked",
+        "kind": "final",
+        "value": {
+          "answer": 5
+        },
+        "stop": "exit"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [
+        "read",
+        "write",
+        "test"
+      ],
+      "requests": 4,
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      }
+    },
+    "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
+    "files": {
+      "calculator.json": "{\"operation\":\"subtract\"}"
+    },
+    "config": {}
+  },
+  {
+    "id": "aider",
+    "name": "repair",
+    "script": [
+      {
+        "kind": "patch",
+        "value": {
+          "path": "calculator.json",
+          "old": "subtract",
+          "new": "add"
+        }
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [
+        "test"
+      ],
+      "requests": 1,
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      }
+    },
+    "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
+    "files": {
+      "calculator.json": "{\"operation\":\"subtract\"}"
+    },
+    "config": {
+      "auto_test": true
+    }
+  },
+  {
+    "id": "mini_swe_agent",
+    "name": "repair",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "read",
+            "args": {
+              "path": "calculator.json"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "b",
+            "name": "write",
+            "args": {
+              "path": "calculator.json",
+              "text": "{\"operation\":\"add\"}"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "c",
+            "name": "test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "text": "Fixed and checked",
+        "kind": "final",
+        "value": {
+          "answer": 5
+        },
+        "stop": "exit"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [
+        "read",
+        "write",
+        "test"
+      ],
+      "requests": 4,
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      }
+    },
+    "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
+    "files": {
+      "calculator.json": "{\"operation\":\"subtract\"}"
+    },
+    "config": {}
+  },
+  {
+    "id": "openhands",
+    "name": "repair",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "read",
+            "args": {
+              "path": "calculator.json"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "b",
+            "name": "write",
+            "args": {
+              "path": "calculator.json",
+              "text": "{\"operation\":\"add\"}"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "c",
+            "name": "test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "text": "Fixed and checked",
+        "kind": "final",
+        "value": {
+          "answer": 5
+        },
+        "stop": "exit"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [
+        "read",
+        "write",
+        "test"
+      ],
+      "requests": 4,
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      }
+    },
+    "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
+    "files": {
+      "calculator.json": "{\"operation\":\"subtract\"}"
+    },
+    "config": {}
+  },
+  {
+    "id": "deepseek_harness",
+    "name": "repair",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "read",
+            "args": {
+              "path": "calculator.json"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "b",
+            "name": "write",
+            "args": {
+              "path": "calculator.json",
+              "text": "{\"operation\":\"add\"}"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "c",
+            "name": "test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "text": "Fixed and checked",
+        "kind": "final",
+        "value": {
+          "answer": 5
+        },
+        "stop": "exit"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [
+        "read",
+        "write",
+        "test"
+      ],
+      "requests": 4,
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      }
+    },
+    "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
+    "files": {
+      "calculator.json": "{\"operation\":\"subtract\"}"
+    },
+    "config": {}
+  },
+  {
+    "id": "smolagents",
+    "name": "repair",
+    "script": [
+      {
+        "code_py": "state_result = await tool('read', {'path': 'calculator.json'})",
+        "code_ts": "state_result = await tool(\"read\", {\"path\": \"calculator.json\"});"
+      },
+      {
+        "code_py": "state_result = await tool('write', {'path': 'calculator.json', 'text': '{\"operation\":\"add\"}'})",
+        "code_ts": "state_result = await tool(\"write\", {\"path\": \"calculator.json\", \"text\": \"{\\\"operation\\\":\\\"add\\\"}\"});"
+      },
+      {
+        "code_py": "state_result = await tool('test', {})",
+        "code_ts": "state_result = await tool(\"test\", {});"
+      },
+      {
+        "code_py": "final_answer(5)",
+        "code_ts": "final_answer(5);"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [
+        "read",
+        "write",
+        "test"
+      ],
+      "requests": 4,
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      }
+    },
+    "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
+    "files": {
+      "calculator.json": "{\"operation\":\"subtract\"}"
+    },
+    "config": {}
+  },
+  {
+    "id": "pydantic_ai",
+    "name": "repair",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "read",
+            "args": {
+              "path": "calculator.json"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "b",
+            "name": "write",
+            "args": {
+              "path": "calculator.json",
+              "text": "{\"operation\":\"add\"}"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "c",
+            "name": "test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "text": "Fixed and checked",
+        "kind": "final",
+        "value": {
+          "answer": 5
+        },
+        "stop": "exit"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [
+        "read",
+        "write",
+        "test"
+      ],
+      "requests": 4,
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      }
+    },
+    "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
+    "files": {
+      "calculator.json": "{\"operation\":\"subtract\"}"
+    },
+    "config": {}
+  },
+  {
+    "id": "openai_agents",
+    "name": "repair",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "read",
+            "args": {
+              "path": "calculator.json"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "b",
+            "name": "write",
+            "args": {
+              "path": "calculator.json",
+              "text": "{\"operation\":\"add\"}"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "c",
+            "name": "test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "text": "Fixed and checked",
+        "kind": "final",
+        "value": {
+          "answer": 5
+        },
+        "stop": "exit"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [
+        "read",
+        "write",
+        "test"
+      ],
+      "requests": 4,
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      }
+    },
+    "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
+    "files": {
+      "calculator.json": "{\"operation\":\"subtract\"}"
+    },
+    "config": {}
+  },
+  {
+    "id": "letta",
+    "name": "repair",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "read",
+            "args": {
+              "path": "calculator.json"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "b",
+            "name": "write",
+            "args": {
+              "path": "calculator.json",
+              "text": "{\"operation\":\"add\"}"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "c",
+            "name": "test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "text": "Fixed and checked",
+        "kind": "final",
+        "value": {
+          "answer": 5
+        },
+        "stop": "exit"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [
+        "read",
+        "write",
+        "test"
+      ],
+      "requests": 4,
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      }
+    },
+    "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
+    "files": {
+      "calculator.json": "{\"operation\":\"subtract\"}"
+    },
+    "config": {}
+  },
+  {
+    "id": "rlm",
+    "name": "repair",
+    "script": [
+      {
+        "code_py": "state_result = await tool('read', {'path': 'calculator.json'})",
+        "code_ts": "state_result = await tool(\"read\", {\"path\": \"calculator.json\"});"
+      },
+      {
+        "code_py": "state_result = await tool('write', {'path': 'calculator.json', 'text': '{\"operation\":\"add\"}'})",
+        "code_ts": "state_result = await tool(\"write\", {\"path\": \"calculator.json\", \"text\": \"{\\\"operation\\\":\\\"add\\\"}\"});"
+      },
+      {
+        "code_py": "state_result = await tool('test', {})",
+        "code_ts": "state_result = await tool(\"test\", {});"
+      },
+      {
+        "code_py": "answer['content'] = 5\nanswer['ready'] = True",
+        "code_ts": "answer.content = 5; answer.ready = true;"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [
+        "read",
+        "write",
+        "test"
+      ],
+      "requests": 4,
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      }
+    },
+    "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
+    "files": {
+      "calculator.json": "{\"operation\":\"subtract\"}"
+    },
+    "config": {}
+  },
+  {
+    "id": "google_adk",
+    "name": "repair",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "read",
+            "args": {
+              "path": "calculator.json"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "b",
+            "name": "write",
+            "args": {
+              "path": "calculator.json",
+              "text": "{\"operation\":\"add\"}"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "c",
+            "name": "test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "text": "Fixed and checked",
+        "kind": "final",
+        "value": {
+          "answer": 5
+        },
+        "stop": "exit"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [
+        "read",
+        "write",
+        "test"
+      ],
+      "requests": 4,
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      }
+    },
+    "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
+    "files": {
+      "calculator.json": "{\"operation\":\"subtract\"}"
+    },
+    "config": {}
+  },
+  {
+    "id": "ag2",
+    "name": "repair",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "read",
+            "args": {
+              "path": "calculator.json"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "b",
+            "name": "write",
+            "args": {
+              "path": "calculator.json",
+              "text": "{\"operation\":\"add\"}"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "c",
+            "name": "test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "text": "Fixed and checked",
+        "kind": "final",
+        "value": {
+          "answer": 5
+        },
+        "stop": "exit"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [
+        "read",
+        "write",
+        "test"
+      ],
+      "requests": 4,
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      }
+    },
+    "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
+    "files": {
+      "calculator.json": "{\"operation\":\"subtract\"}"
+    },
+    "config": {}
+  },
+  {
+    "id": "metagpt",
+    "name": "repair",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "read",
+            "args": {
+              "path": "calculator.json"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "b",
+            "name": "write",
+            "args": {
+              "path": "calculator.json",
+              "text": "{\"operation\":\"add\"}"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "c",
+            "name": "test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "text": "Fixed and checked",
+        "kind": "final",
+        "value": {
+          "answer": 5
+        },
+        "stop": "exit"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [
+        "read",
+        "write",
+        "test"
+      ],
+      "requests": 4,
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      }
+    },
+    "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
+    "files": {
+      "calculator.json": "{\"operation\":\"subtract\"}"
+    },
+    "config": {}
+  },
+  {
+    "id": "langgraph",
+    "name": "repair",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "read",
+            "args": {
+              "path": "calculator.json"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "b",
+            "name": "write",
+            "args": {
+              "path": "calculator.json",
+              "text": "{\"operation\":\"add\"}"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "c",
+            "name": "test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "text": "Fixed and checked",
+        "kind": "final",
+        "value": {
+          "answer": 5
+        },
+        "stop": "exit"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [
+        "read",
+        "write",
+        "test"
+      ],
+      "requests": 4,
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      }
+    },
+    "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
+    "files": {
+      "calculator.json": "{\"operation\":\"subtract\"}"
+    },
+    "config": {}
+  },
+  {
+    "id": "llamaindex",
+    "name": "repair",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "read",
+            "args": {
+              "path": "calculator.json"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "b",
+            "name": "write",
+            "args": {
+              "path": "calculator.json",
+              "text": "{\"operation\":\"add\"}"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "c",
+            "name": "test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "text": "Fixed and checked",
+        "kind": "final",
+        "value": {
+          "answer": 5
+        },
+        "stop": "exit"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [
+        "read",
+        "write",
+        "test"
+      ],
+      "requests": 4,
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      }
+    },
+    "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
+    "files": {
+      "calculator.json": "{\"operation\":\"subtract\"}"
+    },
+    "config": {}
+  },
+  {
+    "id": "mastra",
+    "name": "repair",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "read",
+            "args": {
+              "path": "calculator.json"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "b",
+            "name": "write",
+            "args": {
+              "path": "calculator.json",
+              "text": "{\"operation\":\"add\"}"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "c",
+            "name": "test",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "text": "Fixed and checked",
+        "kind": "final",
+        "value": {
+          "answer": 5
+        },
+        "stop": "exit"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [
+        "read",
+        "write",
+        "test"
+      ],
+      "requests": 4,
+      "files": {
+        "calculator.json": "{\"operation\":\"add\"}"
+      }
+    },
+    "prompt": "Fix calculator.json and check that 2 + 3 equals 5",
+    "files": {
+      "calculator.json": "{\"operation\":\"subtract\"}"
+    },
+    "config": {}
+  },
+  {
+    "id": "pi",
+    "name": "direct",
+    "script": [
+      {
+        "text": "done"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 1,
+      "effects": []
+    }
+  },
+  {
+    "id": "pi",
+    "name": "queues",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      },
+      {
+        "text": "steered"
+      },
+      {
+        "text": "followed"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 3,
+      "effects": [
+        "echo"
+      ],
+      "event_types": [
+        "tool.end",
+        "finish_turn",
+        "turn.end",
+        "steering",
+        "follow_up"
+      ]
+    },
+    "config": {
+      "steering_after_tools": [
+        "adjust"
+      ],
+      "follow_up": [
+        "next"
+      ]
+    }
+  },
+  {
+    "id": "pi",
+    "name": "truncated",
+    "script": [
+      {
+        "stop": "length",
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      },
+      {
+        "text": "recovered"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [],
+      "requests": 2,
+      "tool_values": [
+        "TRUNCATED_ARGUMENTS"
+      ],
+      "last_request_contains": "TRUNCATED_ARGUMENTS"
+    }
+  },
+  {
+    "id": "pi",
+    "name": "error",
+    "script": [
+      {
+        "stop": "error",
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "reason": "model_error",
+      "effects": [],
+      "requests": 1,
+      "event_types": [
+        "finish_turn",
+        "turn.end",
+        "run.end"
+      ],
+      "absent_events": [
+        "follow_up"
+      ]
+    },
+    "config": {
+      "end_after_turn": true,
+      "follow_up": [
+        "retained"
+      ]
+    }
+  },
+  {
+    "id": "pi",
+    "name": "aborted",
+    "script": [
+      {
+        "stop": "aborted",
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "reason": "cancelled",
+      "effects": [],
+      "requests": 1,
+      "event_types": [
+        "finish_turn",
+        "turn.end",
+        "run.end"
+      ],
+      "absent_events": [
+        "follow_up"
+      ]
+    },
+    "config": {
+      "end_after_turn": true,
+      "follow_up": [
+        "retained"
+      ]
+    }
+  },
+  {
+    "id": "pi",
+    "name": "explicit_end",
+    "script": [
+      {
+        "text": "done"
+      }
+    ],
+    "expect": {
+      "reason": "hook_end",
+      "requests": 1,
+      "follow_up_remaining": [
+        "retained"
+      ],
+      "absent_events": [
+        "follow_up"
+      ]
+    },
+    "config": {
+      "end_after_turn": true,
+      "follow_up": [
+        "retained"
+      ]
+    }
+  },
+  {
+    "id": "pi",
+    "name": "turn_limit",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "reason": "turn_limit",
+      "requests": 1
+    },
+    "config": {
+      "max_turns": 1
+    }
+  },
+  {
+    "id": "claude_code",
+    "name": "deny",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "write",
+            "args": {
+              "path": "x",
+              "text": "bad"
+            }
+          }
+        ]
+      },
+      {
+        "text": "denied"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [],
+      "tool_values": [
+        "DENIED"
+      ]
+    },
+    "config": {
+      "permissions": {
+        "write": "deny"
+      }
+    }
+  },
+  {
+    "id": "claude_code",
+    "name": "approval",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "reason": "approval_required",
+      "effects": [],
+      "requests": 1
+    },
+    "config": {
+      "permissions": {
+        "echo": "ask"
+      }
+    }
+  },
+  {
+    "id": "claude_code",
+    "name": "stop_gate",
+    "script": [
+      {
+        "text": "done?"
+      },
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      },
+      {
+        "text": "checked"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 3,
+      "last_request_contains": "Stop hook"
+    },
+    "config": {
+      "stop_gate": [
+        "continue",
+        "end"
+      ]
+    }
+  },
+  {
+    "id": "opencode",
+    "name": "retry",
+    "script": [
+      {
+        "raise": "TRANSIENT"
+      },
+      {
+        "text": "ok"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 2,
+      "events": [
+        {
+          "type": "step.outcome",
+          "outcome": "Retry"
+        }
+      ]
+    }
+  },
+  {
+    "id": "opencode",
+    "name": "overflow",
+    "script": [
+      {
+        "raise": "CONTEXT_OVERFLOW"
+      },
+      {
+        "text": "ok"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 2,
+      "last_request_contains": "checkpoint",
+      "events": [
+        {
+          "type": "step.outcome",
+          "outcome": "Compacted"
+        }
+      ]
+    }
+  },
+  {
+    "id": "opencode",
+    "name": "retry_limit",
+    "script": [
+      {
+        "raise": "DOWN"
+      },
+      {
+        "raise": "DOWN"
+      }
+    ],
+    "expect": {
+      "reason": "model_error",
+      "requests": 2
+    }
+  },
+  {
+    "id": "opencode",
+    "name": "output_limit",
+    "script": [
+      {
+        "text": "partial",
+        "stop": "length"
+      }
+    ],
+    "expect": {
+      "reason": "output_limit"
+    }
+  },
+  {
+    "id": "codex",
+    "name": "pending_input",
+    "script": [
+      {
+        "text": "done"
+      },
+      {
+        "text": "revised"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 2,
+      "last_request_contains": "correction"
+    },
+    "config": {
+      "pending_input": [
+        "correction"
+      ]
+    }
+  },
+  {
+    "id": "codex",
+    "name": "continue",
+    "script": [
+      {
+        "text": "working",
+        "stop": "continue"
+      },
+      {
+        "text": "done"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 2
+    }
+  },
+  {
+    "id": "codex",
+    "name": "limit",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "reason": "turn_limit",
+      "requests": 1
+    },
+    "config": {
+      "max_turns": 1
+    }
+  },
+  {
+    "id": "gemini_cli",
+    "name": "repeated_call",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "reason": "loop_detected",
+      "requests": 3,
+      "effects": [
+        "echo",
+        "echo"
+      ]
+    },
+    "config": {
+      "recover_on_first": false
+    }
+  },
+  {
+    "id": "gemini_cli",
+    "name": "first_detection_recovers_once",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "reason": "loop_detected",
+      "requests": 6,
+      "effects": [
+        "echo",
+        "echo",
+        "echo",
+        "echo"
+      ],
+      "event_types": [
+        "loop.detected",
+        "loop.recovered",
+        "loop.detected"
+      ],
+      "last_request_contains": "Loop recovery"
+    }
+  },
+  {
+    "id": "gemini_cli",
+    "name": "different_arguments",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "0"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "1"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "2"
+            }
+          }
+        ]
+      },
+      {
+        "text": "done"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 4
+    }
+  },
+  {
+    "id": "gemini_cli",
+    "name": "after_agent",
+    "script": [
+      {
+        "text": "done?"
+      },
+      {
+        "text": "checked"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 2,
+      "last_request_contains": "AfterAgent"
+    },
+    "config": {
+      "after_agent": [
+        "block",
+        "allow"
+      ]
+    }
+  },
+  {
+    "id": "aider",
+    "name": "edit_reflection",
+    "script": [
+      {
+        "kind": "patch",
+        "value": {
+          "path": "x",
+          "old": "missing",
+          "new": "new"
+        }
+      },
+      {
+        "kind": "patch",
+        "value": {
+          "path": "x",
+          "old": "old",
+          "new": "new"
+        }
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 2,
+      "files": {
+        "x": "new"
+      },
+      "last_request_contains": "EDIT_NOT_UNIQUE"
+    },
+    "files": {
+      "x": "old"
+    }
+  },
+  {
+    "id": "aider",
+    "name": "successful_edit_stops",
+    "script": [
+      {
+        "kind": "patch",
+        "value": {
+          "path": "x",
+          "old": "old",
+          "new": "new"
+        }
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 1
+    },
+    "files": {
+      "x": "old"
+    }
+  },
+  {
+    "id": "aider",
+    "name": "reflection_limit",
+    "script": [
+      {
+        "kind": "patch",
+        "value": {
+          "path": "x",
+          "old": "missing",
+          "new": "new"
+        }
+      },
+      {
+        "kind": "patch",
+        "value": {
+          "path": "x",
+          "old": "missing",
+          "new": "new"
+        }
+      }
+    ],
+    "expect": {
+      "reason": "reflection_limit",
+      "requests": 2
+    },
+    "config": {
+      "max_reflections": 1
+    }
+  },
+  {
+    "id": "mini_swe_agent",
+    "name": "format_repair",
+    "script": [
+      {
+        "text": "bad"
+      },
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      },
+      {
+        "stop": "exit"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 3,
+      "last_request_contains": "FORMAT_ERROR"
+    }
+  },
+  {
+    "id": "mini_swe_agent",
+    "name": "format_limit",
+    "script": [
+      {
+        "text": "bad"
+      },
+      {
+        "text": "bad"
+      }
+    ],
+    "expect": {
+      "reason": "format_error",
+      "requests": 2,
+      "effects": []
+    }
+  },
+  {
+    "id": "mini_swe_agent",
+    "name": "explicit_exit",
+    "script": [
+      {
+        "stop": "exit",
+        "text": "done"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 1,
+      "effects": []
+    }
+  },
+  {
+    "id": "openhands",
+    "name": "confirmation",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "reason": "approval_required",
+      "effects": []
+    },
+    "config": {
+      "confirmation": "ask"
+    }
+  },
+  {
+    "id": "openhands",
+    "name": "pending_first",
+    "script": [
+      {
+        "text": "done"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 1,
+      "event_types": [
+        "actions.resume",
+        "tool.start",
+        "model.request"
+      ]
+    },
+    "config": {
+      "pending_actions": [
+        {
+          "id": "a",
+          "name": "echo",
+          "args": {
+            "text": "ok"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "openhands",
+    "name": "finish_truncates",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "finish",
+            "args": {}
+          },
+          {
+            "id": "b",
+            "name": "write",
+            "args": {
+              "path": "x",
+              "text": "bad"
+            }
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [],
+      "requests": 1
+    }
+  },
+  {
+    "id": "deepseek_harness",
+    "name": "log_rebuild",
+    "script": [
+      {
+        "text": "done"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 1,
+      "last_request_contains": "persisted"
+    },
+    "config": {
+      "journal": [
+        {
+          "type": "message",
+          "message": {
+            "role": "user",
+            "content": "persisted"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "deepseek_harness",
+    "name": "queued_input",
+    "script": [
+      {
+        "text": "one"
+      },
+      {
+        "text": "two"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 2,
+      "agents": [
+        "main",
+        "main"
+      ]
+    },
+    "config": {
+      "inbox": [
+        "first",
+        "second"
+      ]
+    }
+  },
+  {
+    "id": "deepseek_harness",
+    "name": "failure_observation",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "fail",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "text": "recover"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "last_request_contains": "TOOL_ERROR"
+    }
+  },
+  {
+    "id": "deepseek_harness",
+    "name": "step_before_turn_queue",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      },
+      {
+        "text": "turn done"
+      },
+      {
+        "text": "followed"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 3,
+      "event_types": [
+        "inbox.claimed",
+        "tool.end",
+        "inbox.next_turn"
+      ],
+      "last_request_contains": "after turn"
+    },
+    "config": {
+      "inbox": [
+        "step input"
+      ],
+      "next_turn": [
+        "after turn"
+      ]
+    }
+  },
+  {
+    "id": "smolagents",
+    "name": "persistent_code",
+    "script": [
+      {
+        "code_py": "x = 5",
+        "code_ts": "x = 5;"
+      },
+      {
+        "code_py": "final_answer(x)",
+        "code_ts": "final_answer(x);"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "answer": 5,
+      "requests": 2
+    }
+  },
+  {
+    "id": "smolagents",
+    "name": "code_error",
+    "script": [
+      {
+        "code_py": "x = missing",
+        "code_ts": "x = missing;"
+      },
+      {
+        "kind": "final",
+        "value": "recovered"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "answer": "recovered",
+      "last_request_contains": "CODE_ERROR"
+    }
+  },
+  {
+    "id": "smolagents",
+    "name": "explicit_final_required",
+    "script": [
+      {
+        "text": "looks done"
+      }
+    ],
+    "expect": {
+      "reason": "turn_limit",
+      "requests": 1
+    },
+    "config": {
+      "max_turns": 1
+    }
+  },
+  {
+    "id": "pydantic_ai",
+    "name": "output_retry",
+    "script": [
+      {
+        "value": {
+          "answer": "wrong"
+        }
+      },
+      {
+        "value": {
+          "answer": 5
+        }
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 2,
+      "output": {
+        "answer": 5
+      },
+      "last_request_contains": "OUTPUT_VALIDATION"
+    }
+  },
+  {
+    "id": "pydantic_ai",
+    "name": "output_budget_survives_tools",
+    "script": [
+      {
+        "value": {}
+      },
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      },
+      {
+        "value": {}
+      }
+    ],
+    "expect": {
+      "reason": "output_retry_limit",
+      "requests": 3
+    },
+    "config": {
+      "output_retries": 1
+    }
+  },
+  {
+    "id": "pydantic_ai",
+    "name": "tool_budget_resets_on_success",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "read",
+            "args": {
+              "path": "x"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "read",
+            "args": {
+              "path": "ok"
+            }
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "read",
+            "args": {
+              "path": "x"
+            }
+          }
+        ]
+      },
+      {
+        "value": {
+          "answer": 5
+        }
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 4
+    },
+    "files": {
+      "ok": "exists"
+    },
+    "config": {
+      "tool_retries": 1
+    }
+  },
+  {
+    "id": "openai_agents",
+    "name": "handoff",
+    "script": [
+      {
+        "kind": "handoff",
+        "target": "worker"
+      },
+      {
+        "text": "done"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "agents": [
+        "main",
+        "worker"
+      ],
+      "active_agent": "worker"
+    }
+  },
+  {
+    "id": "openai_agents",
+    "name": "approval",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "reason": "approval_required",
+      "effects": [],
+      "requests": 1
+    },
+    "config": {
+      "approval_tools": [
+        "echo"
+      ]
+    }
+  },
+  {
+    "id": "openai_agents",
+    "name": "denied_feedback",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      },
+      {
+        "text": "done"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "effects": [],
+      "last_request_contains": "DENIED"
+    },
+    "config": {
+      "approval_tools": [
+        "echo"
+      ],
+      "approval_decision": "deny"
+    }
+  },
+  {
+    "id": "letta",
+    "name": "memory_projection",
+    "script": [
+      {
+        "text": "done"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "last_request_contains": "committed",
+      "absent_events": [
+        "reflection.started"
+      ]
+    },
+    "memory": {
+      "fact": "committed"
+    },
+    "config": {
+      "dirty_memory": {
+        "fact": "uncommitted"
+      }
+    }
+  },
+  {
+    "id": "letta",
+    "name": "reflection_order",
+    "script": [
+      {
+        "text": "done"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "memory": {
+        "lesson": "learned"
+      },
+      "event_types": [
+        "transcript.appended",
+        "reflection.trigger_consumed",
+        "reflection.started",
+        "memory.committed"
+      ]
+    },
+    "config": {
+      "reflection": "step-count",
+      "reflect_after": 1,
+      "reflection_memory": {
+        "lesson": "learned"
+      }
+    }
+  },
+  {
+    "id": "letta",
+    "name": "wrong_trigger_does_not_launch",
+    "script": [
+      {
+        "text": "done"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "absent_events": [
+        "reflection.started"
+      ]
+    },
+    "config": {
+      "reflection": "step-count",
+      "compaction_pending": true,
+      "reflect_after": 99
+    }
+  },
+  {
+    "id": "letta",
+    "name": "compaction_trigger_only",
+    "script": [
+      {
+        "text": "done"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "absent_events": [
+        "reflection.started"
+      ]
+    },
+    "config": {
+      "reflection": "compaction-event",
+      "reflect_after": 1
+    }
+  },
+  {
+    "id": "rlm",
+    "name": "recursive_child",
+    "script": [
+      {
+        "code_py": "answer['content'] = await llm_query(context[:5])\nanswer['ready'] = True",
+        "code_ts": "answer.content = await llm_query(context.slice(0, 5)); answer.ready = true;"
+      },
+      {
+        "text": "child answer"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "answer": "child answer",
+      "agents": [
+        "root",
+        "root/child"
+      ],
+      "event_types": [
+        "subcall.start",
+        "depth.fallback",
+        "subcall.end"
+      ]
+    },
+    "config": {
+      "long_context": "abcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcdeabcde",
+      "max_depth": 1
+    }
+  },
+  {
+    "id": "rlm",
+    "name": "persistent_scope",
+    "script": [
+      {
+        "code_py": "x = 7",
+        "code_ts": "x = 7;"
+      },
+      {
+        "code_py": "answer['content'] = x\nanswer['ready'] = True",
+        "code_ts": "answer.content = x; answer.ready = true;"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "answer": 7,
+      "requests": 2
+    }
+  },
+  {
+    "id": "rlm",
+    "name": "depth_zero",
+    "script": [
+      {
+        "text": "plain"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "answer": "plain",
+      "requests": 1
+    },
+    "config": {
+      "max_depth": 0
+    }
+  },
+  {
+    "id": "google_adk",
+    "name": "explicit_route",
+    "script": [
+      {
+        "route": "chosen"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "events": [
+        {
+          "type": "node.start",
+          "node": "selected"
+        }
+      ],
+      "absent_node": "fallback"
+    },
+    "config": {
+      "nodes": {
+        "model": "model",
+        "selected": "pass",
+        "fallback": "pass"
+      },
+      "edges": [
+        {
+          "from": "model",
+          "to": "selected",
+          "route": "chosen"
+        },
+        {
+          "from": "model",
+          "to": "fallback",
+          "route": "default"
+        }
+      ]
+    }
+  },
+  {
+    "id": "google_adk",
+    "name": "fork_join",
+    "script": [],
+    "expect": {
+      "reason": "completed",
+      "requests": 0,
+      "event_types": [
+        "node.start",
+        "node.done"
+      ]
+    },
+    "config": {
+      "start": "start",
+      "nodes": {
+        "start": "pass",
+        "left": "pass",
+        "right": "pass",
+        "join": "pass"
+      },
+      "edges": [
+        {
+          "from": "start",
+          "to": "left"
+        },
+        {
+          "from": "start",
+          "to": "right"
+        },
+        {
+          "from": "left",
+          "to": "join"
+        },
+        {
+          "from": "right",
+          "to": "join"
+        }
+      ],
+      "joins": {
+        "join": [
+          "left",
+          "right"
+        ]
+      }
+    }
+  },
+  {
+    "id": "google_adk",
+    "name": "backedge",
+    "script": [
+      {
+        "route": "retry"
+      },
+      {
+        "route": "end"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 2
+    },
+    "config": {
+      "nodes": {
+        "model": "model"
+      },
+      "edges": [
+        {
+          "from": "model",
+          "to": "model",
+          "route": "retry"
+        }
+      ]
+    }
+  },
+  {
+    "id": "google_adk",
+    "name": "dag_join_consumes_all_arrivals",
+    "script": [
+      {
+        "route": "again"
+      },
+      {
+        "route": "end"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 2,
+      "event_matches": [
+        {
+          "match": {
+            "type": "node.start",
+            "node": "join"
+          },
+          "count": 1
+        }
+      ]
+    },
+    "config": {
+      "start": "start",
+      "nodes": {
+        "start": "pass",
+        "a": "pass",
+        "model": "model",
+        "join": "pass"
+      },
+      "edges": [
+        {
+          "from": "start",
+          "to": "a"
+        },
+        {
+          "from": "start",
+          "to": "model"
+        },
+        {
+          "from": "a",
+          "to": "join"
+        },
+        {
+          "from": "model",
+          "to": "join"
+        },
+        {
+          "from": "model",
+          "to": "model",
+          "route": "again"
+        }
+      ],
+      "joins": {
+        "join": [
+          "a",
+          "model"
+        ]
+      }
+    }
+  },
+  {
+    "id": "google_adk",
+    "name": "cyclic_join_keeps_setup",
+    "script": [
+      {
+        "route": "again"
+      },
+      {
+        "route": "end"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 2
+    },
+    "config": {
+      "start": "setup",
+      "nodes": {
+        "setup": "pass",
+        "bootstrap": "pass",
+        "model": "model",
+        "retry": "pass"
+      },
+      "edges": [
+        {
+          "from": "setup",
+          "to": "model"
+        },
+        {
+          "from": "setup",
+          "to": "bootstrap"
+        },
+        {
+          "from": "bootstrap",
+          "to": "retry"
+        },
+        {
+          "from": "retry",
+          "to": "model"
+        },
+        {
+          "from": "model",
+          "to": "retry",
+          "route": "again"
+        }
+      ],
+      "joins": {
+        "model": [
+          "setup",
+          "retry"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ag2",
+    "name": "context_then_route",
+    "script": [
+      {
+        "kind": "context_update",
+        "speaker": "worker",
+        "value": {
+          "next": "worker"
+        }
+      },
+      {
+        "text": "route"
+      },
+      {
+        "kind": "finish",
+        "text": "done"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "agents": [
+        "main",
+        "main",
+        "worker"
+      ]
+    },
+    "config": {
+      "route_key": "next",
+      "max_turns": 2
+    }
+  },
+  {
+    "id": "ag2",
+    "name": "wrong_sender",
+    "script": [
+      {
+        "speaker": "worker",
+        "text": "out of turn"
+      }
+    ],
+    "expect": {
+      "reason": "protocol_error",
+      "effects": []
+    }
+  },
+  {
+    "id": "ag2",
+    "name": "finish_wins_limit",
+    "script": [
+      {
+        "kind": "finish"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 1
+    },
+    "config": {
+      "max_turns": 1
+    }
+  },
+  {
+    "id": "ag2",
+    "name": "packet_context_before_route",
+    "script": [
+      {
+        "context_updates": {
+          "next": "worker"
+        }
+      },
+      {
+        "kind": "finish"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "agents": [
+        "main",
+        "worker"
+      ]
+    },
+    "config": {
+      "route_key": "next"
+    }
+  },
+  {
+    "id": "metagpt",
+    "name": "sop",
+    "script": [
+      {
+        "text": "design"
+      },
+      {
+        "text": "implementation"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "agents": [
+        "planner",
+        "engineer"
+      ]
+    },
+    "config": {
+      "roles": [
+        {
+          "name": "planner",
+          "watch": [
+            "task"
+          ],
+          "produces": "design"
+        },
+        {
+          "name": "engineer",
+          "watch": [
+            "design"
+          ],
+          "produces": "done"
+        }
+      ]
+    }
+  },
+  {
+    "id": "metagpt",
+    "name": "unrelated_message",
+    "script": [],
+    "expect": {
+      "reason": "idle",
+      "requests": 0
+    },
+    "config": {
+      "inbox": [
+        {
+          "id": "x",
+          "cause": "unrelated",
+          "text": "ignore"
+        }
+      ]
+    }
+  },
+  {
+    "id": "metagpt",
+    "name": "duplicate_message",
+    "script": [
+      {
+        "text": "done"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 1,
+      "events": [
+        {
+          "type": "role.observe",
+          "ids": [
+            "x"
+          ]
+        }
+      ]
+    },
+    "config": {
+      "inbox": [
+        {
+          "id": "x",
+          "cause": "task",
+          "text": "same"
+        },
+        {
+          "id": "x",
+          "cause": "task",
+          "text": "same"
+        }
+      ]
+    }
+  },
+  {
+    "id": "langgraph",
+    "name": "mixed_direct_continues",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          },
+          {
+            "id": "b",
+            "name": "add",
+            "args": {
+              "a": 2,
+              "b": 3
+            }
+          }
+        ]
+      },
+      {
+        "text": "synthesized"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 2,
+      "absent_events": [
+        "graph.return_direct"
+      ]
+    },
+    "config": {
+      "return_direct": [
+        "echo"
+      ]
+    }
+  },
+  {
+    "id": "langgraph",
+    "name": "all_direct_stops",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          },
+          {
+            "id": "b",
+            "name": "add",
+            "args": {
+              "a": 2,
+              "b": 3
+            }
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 1,
+      "event_types": [
+        "graph.return_direct"
+      ]
+    },
+    "config": {
+      "return_direct": [
+        "echo",
+        "add"
+      ]
+    }
+  },
+  {
+    "id": "langgraph",
+    "name": "interrupt_before_tools",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          },
+          {
+            "id": "b",
+            "name": "add",
+            "args": {
+              "a": 2,
+              "b": 3
+            }
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "reason": "interrupted",
+      "requests": 1,
+      "effects": []
+    },
+    "config": {
+      "interrupt_before": [
+        "tools"
+      ]
+    }
+  },
+  {
+    "id": "llamaindex",
+    "name": "mixed_direct_stops",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          },
+          {
+            "id": "b",
+            "name": "add",
+            "args": {
+              "a": 2,
+              "b": 3
+            }
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 1,
+      "direct": true,
+      "effects": [
+        "echo",
+        "add"
+      ]
+    },
+    "config": {
+      "return_direct": [
+        "echo"
+      ]
+    }
+  },
+  {
+    "id": "llamaindex",
+    "name": "failed_direct_continues",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "fail",
+            "args": {}
+          }
+        ]
+      },
+      {
+        "text": "recovered"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 2
+    },
+    "config": {
+      "return_direct": [
+        "fail"
+      ]
+    }
+  },
+  {
+    "id": "llamaindex",
+    "name": "collect_entire_batch",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          },
+          {
+            "id": "b",
+            "name": "add",
+            "args": {
+              "a": 2,
+              "b": 3
+            }
+          }
+        ]
+      },
+      {
+        "text": "synthesized"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 2,
+      "last_request_contains": "5",
+      "events": [
+        {
+          "type": "tool_results.collected",
+          "count": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "mastra",
+    "name": "goal_continue",
+    "script": [
+      {
+        "text": "done?"
+      },
+      {
+        "text": "done"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 2
+    },
+    "config": {
+      "goals": [
+        "continue",
+        "done"
+      ]
+    }
+  },
+  {
+    "id": "mastra",
+    "name": "tripwire_wins",
+    "script": [
+      {
+        "text": "blocked"
+      }
+    ],
+    "expect": {
+      "reason": "tripwire",
+      "requests": 1,
+      "absent_events": [
+        "continuation.decided"
+      ]
+    },
+    "config": {
+      "tripwire": true,
+      "goals": [
+        "continue"
+      ]
+    }
+  },
+  {
+    "id": "mastra",
+    "name": "suspend_before_tools",
+    "script": [
+      {
+        "calls": [
+          {
+            "id": "a",
+            "name": "echo",
+            "args": {
+              "text": "ok"
+            }
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "reason": "suspended",
+      "requests": 1,
+      "effects": []
+    },
+    "config": {
+      "pause_before": "tools"
+    }
+  },
+  {
+    "id": "mastra",
+    "name": "drain_signal",
+    "script": [
+      {
+        "text": "one"
+      },
+      {
+        "text": "two"
+      }
+    ],
+    "expect": {
+      "reason": "completed",
+      "requests": 2,
+      "last_request_contains": "queued"
+    },
+    "config": {
+      "signals": [
+        "queued"
+      ]
+    }
+  }
+]

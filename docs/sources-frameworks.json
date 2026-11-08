@@ -1,0 +1,591 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-11-08",
+  "verification": "Source and test files were fetched at pinned commits. Proposed mock cases are design recommendations, not claims that local or upstream tests were executed.",
+  "targets": [
+    {
+      "id": "smolagents",
+      "name": "smolagents CodeAgent",
+      "commit": "96f33faaf028479119ec8d34507b47694cf14e34",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "repository": "huggingface/smolagents",
+      "evidence_kind": "pinned-source",
+      "observed_at": "2026-11-08",
+      "commit_date": "2026-10-06T09:38:53Z",
+      "files": [
+        {
+          "path": "src/smolagents/agents.py",
+          "url": "https://github.com/huggingface/smolagents/blob/96f33faaf028479119ec8d34507b47694cf14e34/src/smolagents/agents.py",
+          "sha": "a8f6e52de0361a6c23c0aa5d5907180969f259b7"
+        }
+      ],
+      "mechanisms": [
+        "MultiStepAgent._run_stream advances ActionStep memory until explicit final answer or max_steps; model-caused AgentError becomes a recorded step error and another iteration.",
+        "CodeAgent._step_stream parses generated code, invokes the injected PythonExecutor, records console/last-value observation, and terminates only when ActionOutput.is_final_answer is true."
+      ],
+      "excluded": [
+        "Complete Python AST interpreter and import policy",
+        "Provider streaming and rich terminal renderer",
+        "Managed-agent framework and final-answer fallback inference"
+      ],
+      "proposed_mock_cases": [
+        "Two code steps reuse an executor variable before final_answer.",
+        "Executor raises on first code step; error observation is in the next model input.",
+        "A text-only response that lacks parseable code becomes parsing feedback, not successful completion.",
+        "max_steps causes explicit bounded termination in the teaching contract; upstream additionally asks for a fallback final answer."
+      ],
+      "upstream_tests": [
+        {
+          "path": "tests/test_agents.py",
+          "url": "https://github.com/huggingface/smolagents/blob/96f33faaf028479119ec8d34507b47694cf14e34/tests/test_agents.py",
+          "sha": "65c2682030a9eab595dbf09113a4ada8f2a586af"
+        }
+      ]
+    },
+    {
+      "id": "pydantic_ai",
+      "name": "Pydantic AI",
+      "commit": "0f7648a1b0685389ea368ea4f7b754b393cea8c7",
+      "default_branch": "main",
+      "license": "MIT",
+      "repository": "pydantic/pydantic-ai",
+      "evidence_kind": "pinned-source",
+      "observed_at": "2026-11-08",
+      "commit_date": "2026-11-08T02:07:26Z",
+      "files": [
+        {
+          "path": "pydantic_ai_slim/pydantic_ai/_agent_graph.py",
+          "url": "https://github.com/pydantic/pydantic-ai/blob/0f7648a1b0685389ea368ea4f7b754b393cea8c7/pydantic_ai_slim/pydantic_ai/_agent_graph.py",
+          "sha": "c59ee5cd80f58664634235bcf319b7c2c584aab7"
+        }
+      ],
+      "mechanisms": [
+        "Agent graph separates user-prompt, model-request, and tool-call/response handling nodes.",
+        "GraphAgentState.consume_output_retry maintains a run-wide output retry count and attaches retry feedback; tool retry limits are separate.",
+        "Output validators may reject a proposed final result with ModelRetry, feeding validation feedback into another model request."
+      ],
+      "excluded": [
+        "All Pydantic schema coercion and streaming partial validation",
+        "Provider fallback capabilities and durable adapters",
+        "Exact Pydantic AI output/tool result types"
+      ],
+      "proposed_mock_cases": [
+        "Invalid structured result receives validation feedback; next valid result terminates.",
+        "Two output failures exhaust the configured output retry budget.",
+        "A successful ordinary tool call does not reset run-wide output retry usage.",
+        "A tool error budget and an output validation budget can be checked independently."
+      ],
+      "upstream_tests": [
+        {
+          "path": "tests/test_agent.py",
+          "url": "https://github.com/pydantic/pydantic-ai/blob/0f7648a1b0685389ea368ea4f7b754b393cea8c7/tests/test_agent.py",
+          "sha": "10b18e0dc213507694ec0a94af6be2a54e069b71"
+        },
+        {
+          "path": "tests/test_agent_output_schemas.py",
+          "url": "https://github.com/pydantic/pydantic-ai/blob/0f7648a1b0685389ea368ea4f7b754b393cea8c7/tests/test_agent_output_schemas.py",
+          "sha": "367dc4a768e51f2e1d7b5f80550e6ccada823e60"
+        }
+      ]
+    },
+    {
+      "id": "openai_agents",
+      "name": "OpenAI Agents SDK",
+      "commit": "27c75c5f9c5fd957d28c04fb7e9eeacaad4630a9",
+      "default_branch": "main",
+      "license": "MIT",
+      "repository": "openai/openai-agents-python",
+      "evidence_kind": "pinned-source",
+      "observed_at": "2026-11-08",
+      "commit_date": "2026-11-06T16:21:40Z",
+      "files": [
+        {
+          "path": "src/agents/run.py",
+          "url": "https://github.com/openai/openai-agents-python/blob/27c75c5f9c5fd957d28c04fb7e9eeacaad4630a9/src/agents/run.py",
+          "sha": "abd3a2d4d2be2d0432a9c17de7b6e4f7b9e9554b"
+        },
+        {
+          "path": "src/agents/run_internal/run_loop.py",
+          "url": "https://github.com/openai/openai-agents-python/blob/27c75c5f9c5fd957d28c04fb7e9eeacaad4630a9/src/agents/run_internal/run_loop.py",
+          "sha": "b4df65bc2cc24d99dfaefcd007a9b4dd9d2a59e3"
+        }
+      ],
+      "mechanisms": [
+        "Runner dispatches NextStepRunAgain, NextStepHandoff, NextStepFinalOutput, and NextStepInterruption distinctly.",
+        "A handoff changes the current agent and resumes within the same run; final output is validated before return.",
+        "Approval pauses preserve RunState and pending tool work; resume resolves the existing interruption rather than starting a fresh turn."
+      ],
+      "excluded": [
+        "Exact Responses API/server-managed state semantics",
+        "Full guardrail parallelism and hosted MCP identity rules",
+        "SDK RunState serialization compatibility"
+      ],
+      "proposed_mock_cases": [
+        "Triage hands off to specialist; the next model call identifies specialist.",
+        "Approval pauses before a tool effect; approve+resume executes exactly that pending call.",
+        "Rejected pending tool is fed back as a result without executing it.",
+        "max_turns includes handoff continuation rather than silently resetting the run budget."
+      ],
+      "upstream_tests": [
+        {
+          "path": "tests/test_run.py",
+          "url": "https://github.com/openai/openai-agents-python/blob/27c75c5f9c5fd957d28c04fb7e9eeacaad4630a9/tests/test_run.py",
+          "sha": "0f09a24fcca06d9277ea89929fa1b5870197ed2e"
+        },
+        {
+          "path": "tests/test_run_context_approvals.py",
+          "url": "https://github.com/openai/openai-agents-python/blob/27c75c5f9c5fd957d28c04fb7e9eeacaad4630a9/tests/test_run_context_approvals.py",
+          "sha": "6c8ea7bfaa3e0c4e6d0bbcc4eb9ec5619b41adf6"
+        }
+      ],
+      "related_sources": [
+        {
+          "repository": "openai/openai-agents-js",
+          "commit": "252236c32d30010ef974db77395e19dfb03bbeff",
+          "default_branch": "main",
+          "license": "MIT",
+          "files": [
+            {
+              "path": "packages/agents-core/src/run.ts",
+              "url": "https://github.com/openai/openai-agents-js/blob/252236c32d30010ef974db77395e19dfb03bbeff/packages/agents-core/src/run.ts",
+              "sha": "ad4729eec1eed60ab953cd9c2e1120989b65772d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "letta",
+      "name": "Letta Code",
+      "commit": "9176d8c0b16f408e9240422a98379a423e2176c3",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "repository": "letta-ai/letta-code",
+      "evidence_kind": "pinned-source",
+      "observed_at": "2026-11-08",
+      "commit_date": "2026-11-07T07:03:51Z",
+      "files": [
+        {
+          "path": "src/backend/dev/provider-turn-executor.ts",
+          "url": "https://github.com/letta-ai/letta-code/blob/9176d8c0b16f408e9240422a98379a423e2176c3/src/backend/dev/provider-turn-executor.ts",
+          "sha": "518b67d62ae2e3ca27805416fbd6c44751720daa"
+        },
+        {
+          "path": "src/backend/local/system-prompt-compilation.ts",
+          "url": "https://github.com/letta-ai/letta-code/blob/9176d8c0b16f408e9240422a98379a423e2176c3/src/backend/local/system-prompt-compilation.ts",
+          "sha": "64c858f279920d6fb3503376e338fa7e4b74dbd4"
+        },
+        {
+          "path": "src/cli/helpers/post-turn-reflection.ts",
+          "url": "https://github.com/letta-ai/letta-code/blob/9176d8c0b16f408e9240422a98379a423e2176c3/src/cli/helpers/post-turn-reflection.ts",
+          "sha": "ab6b088ed1a3d39b9d458aff18bc424443b0d6db"
+        },
+        {
+          "path": "src/cli/app/use-conversation-loop.ts",
+          "url": "https://github.com/letta-ai/letta-code/blob/9176d8c0b16f408e9240422a98379a423e2176c3/src/cli/app/use-conversation-loop.ts",
+          "sha": "e918cb83645cbf19a2d635f7181a27b3dfd937ee"
+        }
+      ],
+      "mechanisms": [
+        "The conversation loop in useConversationLoop repeatedly streams a turn, resolves tool approvals/results, and continues; ProviderTurnExecutor is only the provider-stream adapter.",
+        "Local system prompt compilation projects committed MemFS content; dirty working-tree memory is not automatically projected.",
+        "After completed turn transcript append, maybeLaunchPostTurnReflection consumes off/compaction-event/step-count triggers and may launch a separate reflection subagent.",
+        "The runtime reuses pi-ai as a model adapter; this is a memory/context and turn-lifecycle specimen, not an independent provider abstraction."
+      ],
+      "excluded": [
+        "MemFS git filesystem implementation and cloud synchronization",
+        "Full React hook/TUI lifecycle and channel listeners",
+        "Actual asynchronous reflection agent intelligence"
+      ],
+      "proposed_mock_cases": [
+        "A memory_write effect is persisted, then the next request compiles the updated committed memory projection.",
+        "Reflection step-count trigger fires after transcript step count includes the just-completed turn.",
+        "A pending compaction reflection trigger is consumed exactly once.",
+        "Reflection off or MemFS disabled does not launch a reflection subagent."
+      ],
+      "upstream_tests": [
+        {
+          "path": "src/cli/helpers/post-turn-reflection.test.ts",
+          "url": "https://github.com/letta-ai/letta-code/blob/9176d8c0b16f408e9240422a98379a423e2176c3/src/cli/helpers/post-turn-reflection.test.ts",
+          "sha": "7e2bc3c6d2782c798750a720920ced5c9d357745"
+        },
+        {
+          "path": "src/backend/local-system-prompt-compilation.test.ts",
+          "url": "https://github.com/letta-ai/letta-code/blob/9176d8c0b16f408e9240422a98379a423e2176c3/src/backend/local-system-prompt-compilation.test.ts",
+          "sha": "e0d038c8526daec9670ce06a16856e69cfccc947"
+        }
+      ]
+    },
+    {
+      "id": "rlm",
+      "name": "Recursive Language Models",
+      "commit": "c4cfe00266c890bdf83ca293ee2c1f67e1d3bffd",
+      "default_branch": "main",
+      "license": "MIT",
+      "repository": "alexzhang13/rlm",
+      "evidence_kind": "pinned-source",
+      "observed_at": "2026-11-08",
+      "commit_date": "2026-11-04T16:02:32Z",
+      "files": [
+        {
+          "path": "rlm/core/rlm.py",
+          "url": "https://github.com/alexzhang13/rlm/blob/c4cfe00266c890bdf83ca293ee2c1f67e1d3bffd/rlm/core/rlm.py",
+          "sha": "43a5819d39ec4c94b36a96e8628ac26cab7e1e14"
+        }
+      ],
+      "mechanisms": [
+        "RLM.completion iterates model-generated REPL programs and observations while the large input remains an environment object.",
+        "_subcall creates a child RLM with next depth; depth >= max_depth falls back to a plain LM completion.",
+        "Completion detection can extract a direct final answer or a variable from the REPL environment; per-call iteration/depth limits bound execution."
+      ],
+      "excluded": [
+        "A complete Python REPL or sandbox",
+        "All provider adapters and token/cost/time budget features",
+        "Claims about long-context accuracy or inference efficiency"
+      ],
+      "proposed_mock_cases": [
+        "Parent reads a context slice and calls a scripted child, then combines child result into final answer.",
+        "At the depth cap, child is a single model completion rather than another recursive loop.",
+        "REPL variable survives between two parent iterations.",
+        "No final answer before iteration limit returns the teaching contract's explicit limit result, not upstream model-based fallback answer."
+      ],
+      "upstream_tests": [
+        {
+          "path": "tests/test_rlm_query.py",
+          "url": "https://github.com/alexzhang13/rlm/blob/c4cfe00266c890bdf83ca293ee2c1f67e1d3bffd/tests/test_rlm_query.py",
+          "sha": "a62cacdd4219152dea6f3ca3366165ca64cc5bde"
+        }
+      ]
+    },
+    {
+      "id": "google_adk",
+      "name": "Google ADK",
+      "commit": "1cb926d5b8d702261ec82a26d3f1c4296e0db7d7",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "repository": "google/adk-python",
+      "evidence_kind": "pinned-source",
+      "observed_at": "2026-11-08",
+      "commit_date": "2026-11-08T05:29:34Z",
+      "files": [
+        {
+          "path": "src/google/adk/agents/loop_agent.py",
+          "url": "https://github.com/google/adk-python/blob/1cb926d5b8d702261ec82a26d3f1c4296e0db7d7/src/google/adk/agents/loop_agent.py",
+          "sha": "9f3bf8857a6705abebed395e733d5304abfe170e"
+        },
+        {
+          "path": "src/google/adk/flows/llm_flows/base_llm_flow.py",
+          "url": "https://github.com/google/adk-python/blob/1cb926d5b8d702261ec82a26d3f1c4296e0db7d7/src/google/adk/flows/llm_flows/base_llm_flow.py",
+          "sha": "60f96a50268a159a3b4f9199a10214381382003d"
+        },
+        {
+          "path": "src/google/adk/workflow/_workflow.py",
+          "url": "https://github.com/google/adk-python/blob/1cb926d5b8d702261ec82a26d3f1c4296e0db7d7/src/google/adk/workflow/_workflow.py",
+          "sha": "9de79c8abb758c0cf8be075caa265cd32c35bf77"
+        },
+        {
+          "path": "src/google/adk/workflow/_node.py",
+          "url": "https://github.com/google/adk-python/blob/1cb926d5b8d702261ec82a26d3f1c4296e0db7d7/src/google/adk/workflow/_node.py",
+          "sha": "b296363cc72015486db2e0cc9e67c700265953d3"
+        },
+        {
+          "path": "src/google/adk/workflow/_graph.py",
+          "url": "https://github.com/google/adk-python/blob/1cb926d5b8d702261ec82a26d3f1c4296e0db7d7/src/google/adk/workflow/_graph.py",
+          "sha": "39ceb7fd74a6de621e6856f7471135d4f394a4a6"
+        }
+      ],
+      "mechanisms": [
+        "Current Workflow._run_impl compiles/seeds graph triggers, runs _run_loop until no pending tasks, then finalizes outputs.",
+        "_run_loop schedules ready nodes and handles FIRST_COMPLETED task results; results buffer downstream triggers.",
+        "Graph.get_next_pending_nodes includes untagged edges, matches explicit route values, otherwise selects DEFAULT routes.",
+        "LoopAgent remains implemented but is deprecated in favor of Workflow; do not present its sub-agent cursor loop as the current workflow scheduler."
+      ],
+      "excluded": [
+        "Full task replay/sequence-barrier and nested resumable node engine",
+        "Tool/LlmAgent wrappers, live flows and remote protocols",
+        "Complete graph parser and joining-generation semantics unless explicitly tested"
+      ],
+      "proposed_mock_cases": [
+        "A node's explicit route chooses the matching successor and suppresses DEFAULT.",
+        "An unmatched route selects DEFAULT; untagged edges always trigger.",
+        "A backedge reruns the chosen node until its route points to terminal.",
+        "Fork/join schedules join only after all inputs of that generation are ready (only claim if implemented)."
+      ],
+      "upstream_tests": [
+        {
+          "path": "tests/unittests/workflow/test_workflow_routes.py",
+          "url": "https://github.com/google/adk-python/blob/1cb926d5b8d702261ec82a26d3f1c4296e0db7d7/tests/unittests/workflow/test_workflow_routes.py",
+          "sha": "ef011ef1253c45b7a5523c2beaa845dc2c38933c"
+        },
+        {
+          "path": "tests/unittests/workflow/test_workflow_concurrency.py",
+          "url": "https://github.com/google/adk-python/blob/1cb926d5b8d702261ec82a26d3f1c4296e0db7d7/tests/unittests/workflow/test_workflow_concurrency.py",
+          "sha": "8946858cbf8900beb29e329a823e6a4c74a9c061"
+        }
+      ]
+    },
+    {
+      "id": "ag2",
+      "name": "AG2 Network",
+      "commit": "3539d0750059fce639ac88b2a20ca2f34e467cc2",
+      "default_branch": "main",
+      "license": "Apache-2.0",
+      "repository": "ag2ai/ag2",
+      "evidence_kind": "pinned-source",
+      "observed_at": "2026-11-08",
+      "commit_date": "2026-11-06T04:54:19Z",
+      "files": [
+        {
+          "path": "ag2/network/hub/core.py",
+          "url": "https://github.com/ag2ai/ag2/blob/3539d0750059fce639ac88b2a20ca2f34e467cc2/ag2/network/hub/core.py",
+          "sha": "3839850eda8aa30e9f67803487a6f60004d52a50"
+        },
+        {
+          "path": "ag2/network/adapters/workflow.py",
+          "url": "https://github.com/ag2ai/ag2/blob/3539d0750059fce639ac88b2a20ca2f34e467cc2/ag2/network/adapters/workflow.py",
+          "sha": "ca172acd82df1f7af4b9e7d27358bf9c56be9e80"
+        }
+      ],
+      "mechanisms": [
+        "Current AG2 Network Hub validates and persists typed channel envelopes and dispatches turns; classic GroupChat is a different repository/API.",
+        "WorkflowAdapter.fold reconstructs channel state, expected_next selects the participant, and TransitionGraph routing determines next speaker or Finish.",
+        "A workflow packet can carry a typed Handoff or Finish; channel acknowledgements, sender expectations, and terminal reasons belong to orchestration."
+      ],
+      "excluded": [
+        "AG2 Classic GroupChat/ConversableAgent compatibility",
+        "Network auth, transport, durability and remote retry guarantees",
+        "Full provider agent implementations and knowledge stores"
+      ],
+      "proposed_mock_cases": [
+        "A channel alternates two registered participants and records sender-specific envelopes.",
+        "An out-of-turn sender is rejected before dispatch/effects.",
+        "A typed handoff chooses the declared participant.",
+        "Explicit Finish reason wins over an automatic max_turns end when both apply."
+      ],
+      "upstream_tests": [
+        {
+          "path": "test/network/test_workflow.py",
+          "url": "https://github.com/ag2ai/ag2/blob/3539d0750059fce639ac88b2a20ca2f34e467cc2/test/network/test_workflow.py",
+          "sha": "cb4b9de8ae597ea3ba56694a53c02f16e478c9b6"
+        },
+        {
+          "path": "test/network/test_workflow_termination.py",
+          "url": "https://github.com/ag2ai/ag2/blob/3539d0750059fce639ac88b2a20ca2f34e467cc2/test/network/test_workflow_termination.py",
+          "sha": "b1ef2651dffb365a70672939a910e32aa7057b60"
+        }
+      ]
+    },
+    {
+      "id": "metagpt",
+      "name": "MetaGPT",
+      "commit": "11cdf466d042aece04fc6cfd13b28e1a70341b1f",
+      "default_branch": "main",
+      "license": "MIT",
+      "repository": "FoundationAgents/MetaGPT",
+      "evidence_kind": "pinned-source",
+      "observed_at": "2026-11-08",
+      "commit_date": "2026-01-21T10:12:32Z",
+      "files": [
+        {
+          "path": "metagpt/roles/role.py",
+          "url": "https://github.com/FoundationAgents/MetaGPT/blob/11cdf466d042aece04fc6cfd13b28e1a70341b1f/metagpt/roles/role.py",
+          "sha": "49b1d1787ecf30616bd670b0e96dca676908ce5e"
+        },
+        {
+          "path": "metagpt/environment/base_env.py",
+          "url": "https://github.com/FoundationAgents/MetaGPT/blob/11cdf466d042aece04fc6cfd13b28e1a70341b1f/metagpt/environment/base_env.py",
+          "sha": "03a4760c916b4c14fdf7f7e2bb70b9ed60c3dab4"
+        }
+      ],
+      "mechanisms": [
+        "Role.run consumes buffered news through _observe; only watched cause_by or directly addressed unseen messages trigger a reaction.",
+        "Role.react selects react/by_order/plan_and_act; _react alternates _think and _act with max_react_loop.",
+        "Environment.publish_message distributes messages to recipient role buffers; run advances non-idle roles concurrently.",
+        "Historical SOP/multi-role reference: pinned repository HEAD was last updated 2026-01-21."
+      ],
+      "excluded": [
+        "Project-specific product manager/architect/engineer prompts and artifact formats",
+        "Full planning/task repair and git-backed ProjectRepo",
+        "Fair parallel role ordering beyond the explicit teaching scenario"
+      ],
+      "proposed_mock_cases": [
+        "An irrelevant published cause does not run a role.",
+        "A watched cause triggers one action and publishes its result to the next role.",
+        "Re-delivery of a previously observed message does not trigger duplicate work when memory is enabled.",
+        "The role's action budget stops an otherwise nonterminating think/act cycle."
+      ],
+      "upstream_tests": [
+        {
+          "path": "tests/metagpt/roles/test_role.py",
+          "url": "https://github.com/FoundationAgents/MetaGPT/blob/11cdf466d042aece04fc6cfd13b28e1a70341b1f/tests/metagpt/roles/test_role.py",
+          "sha": "47d1fc6deabf2ca534cf74b67393af6ba4caa8b8"
+        }
+      ]
+    },
+    {
+      "id": "langgraph",
+      "name": "LangChain create_agent / LangGraph",
+      "commit": "d9caf083577c43a91c5bf6bd1f7dfc289581184d",
+      "default_branch": "master",
+      "license": "MIT",
+      "repository": "langchain-ai/langchain",
+      "evidence_kind": "pinned-source",
+      "observed_at": "2026-11-08",
+      "commit_date": "2026-11-06T17:38:34Z",
+      "files": [
+        {
+          "path": "libs/langchain_v1/langchain/agents/factory.py",
+          "url": "https://github.com/langchain-ai/langchain/blob/d9caf083577c43a91c5bf6bd1f7dfc289581184d/libs/langchain_v1/langchain/agents/factory.py",
+          "sha": "e90a65a40ed77a3eb6fe48615416036d64a485c3"
+        }
+      ],
+      "mechanisms": [
+        "LangChain create_agent constructs a compiled LangGraph StateGraph with model/tools nodes and conditional routing; it is a graph assembly layer, not an independent scheduler.",
+        "Underlying LangGraph PregelLoop owns tick/superstep state, pending writes, interrupt handling, and checkpoint restore.",
+        "Model→tools routing examines last assistant tool calls; tools→model routing handles return_direct and further model work."
+      ],
+      "excluded": [
+        "Every middleware ordering and structured-output mode",
+        "Full Pregel channel/reducer/concurrency and checkpoint storage implementation",
+        "Production checkpoint compatibility and exactly-once external side effects"
+      ],
+      "proposed_mock_cases": [
+        "Model tool calls route to tools and back; final response routes to END.",
+        "Interrupt-before-tools stores a checkpoint without executing effects.",
+        "Resume starts at the saved node and does not repeat already committed model/tool steps.",
+        "A return_direct tool terminates after its result without an extra model call."
+      ],
+      "upstream_tests": [
+        {
+          "path": "libs/langchain_v1/tests/unit_tests/agents/test_react_agent.py",
+          "url": "https://github.com/langchain-ai/langchain/blob/d9caf083577c43a91c5bf6bd1f7dfc289581184d/libs/langchain_v1/tests/unit_tests/agents/test_react_agent.py",
+          "sha": "bfcc87987f320a57bfaddde130e6aacd954b5efa"
+        }
+      ],
+      "related_sources": [
+        {
+          "repository": "langchain-ai/langgraph",
+          "commit": "e5e37b5d70dbfd93c7006bd90a658c6179a95946",
+          "default_branch": "main",
+          "license": "MIT",
+          "files": [
+            {
+              "path": "libs/langgraph/langgraph/pregel/_loop.py",
+              "url": "https://github.com/langchain-ai/langgraph/blob/e5e37b5d70dbfd93c7006bd90a658c6179a95946/libs/langgraph/langgraph/pregel/_loop.py",
+              "sha": "f3d76b7c427c05194e659c3e10f8e17d2ab21371"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "llamaindex",
+      "name": "LlamaIndex Workflows",
+      "commit": "6019e81075ca18f21457813e6437c49c9e57be24",
+      "default_branch": "main",
+      "license": "MIT",
+      "repository": "run-llama/llama-agents",
+      "evidence_kind": "pinned-source",
+      "observed_at": "2026-11-08",
+      "commit_date": "2026-11-06T23:32:07Z",
+      "files": [
+        {
+          "path": "packages/llama-index-workflows/src/workflows/workflow.py",
+          "url": "https://github.com/run-llama/llama-agents/blob/6019e81075ca18f21457813e6437c49c9e57be24/packages/llama-index-workflows/src/workflows/workflow.py",
+          "sha": "6860c93837fdfd824ea9fef2eee85823bb252d83"
+        }
+      ],
+      "mechanisms": [
+        "Workflow.run validates typed event/step graph, creates runtime state, and delegates execution to a runtime; Workflow itself is not the event-processing loop.",
+        "Agent BaseWorkflowAgent steps form init/setup/model-output/tool-call/aggregate stages connected by typed events.",
+        "parse_agent_output emits tool call events; aggregate_tool_results waits for the expected result count before the next AgentInput; return_direct can stop."
+      ],
+      "excluded": [
+        "All runtime plugins, distributed deployment, and checkpoint serializers",
+        "Complete LlamaIndex tool/memory/structured-output abstractions",
+        "Claims that an event queue teaching loop reproduces every runtime scheduling policy"
+      ],
+      "proposed_mock_cases": [
+        "Model emits two calls; one result alone cannot schedule another model request.",
+        "Both expected results trigger one next model request with paired results.",
+        "A StopEvent terminates dispatch even when unrelated events remain queued.",
+        "An external human-input event resumes a waiting step (only if included in the teaching implementation)."
+      ],
+      "upstream_tests": [
+        {
+          "path": "packages/llama-index-workflows/tests/test_workflow.py",
+          "url": "https://github.com/run-llama/llama-agents/blob/6019e81075ca18f21457813e6437c49c9e57be24/packages/llama-index-workflows/tests/test_workflow.py",
+          "sha": "c9d8f4b28051cad5380df209f7da7033165861e6"
+        }
+      ],
+      "related_sources": [
+        {
+          "repository": "run-llama/llama_index",
+          "commit": "444fdf0684707de62ebb447d658dba137dd9cb99",
+          "default_branch": "main",
+          "license": "MIT",
+          "files": [
+            {
+              "path": "llama-index-core/llama_index/core/agent/workflow/base_agent.py",
+              "url": "https://github.com/run-llama/llama_index/blob/444fdf0684707de62ebb447d658dba137dd9cb99/llama-index-core/llama_index/core/agent/workflow/base_agent.py",
+              "sha": "357e0ef65721ec70d880f05e60fea6eceada5446"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mastra",
+      "name": "Mastra",
+      "commit": "9a85fd4c5c5de81ce7632ea35ba1b79e4357b9c5",
+      "default_branch": "main",
+      "license": "Apache-2.0 (outside ee/; verified LICENSE.md)",
+      "repository": "mastra-ai/mastra",
+      "evidence_kind": "pinned-source",
+      "observed_at": "2026-11-08",
+      "commit_date": "2026-11-08T00:35:40Z",
+      "files": [
+        {
+          "path": "packages/core/src/loop/loop-builder.ts",
+          "url": "https://github.com/mastra-ai/mastra/blob/9a85fd4c5c5de81ce7632ea35ba1b79e4357b9c5/packages/core/src/loop/loop-builder.ts",
+          "sha": "d8e92ca532bc8b5cf5c1733eea4bbbab809f58ff"
+        },
+        {
+          "path": "LICENSE.md",
+          "url": "https://github.com/mastra-ai/mastra/blob/9a85fd4c5c5de81ce7632ea35ba1b79e4357b9c5/LICENSE.md",
+          "sha": "e1b6e4b6455a882dbbf66ee0b13101ec584d5e63"
+        }
+      ],
+      "mechanisms": [
+        "AgenticLoopBuilder builds an outer dowhile loop around a single-iteration workflow.",
+        "Iteration stages include LLM execution, tool-call mapping/foreach, LLM mapping, background-task check, signal drain, task-complete check and goal.",
+        "buildContinuationPredicate evaluates step completion/stop causes; tripwire is terminal and cannot be resumed by iteration hooks.",
+        "Main and durable variants share topology but override runtime/step/state behavior; durable implementation needs its own concrete evidence."
+      ],
+      "excluded": [
+        "Mastra workflow persistence engine and durable replay guarantees",
+        "Full tool concurrency/eager-stream dispatch and tracing",
+        "Enterprise ee features and production storage adapters"
+      ],
+      "proposed_mock_cases": [
+        "Stage trace preserves declared iteration ordering before continuation.",
+        "One iteration produces tools then another produces final output.",
+        "A tripwire ends the run even if an iteration hook requests continuation.",
+        "A saved paused iteration resumes at the next uncommitted stage in the teaching contract; no production durable replay claim."
+      ],
+      "upstream_tests": [
+        {
+          "path": "packages/core/src/loop/loop.test.ts",
+          "url": "https://github.com/mastra-ai/mastra/blob/9a85fd4c5c5de81ce7632ea35ba1b79e4357b9c5/packages/core/src/loop/loop.test.ts",
+          "sha": "086cc38a6ae06b40e669a328c9539019382f1517"
+        },
+        {
+          "path": "packages/core/src/loop/eager-tool-dispatch-loop-boundary.test.ts",
+          "url": "https://github.com/mastra-ai/mastra/blob/9a85fd4c5c5de81ce7632ea35ba1b79e4357b9c5/packages/core/src/loop/eager-tool-dispatch-loop-boundary.test.ts",
+          "sha": "0856c846425cfcba540d3498696971f3879a8f08"
+        }
+      ]
+    }
+  ]
+}

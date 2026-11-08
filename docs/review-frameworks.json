@@ -1,0 +1,396 @@
+{
+  "reviewed_at": "2026-11-08",
+  "reviewer_scope": "Read all 11 framework Python modules and TypeScript counterparts against pinned source audit. Independently executed targeted Python and TypeScript probes without any model/network calls. Code was not edited by reviewer.",
+  "status": "final_targeted_review_pass_with_documented_scope",
+  "findings": [
+    {
+      "id": "F01",
+      "priority": "high",
+      "target": "pydantic_ai",
+      "status": "resolved",
+      "issue": "Tool failure retry counter never reset after a successful call of the same tool.",
+      "upstream": "tests/test_agent.py::test_tool_retry_count_resets_after_successful_call; output retry budget remains run-wide and must not reset.",
+      "expected": "Successful same-tool call resets that tool's retry counter; fourth model request can validate final output.",
+      "affected": [
+        "python/loop_lab/pydantic_ai.py",
+        "typescript/pydantic_ai.ts"
+      ],
+      "resolution": "Same-tool success resets the tool counter; run-wide output retries remain unchanged.",
+      "verification_references": [
+        "fixtures/scenarios.json:pydantic_ai/tool_budget_resets_on_success",
+        "fixtures/scenarios.json:pydantic_ai/output_budget_survives_tools"
+      ],
+      "original_observation": "read missing -> read existing -> read missing -> valid output stopped tool_retry_limit after 3 model calls with tool_retries=1."
+    },
+    {
+      "id": "F02",
+      "priority": "high",
+      "target": "letta",
+      "status": "resolved",
+      "issue": "Reflection due condition used compaction OR step threshold regardless of selected trigger.",
+      "upstream": "maybeLaunchPostTurnReflection switch off/compaction-event/step-count.",
+      "expected": "Only the configured trigger determines due; consume pending compaction maintenance separately.",
+      "affected": [
+        "python/loop_lab/letta.py",
+        "typescript/letta.ts"
+      ],
+      "resolution": "Dispatch now uses the configured trigger: compaction-event checks its pending flag; step-count checks its threshold.",
+      "verification_references": [
+        "fixtures/scenarios.json:letta/wrong_trigger_does_not_launch",
+        "fixtures/scenarios.json:letta/compaction_trigger_only",
+        "fixtures/scenarios.json:letta/reflection_order"
+      ],
+      "original_observation": "step-count with pending compaction and threshold99 launched reflection; compaction-event without pending compaction and threshold1 launched reflection."
+    },
+    {
+      "id": "F03",
+      "priority": "high",
+      "target": "mastra",
+      "status": "resolved",
+      "issue": "Snapshot omitted signal_added after signals stage.",
+      "expected": "Saved continuation state preserves signal_added and causes a second model request for drained input.",
+      "affected": [
+        "python/loop_lab/mastra.py",
+        "typescript/mastra.ts"
+      ],
+      "resolution": "Saved stage state includes signal_added; resumed post-signal run asks the model for queued input.",
+      "verification_references": [
+        "tests/test_python.py:SchedulingTests.test_mastra_resume_after_signal_drain_preserves_continuation",
+        "tests/typescript.test.ts:Mastra resume after signal drain preserves continuation"
+      ],
+      "original_observation": "Pause before complete after draining a follow-up signal, then resume returned completed after only one model request."
+    },
+    {
+      "id": "F04",
+      "priority": "high",
+      "target": "google_adk",
+      "status": "resolved",
+      "issue": "Join arrival counters consume static-prefix predecessor arrival on a cyclic join.",
+      "upstream": "Workflow._try_buffer_join_trigger lines842-873 preserves predecessors unreachable from the cyclic join.",
+      "expected": "Setup predecessor remains satisfied across loop iterations while cyclic predecessor requires a fresh arrival.",
+      "affected": [
+        "python/loop_lab/google_adk.py",
+        "typescript/google_adk.ts"
+      ],
+      "reproduction": {
+        "script": [
+          {
+            "route": "again"
+          },
+          {
+            "route": "done"
+          }
+        ],
+        "config": {
+          "nodes": {
+            "start": "noop",
+            "setup": "noop",
+            "body": "noop",
+            "join": "model"
+          },
+          "start": "start",
+          "joins": {
+            "join": [
+              "setup",
+              "body"
+            ]
+          },
+          "edges": [
+            {
+              "from": "start",
+              "to": "setup"
+            },
+            {
+              "from": "start",
+              "to": "body"
+            },
+            {
+              "from": "setup",
+              "to": "join"
+            },
+            {
+              "from": "body",
+              "to": "join"
+            },
+            {
+              "from": "join",
+              "to": "body",
+              "route": "again"
+            },
+            {
+              "from": "join",
+              "to": "END",
+              "route": "done"
+            }
+          ]
+        }
+      },
+      "resolution": "Join arrivals are binary presence. A cyclic join preserves unreachable static-prefix arrivals and consumes reachable predecessors; a noncyclic join consumes every predecessor.",
+      "verification_references": [
+        "fixtures/scenarios.json:google_adk/cyclic_join_keeps_setup",
+        "fixtures/scenarios.json:google_adk/dag_join_consumes_all_arrivals",
+        "fixtures/scenarios.json:google_adk/fork_join"
+      ],
+      "original_observation": "start forks setup and body, both feed join(model); join route again -> body -> join. Only first join executes; scripted second model route never requested."
+    },
+    {
+      "id": "F05",
+      "priority": "high",
+      "target": "ag2",
+      "status": "resolved_with_normalized_scope",
+      "issue": "Context-only updates were subjected to expected-speaker gate; substantive packet context was not folded before routing.",
+      "upstream": "WorkflowAdapter.validate_send permits any valid participant for EV_CONTEXT_SET; fold applies EV_PACKET context updates before selecting next speaker.",
+      "expected": "Registered participant may update context without advancing substantive turn; substantive update is visible to same-turn routing.",
+      "affected": [
+        "python/loop_lab/ag2.py",
+        "typescript/ag2.ts"
+      ],
+      "note": "Current code uses a normalized flat context_updates dictionary rather than upstream set/delete envelope; document normalization or implement deletions.",
+      "resolution": "Registered context-only senders are handled before substantive turn validation. Flat packet context updates are applied before route selection. Upstream set/delete envelope details remain excluded.",
+      "verification_references": [
+        "fixtures/scenarios.json:ag2/context_then_route",
+        "fixtures/scenarios.json:ag2/packet_context_before_route",
+        "fixtures/scenarios.json:ag2/wrong_sender"
+      ],
+      "original_observation": "Original implementation rejected worker context_update while main expected. Live rerun after implementer fix completed."
+    },
+    {
+      "id": "F06",
+      "priority": "high",
+      "target": "smolagents/rlm",
+      "status": "resolved_with_executor_scope",
+      "issue": "Fresh fixture namespace discarded ordinary lexical variables between code steps.",
+      "upstream": "smolagents executor state persists; RLM parent REPL persists across iterations.",
+      "expected": "Code variables persist in same parent executor; child executor variables remain isolated.",
+      "affected": [
+        "python/loop_lab/core.py",
+        "typescript/core.ts",
+        "python/loop_lab/smolagents.py",
+        "python/loop_lab/rlm.py"
+      ],
+      "resolution": "Persistent namespaces preserve fixture assignment variables across steps and isolate recursive child namespaces. The TS fixture executor deliberately keeps function-local let/const local.",
+      "verification_references": [
+        "fixtures/scenarios.json:smolagents/persistent_code",
+        "fixtures/scenarios.json:rlm/persistent_scope",
+        "tests/test_python.py:SchedulingTests.test_rlm_recursive_environments_are_isolated",
+        "tests/typescript.test.ts:RLM recursive environments isolate variables"
+      ],
+      "original_observation": "Original x=5 then final_answer(x) / answer content=x failed. Live rerun after implementer fix completed in both Python smolagents and RLM."
+    },
+    {
+      "id": "F07",
+      "priority": "high",
+      "target": "google_adk",
+      "status": "resolved",
+      "issue": "TypeScript node_limit returns while scheduled work can continue emitting events.",
+      "expected": "Terminal return settles/cancels scheduled work or ensures it cannot emit or produce effects afterward.",
+      "affected": [
+        "typescript/google_adk.ts"
+      ],
+      "reproduction": {
+        "script": [],
+        "config": {
+          "nodes": {
+            "start": "noop",
+            "a": "noop",
+            "b": "noop"
+          },
+          "start": "start",
+          "edges": [
+            {
+              "from": "start",
+              "to": "a"
+            },
+            {
+              "from": "start",
+              "to": "b"
+            }
+          ],
+          "max_nodes": 2,
+          "node_gates": {
+            "a": "hold"
+          }
+        },
+        "after_return": "world.gate('hold').open(); await next microtask/tick; assert no new ctx.events/effects"
+      },
+      "resolution": "TS marks cancellation, opens deterministic blocked gates and awaits running tasks before terminal return; no late node event remains.",
+      "verification_references": [
+        "tests/test_python.py:SchedulingTests.test_adk_limit_settles_started_work_before_return",
+        "tests/typescript.test.ts:ADK limit settles tasks before terminal return"
+      ],
+      "original_observation": "start -> gated a and b, max_nodes=2. run returns node_limit. Opening a's gate afterward appends node.done(a) after run.end."
+    },
+    {
+      "id": "F08",
+      "priority": "high",
+      "target": "llamaindex",
+      "status": "resolved",
+      "issue": "On event-limit or errors, pending gated tool tasks are gathered without cancellation, so the bounded run can wait forever.",
+      "expected": "Cancellation-aware cleanup for abandoned work, or an explicit unsupported timeout contract. Preserve no side effects after terminal return.",
+      "affected": [
+        "python/loop_lab/llamaindex.py",
+        "typescript/llamaindex.ts"
+      ],
+      "reproduction": {
+        "script": [
+          {
+            "calls": [
+              {
+                "id": "a",
+                "name": "echo",
+                "args": {
+                  "text": "x",
+                  "gate": "closed"
+                }
+              }
+            ]
+          }
+        ],
+        "config": {
+          "max_events": 1
+        }
+      },
+      "resolution": "Python cancels and gathers abandoned tasks; TS cancels the deterministic world, opens gates and settles tasks before returning event_limit.",
+      "verification_references": [
+        "tests/test_python.py:SchedulingTests.test_llama_event_limit_cleans_up_blocked_tools",
+        "tests/typescript.test.ts:LlamaIndex event limit settles blocked tools"
+      ]
+    },
+    {
+      "id": "F09",
+      "priority": "high",
+      "target": "google_adk",
+      "status": "resolved_by_explicit_scope_guard",
+      "issue": "One pending_calls variable is shared across every model node, so concurrent model outputs can overwrite one another.",
+      "expected": "Carry per-node output along triggers or constrain teaching graph to exactly one active model/tools pair and reject unsupported parallel-model graphs.",
+      "affected": [
+        "python/loop_lab/google_adk.py",
+        "typescript/google_adk.ts"
+      ],
+      "resolution": "Both implementations reject graph declarations containing more than one model node before any request; the teaching graph supports one model/tools pair plus generic scheduler nodes.",
+      "verification_references": [
+        "independent Python probe: two model nodes raises TEACHING_SCOPE before requests",
+        "independent TS probe: two model nodes rejects TEACHING_SCOPE before requests"
+      ]
+    },
+    {
+      "id": "F10",
+      "priority": "medium",
+      "target": "rlm",
+      "status": "resolved",
+      "issue": "Returned Result.messages contains only root initial user message because model execution happens in a separate local Context.",
+      "expected": "Expose root execution transcript and child transcripts, or clearly document messages as initial input and rely on per-request history for inspection.",
+      "affected": [
+        "python/loop_lab/rlm.py",
+        "typescript/rlm.ts"
+      ],
+      "resolution": "The root local Context exports its message list back to the outer Context; child model inputs remain visible in shared requests.",
+      "verification_references": [
+        "tests/test_python.py:SchedulingTests.test_rlm_recursive_environments_are_isolated",
+        "tests/typescript.test.ts:RLM recursive environments isolate variables",
+        "fixtures/scenarios.json:rlm/recursive_child"
+      ],
+      "original_observation": "One kind=final model response yields messages roles ['user'] despite one actual model request."
+    },
+    {
+      "id": "F11",
+      "priority": "blocking",
+      "target": "shared_python",
+      "status": "resolved",
+      "issue": "Context.emit positional parameter named kind conflicts with payload keyword kind.",
+      "expected": "Rename positional parameter to event_type or change payload key; preserve Python/TS event parity.",
+      "affected": [
+        "python/loop_lab/core.py",
+        "python/loop_lab/llamaindex.py",
+        "python/loop_lab/smolagents.py"
+      ],
+      "resolution": "Context.emit positional argument is event_type, so payload kind is legal. Llama workflow and code-error cases now run.",
+      "verification_references": [
+        "fixtures/scenarios.json:llamaindex/collect_entire_batch",
+        "fixtures/scenarios.json:smolagents/code_error"
+      ],
+      "original_observation": "LlamaIndex first ctx.emit('workflow.event', kind='AgentInput') raises TypeError: multiple values for argument kind. Code error events have the same conflict."
+    },
+    {
+      "id": "F12",
+      "priority": "medium",
+      "target": "metagpt",
+      "status": "documented_teaching_scope",
+      "issue": "Compact implementation is deterministic sequential role fan-out, while upstream Environment snapshots non-idle roles and gathers concurrently. Direct-address routing and full message equality are also omitted.",
+      "expected": "Label SOP subscription/ID-dedup teaching subset and do not claim native environment concurrency or complete Role._observe equivalence.",
+      "affected": [
+        "python/loop_lab/metagpt.py",
+        "typescript/metagpt.ts"
+      ],
+      "resolution": "MetaGPT specimen intentionally models deterministic sequential SOP subscriptions and ID deduplication, excluding native environment parallel role scheduling, direct-address delivery, and full Message equality.",
+      "verification_references": [
+        "docs/framework-source-notes.md:MetaGPT",
+        "fixtures/scenarios.json:metagpt/sop",
+        "fixtures/scenarios.json:metagpt/unrelated_message",
+        "fixtures/scenarios.json:metagpt/duplicate_message"
+      ]
+    }
+  ],
+  "positive_checks": [
+    "LangGraph implementation correctly uses all executed calls for return_direct, while LlamaIndex checks any non-error direct result.",
+    "OpenAI Agents implementation saves active agent, pending calls, turns, and messages at approval pause rather than replaying earlier model calls.",
+    "Mastra tripwire ends before goal continuation decisions.",
+    "ADK source selection targets current Workflow rather than silently reproducing deprecated LoopAgent.",
+    "Shared-task normalized tool adapters are distinct from code-action-specific smolagents/RLM cases; documentation must keep those verification claims separate."
+  ],
+  "limits": "Final review verifies the selected teaching contracts in the recorded local worktree. It does not establish complete native equivalence, exhaustive concurrency behavior, production durability, security isolation, or model quality. Source and test pins remain recorded separately.",
+  "unresolved_implementation_findings": 0,
+  "verification": {
+    "framework_fixture_cases": 49,
+    "languages": [
+      "python",
+      "typescript"
+    ],
+    "explicit_oracle": "pass",
+    "full_trace_parity": "pass",
+    "python_regression_tests_run": 15,
+    "typescript_regression_tests_run": 15,
+    "parallel_model_scope_guard": "passed independently in both languages",
+    "upstream_tests_executed": false,
+    "network_or_model_calls": false
+  },
+  "remaining_scope_limits": [
+    "Compact selected behavior contracts; no native upstream differential execution has been performed.",
+    "AG2 context updates use a normalized flat mapping; full upstream set/delete envelope and transport semantics are excluded.",
+    "ADK accepts one model node with generic fork/join scheduler nodes, not arbitrary parallel LLM-node graphs.",
+    "MetaGPT schedules SOP roles deterministically and sequentially rather than reproducing native concurrent Environment.run.",
+    "Fixture Python/TS code executors run trusted repository code; they are not a security sandbox or a complete language-neutral REPL.",
+    "LangGraph and Mastra checkpoints demonstrate teaching-state continuation; they do not establish production persistence compatibility or exactly-once external effects.",
+    "Provider-native wire formats, hosted tools, large runtime plugin surfaces and model capability/benchmark claims remain outside this audit."
+  ],
+  "reviewed_file_sha256": {
+    "python/loop_lab/core.py": "af25091101dfff3e528d5c808996791ee5d08888a7cbe1a8bb4222d0c056050a",
+    "typescript/core.ts": "d1bf4a343e72a1cab68b61cb944234fd145f6a0320c7911c3871800c99bb34eb",
+    "python/loop_lab/smolagents.py": "fa123713b527ab3f2cebd18990bcaaa4b9ffd2d84c2070010abe998b2a937ff3",
+    "python/loop_lab/pydantic_ai.py": "f017f8a52b334a9512d31f3c6af239a03e0dae0678c94350ed2ffa0baefa6920",
+    "python/loop_lab/openai_agents.py": "31286a1e5db72ebea785299c309fd57a7824fd454c45bb411dbc76728413c612",
+    "python/loop_lab/letta.py": "6a14433110e3169a4667d13354a3a1356c7c16d39a2e11a9f655e6095ff9dfc9",
+    "python/loop_lab/rlm.py": "1366cc49ed3a7c116eb718d5e5c5b4195e4bd8ee168193f50dc166d425fd4fa3",
+    "python/loop_lab/google_adk.py": "20925b08a4659f07664b9c30f755fcce9ffe7ca8cc97c561580ace0e16ac3f9b",
+    "python/loop_lab/ag2.py": "f078bd02d791aa52319e167ea9b19f432fbb26c1c71f4efcf2c7f73b37bd4653",
+    "python/loop_lab/metagpt.py": "fa5bb3ab627e2a6215dc27d2d7b4ffd63c12212cf133b4180e8ab7b34ba8a67e",
+    "python/loop_lab/langgraph.py": "2c45da566344f6043e87067df4b8c838a201f5d57d76de61a44882e1c0fd46dd",
+    "python/loop_lab/llamaindex.py": "7112689a6c0da4ba71c4156e2865acaa5b2fc724bf6e303c5840eb5122f81289",
+    "python/loop_lab/mastra.py": "c63f44bcc57e49350aa6382da4721b25252bd280a9f66580a32cc425f7a56a1d",
+    "typescript/smolagents.ts": "7227ce26e4b5f7d9ce82c6ed63462ac74f27fc36d4f35c80da385f197c2034ce",
+    "typescript/pydantic_ai.ts": "1a5ba560c41630f2904d4757ad298d204692a8b08c58e722dc9b22956b8f9dc0",
+    "typescript/openai_agents.ts": "3c3e3a5258d40f2d440c8a79ce2b9256a8a7c6ba5e04f326cdff1d391847d0e7",
+    "typescript/letta.ts": "01492ca9aa9e07f338ef0fd4fe137135c6f79c460aaa280eaa4b9d2c25bea5bb",
+    "typescript/rlm.ts": "e27acf61491a3d74d51842ae2c7563e3a73e4633f6b657b1216f0523bdbd0f09",
+    "typescript/google_adk.ts": "42028dd207c1d2a1b9fa83253965e5cdcd6b43c1cbd31d2362cef216190cf9bf",
+    "typescript/ag2.ts": "b02fd0da79862a267be2fc1ea1316737ee894829ccf3af939f846698b6a23aca",
+    "typescript/metagpt.ts": "0578d5c89ec7ad9e44ba2b67daa9ddad1392acf4c5860bf8b22e9c7764366655",
+    "typescript/langgraph.ts": "170b3a4a7b3713e436b83dcb8f2e73f0cd1e8496ebe2971bb69b3231a8da3fcf",
+    "typescript/llamaindex.ts": "8b0462265772312d5bd1077debc36e823164e10a2984cd9918ad38ce1b1d220f",
+    "typescript/mastra.ts": "8ec025cf368c2ed17ecdfa5a1d020c9d3903c42871ecb49e517cf7a843e9b087",
+    "tests/test_python.py": "b975fd43ba39a35f192f3d0055e04173ca5450b61dd0bcc114579a610df5739e",
+    "tests/typescript.test.ts": "d3efcd0e35022cec7d9e045eab8e6ca2cad7d84b8365e1c2560f13abccd19f8a",
+    "tests/oracle.py": "14c8dc7d765c2017fe09cce7bc1a993dd709a7e9c7107a151a341dcf3813ca2d",
+    "fixtures/scenarios.json": "2b4d64f3589dc821a044b5a6673384fdfa4526324eb192cb7c4970a031582b07"
+  }
+}

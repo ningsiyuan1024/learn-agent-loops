@@ -1,0 +1,165 @@
+# 实际实现范围
+
+以下范围以当前代码和本地测试为准。源码审计中的 mechanisms / proposed_mock_cases 是阅读发现和候选验证项，并不自动成为已实现清单。
+
+19 项固定源码提交；CC 为公开文档行为参考。40 份实现共享 IO doubles 与数据契约，各自拥有调度/继续/停止代码。
+
+## pi agent core
+
+**实现：** 内外层循环、动态 steering/follow-up 队列、并行工具完成与消息保存顺序、截断、结束边界、顺序覆盖和边界取消。
+
+**边界：** finish_turn 是可观察的教学边界与结束配置，不是上游完整 callback/hook 系统；未实现 token 流、动态工具声明、完整 Agent 类与在途网络 abort。
+
+[源码、双语言实现与测试入口](loops/pi.md)
+
+## Claude Code behavioral reference
+
+**实现：** 公开文档指导的模型/工具/结果循环、allow/deny/ask 权限边界、教学 stop gate 与边界取消。
+
+**边界：** 仅行为参考。stop gate 是明确的教学策略；不声称是原版内部实现。未执行原生 Claude Code 对照，不含未公开或泄露源码。
+
+[源码、双语言实现与测试入口](loops/claude_code.md)
+
+## OpenCode session runner
+
+**实现：** Completed/Retry/Compacted/OutputLimit 的选定结果分支、模型失败重试、简化溢出恢复、工具结果与事件记录。
+
+**边界：** 事件和 checkpoint 摘要仅在内存；未实现 Effect、Location、原生 durable store、完整流式重叠执行或全部 outcome 分支。
+
+[源码、双语言实现与测试入口](loops/opencode.md)
+
+## Codex CLI turn loop
+
+**实现：** 活动轮次、工具后继续、pending input 阻止自然结束、显式完成/取消、可选并行工具。
+
+**边界：** 归一化 pending input 不包含 Rust mailbox 的完整因果语义；没有 stop-hook 调度、Responses 协议、进程/权限环境。
+
+[源码、双语言实现与测试入口](loops/codex.md)
+
+## Gemini CLI
+
+**实现：** 相同调用重复检测、首次检测的一次恢复、再次检测结束、AfterAgent 阻止停止。
+
+**边界：** 使用可配置 exact-call 连续重复计数；生产检测器含文本/循环/模型辅助等更多策略，恢复提示也为教学格式。
+
+[源码、双语言实现与测试入口](loops/gemini_cli.md)
+
+## Aider Coder
+
+**实现：** 唯一文本编辑应用、失败反馈的有界反思、可选自动检查、成功后停止、直接编辑前取消。
+
+**边界：** 仅 literal replacement，没有完整 edit parser、模糊匹配、仓库地图、git 提交或 provider 集成。通用 calls 只是受控环境适配。
+
+[源码、双语言实现与测试入口](loops/aider.md)
+
+## mini-swe-agent DefaultAgent
+
+**实现：** query→归一化环境动作→观察、格式错误连续预算、查询前步数限制、显式退出。
+
+**边界：** fixture calls 对应模型适配器的 actions；stop=exit 映射退出观察，是本地适配约定。没有实际 shell/container、原生解析器、成本或墙钟预算。
+
+[源码、双语言实现与测试入口](loops/mini_swe_agent.md)
+
+## OpenHands Software Agent SDK
+
+**实现：** 未匹配动作优先恢复、审批暂停/拒绝、finish 截断后续动作、动作/观察配对。
+
+**边界：** 恢复测试序列化本仓库动作与消息；没有远端 conversation event tree、critic、condensation 或安全分析器有效性证明。
+
+[源码、双语言实现与测试入口](loops/openhands.md)
+
+## DeepSeek Harness ReactLoopAgent
+
+**实现：** 追加式消息日志投影、每步输入与自然轮次后的输入、记录 turn.end。
+
+**边界：** 内存 journal 只覆盖选定消息/结束记录；未实现 Cordis、原生 assistant attempts、dense stream、失败恢复或完整事件存储。
+
+[源码、双语言实现与测试入口](loops/deepseek_harness.md)
+
+## smolagents CodeAgent
+
+**实现：** 真实执行可信代码动作、跨步骤变量、工具观察、执行错误反馈、显式 final_answer。
+
+**边界：** 执行器是注入的 fixture 适配器；未移植完整 Python interpreter、隔离环境或周期规划。达到上限返回 turn_limit，上游可生成 fallback answer。
+
+[源码、双语言实现与测试入口](loops/smolagents.md)
+
+## Pydantic AI
+
+**实现：** 最终输出校验、run-wide 输出重试、各工具重试预算和成功重置。
+
+**边界：** 只验证 {answer:number} 小契约；没有 Pydantic 的完整类型、coercion、union、流式验证或 provider fallback。
+
+[源码、双语言实现与测试入口](loops/pydantic_ai.md)
+
+## OpenAI Agents SDK
+
+**实现：** 当前 agent handoff、工具执行、审批中断、序列化快照恢复未完成调用。
+
+**边界：** 只兼容本仓库 RunState 数据格式；不兼容 SDK 原生序列化、托管工具/MCP 审批、完整 guardrails 或 tracing。
+
+[源码、双语言实现与测试入口](loops/openai_agents.md)
+
+## Letta Code
+
+**实现：** 已提交记忆快照投影、追加 transcript 后按 step-count/compaction-event 触发注入的反思 worker。
+
+**边界：** 用内存字典模拟 committed MemFS；没有 git/Cloud 同步、实际反思模型或真实自我学习。ProviderTurnExecutor 是单次适配器，未误作整轮循环。
+
+[源码、双语言实现与测试入口](loops/letta.md)
+
+## Recursive Language Models
+
+**实现：** REPL context、真实父子模型调用栈、子环境隔离、深度边界退化普通调用、answer.ready 终止。
+
+**边界：** 代码执行只接可信 fixture；未实现完整沙箱/环境。迭代耗尽返回 turn_limit，上游还会请求 fallback answer。原始长上下文不直接塞入根模型消息。
+
+[源码、双语言实现与测试入口](loops/rlm.md)
+
+## Google ADK
+
+**实现：** 当前 Workflow 的 ready-node/FIRST_COMPLETED 调度、显式/default 路由、分叉/汇合、循环 join 静态前缀。
+
+**边界：** 限单模型节点与本仓库节点类型，多个模型节点会明确拒绝；没有完整 replay barrier、跨进程恢复或所有 ADK 节点 API。未选择已弃用 LoopAgent。
+
+[源码、双语言实现与测试入口](loops/google_adk.md)
+
+## AG2 Network
+
+**实现：** 当前 Network channel 的 substantive envelope、context-only 更新、包内上下文先更新后路由、发言者校验、finish 优先。
+
+**边界：** 简化的扁平 set 映射，无完整删除/嵌套更新协议；没有 Hub 传输、认证、WAL 存储与 ack 超时。未混用 Classic GroupChat。
+
+[源码、双语言实现与测试入口](loops/ag2.md)
+
+## MetaGPT
+
+**实现：** 历史 SOP 的 cause 订阅、每角色消息去重、无消息时 idle、动作后环境发布。
+
+**边界：** 确定性顺序 SOP，未实现并发角色执行、完整 model-driven think/plan 模式或软件公司产品。参考提交最后更新 2026-01-21。
+
+[源码、双语言实现与测试入口](loops/metagpt.md)
+
+## LangChain create_agent / LangGraph
+
+**实现：** LangChain model/tools/END 图、全部工具 direct 才直接结束、next-node 检查点与恢复。
+
+**边界：** 只实现三节点教学图；没有 Pregel reducer、完整 pending-write replay、任意图、原生 checkpointer 或 exactly-once 外部副作用。
+
+[源码、双语言实现与测试入口](loops/langgraph.md)
+
+## LlamaIndex Workflows
+
+**实现：** 事件分发、工具 fan-out、按预期数量 fan-in、任一成功 direct 结果结束、上限时清理任务。
+
+**边界：** 内存事件队列，未实现完整 Workflows runtime、异步流中的每个中间事件、存储/部署或多 agent 交接。
+
+[源码、双语言实现与测试入口](loops/llamaindex.md)
+
+## Mastra
+
+**实现：** model/tools/mapping/background/signals/complete/goal 阶段、外层继续判断、tripwire 优先、阶段游标恢复。
+
+**边界：** background/mapping 是明确的阶段观察点；快照仅为教学内存/JSON 状态，不提供数据库持久化、崩溃恢复或原生 durable engine 兼容。
+
+[源码、双语言实现与测试入口](loops/mastra.md)

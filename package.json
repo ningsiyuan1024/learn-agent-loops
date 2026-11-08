@@ -1,0 +1,14 @@
+{
+  "name": "twenty-agent-loops",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "test": "node --test tests/typescript.test.ts",
+    "typecheck": "tsc --noEmit",
+    "demo": "node typescript/cli.ts",
+    "verify": "python scripts/verify.py"
+  },
+  "devDependencies": {"typescript": "7.0.2", "@types/node": "24.19.2"}
+}
