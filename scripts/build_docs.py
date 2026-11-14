@@ -51,24 +51,30 @@ def main():
         overview += [f"## {e['name']}", "", f"**实现：** {implemented}。", "", f"**边界：** {excluded}", "", f"[源码、双语言实现与测试入口](loops/{ident}.md)", ""]
         table.append(f"| {e['name']} | {implemented} | [逐项对照](docs/loops/{ident}.md) | {counts[ident]} |")
     (ROOT / "docs/implemented-scopes.md").write_text("\n".join(overview), encoding="utf-8")
-    readme = f"""# Twenty Agent Loops / 20 个 Agent Loop 复现与原版验证
+    readme = f"""# Learn Agent Loops / Agent Loop 学习与复现
 
 **第一优先级是与固定版本原框架一致。当前40份Python/TS实现是待校准的复现草稿，尚无对象通过完整原生一致性验收。**
 
-[![Native fidelity](https://github.com/ningsiyuan1024/twenty-agent-loops/actions/workflows/native-fidelity.yml/badge.svg)](https://github.com/ningsiyuan1024/twenty-agent-loops/actions/workflows/native-fidelity.yml)
-[![Teaching regression](https://github.com/ningsiyuan1024/twenty-agent-loops/actions/workflows/verify.yml/badge.svg)](https://github.com/ningsiyuan1024/twenty-agent-loops/actions/workflows/verify.yml)
+[![Native fidelity](https://github.com/ningsiyuan1024/learn-agent-loops/actions/workflows/native-fidelity.yml/badge.svg)](https://github.com/ningsiyuan1024/learn-agent-loops/actions/workflows/native-fidelity.yml)
+[![Teaching regression](https://github.com/ningsiyuan1024/learn-agent-loops/actions/workflows/verify.yml/badge.svg)](https://github.com/ningsiyuan1024/learn-agent-loops/actions/workflows/verify.yml)
 
-pi已实际运行未经修改的原版Agent与loop，5组受控探针中4组暴露差异；普通回答仅有部分观察值匹配。[原版优先的验证设计](docs/native-fidelity.md) · [原始记录与差异](reports/fidelity-pi-probe.json)。native门禁当前应失败，教学回归的绿灯不能覆盖它。
+pi已实际运行未经修改的原版Agent与loop，6 组受控探针的逐项结果见报告。[原版优先的验证设计](docs/native-fidelity.md) · [原始记录与差异](reports/fidelity-pi-probe.json)。native门禁当前应失败，教学回归的绿灯不能覆盖它。
 
 19 个对象有固定源码 commit 与 Git blob hash；Claude Code 单独标为官方文档指导的行为参考。原版对照将分别比较原框架→Python、原框架→TS；双语言彼此一致只作为辅助信号。
+
+## 当前维护顺序
+
+学习笔记由作者撰写。助手可在 [artifacts/](artifacts/) 中补充可独立使用的学习产物，按具体问题选择形式，例如逐步回放、可操作的实验或框架对照表。
+
+Pi → DeepSeek Harness → Claude Code（Stanford CS146S 课堂完成版）→ Codex → 上游 Hermes → OpenHands Software Agent SDK。Pi 首个读文件场景为 `read_hello`。Stanford 课程基线和 Hermes 待接入；既有 Claude Code 草稿仍按公开文档建模。
 
 ## 先运行
 
 需要 Python 3.11+、Node.js 24+。运行示例无需安装第三方运行时包、配置 API key 或连接模型服务。
 
 ```sh
-git clone https://github.com/ningsiyuan1024/twenty-agent-loops.git
-cd twenty-agent-loops
+git clone https://github.com/ningsiyuan1024/learn-agent-loops.git
+cd learn-agent-loops
 python run.py pi --case repair
 node typescript/cli.ts pi --case repair
 
