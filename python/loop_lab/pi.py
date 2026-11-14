@@ -3,7 +3,7 @@ import asyncio
 from .core import Context
 
 
-async def run(ctx: Context) -> dict:
+async def run(ctx: Context, *, finish_turn=None) -> dict:
     steering = ctx.config.setdefault("steering", [])
     follow_up = ctx.config.setdefault("follow_up", [])
     injected = False
@@ -42,9 +42,10 @@ async def run(ctx: Context) -> dict:
                         ctx.append("tool", "CANCELLED", id=call["id"], error=True)
                     else:
                         await ctx.tool(call)
+            decision = finish_turn(ctx, response) if finish_turn else None
             ctx.emit("finish_turn", turn=turns)
             ctx.emit("turn.end", turn=turns)
-            if ctx.config.get("end_after_turn"):
+            if decision == "end" or ctx.config.get("end_after_turn"):
                 return ctx.finish("hook_end", steering_remaining=steering, follow_up_remaining=follow_up)
             if ctx.cancelled:
                 return ctx.finish("cancelled")
@@ -55,6 +56,8 @@ async def run(ctx: Context) -> dict:
                 continue
             break
         if not follow_up:
+            if decision == "continue":
+                continue
             return ctx.finish("completed")
         text = follow_up.pop(0)
         ctx.append("user", text)

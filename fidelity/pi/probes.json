@@ -1,5 +1,10 @@
 [
   {
+    "name": "read_hello", "prompt": "Read hello.txt", "config": {}, "tools": ["read"],
+    "files": {"hello.txt": "hello from fixture"},
+    "script": [{"calls": [{"id": "r1", "name": "read", "args": {"path": "hello.txt"}}]}, {"text": "hello from fixture"}]
+  },
+  {
     "name": "plain_answer", "prompt": "task", "config": {},
     "script": [{"text": "done"}]
   },
@@ -19,7 +24,7 @@
     "script": [{"text": "first"}, {"text": "second"}]
   },
   {
-    "name": "truncated_tool_payload", "prompt": "task", "config": {},
+    "name": "truncated_tool_payload", "tools": ["echo"], "prompt": "task", "config": {},
     "script": [
       {"stop": "length", "calls": [{"id": "a", "name": "echo", "args": {"text": "partial"}}]},
       {"text": "recovered"}

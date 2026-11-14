@@ -1,11 +1,12 @@
 // Pi: nested steering/tool loop, outer follow-up loop, source-ordered persistence.
 import {Context, type Result} from "./core.ts";
-export async function run(ctx: Context): Promise<Result> {
+export async function run(ctx: Context, finishTurn?: (ctx: Context, response: Awaited<ReturnType<Context["ask"]>>) => "continue" | "end" | undefined): Promise<Result> {
   const steering = (ctx.config.steering ??= []) as string[];
   const followUp = (ctx.config.follow_up ??= []) as string[];
   let injected = false, turns = 0;
   ctx.emit("run.start");
   while (true) {
+    let decision: "continue" | "end" | undefined;
     while (true) {
       if (ctx.cancelled) return ctx.finish("cancelled");
       if (turns >= Number(ctx.config.max_turns ?? 12)) return ctx.finish("turn_limit");
@@ -27,14 +28,18 @@ export async function run(ctx: Context): Promise<Result> {
           else await ctx.tool(call);
         }
       }
+      decision = finishTurn?.(ctx, response);
       ctx.emit("finish_turn", {turn: turns}); ctx.emit("turn.end", {turn: turns});
-      if (ctx.config.end_after_turn) return ctx.finish("hook_end", {steering_remaining: steering, follow_up_remaining: followUp});
+      if (decision === "end" || ctx.config.end_after_turn) return ctx.finish("hook_end", {steering_remaining: steering, follow_up_remaining: followUp});
       if (ctx.cancelled) return ctx.finish("cancelled");
       if (calls.length && !injected) { steering.push(...(ctx.config.steering_after_tools as string[] ?? [])); injected = true; }
       if (calls.length || steering.length) continue;
       break;
     }
-    if (!followUp.length) return ctx.finish("completed");
+    if (!followUp.length) {
+      if (decision === "continue") continue;
+      return ctx.finish("completed");
+    }
     const text = followUp.shift()!; ctx.append("user", text); ctx.emit("follow_up", {text});
   }
 }

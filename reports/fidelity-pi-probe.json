@@ -25,13 +25,13 @@
       }
     ]
   },
-  "scope": "Five native-executed probes, LIMITED observable projection; no full-fidelity certification",
+  "scope": "Native-executed probes, LIMITED observable projection; no full-fidelity certification",
   "native_runs_per_case": 2,
   "network": "blocked before framework import",
   "source_blob_verification": "performed before every native run",
   "qualification": {
     "original_projection_repeated": true,
-    "comparator_negative_controls": 5,
+    "comparator_negative_controls": 6,
     "adapter_semantic_mutation_suite": "not_run",
     "reproduction_mutation_suite": "not_run"
   },
@@ -46,7 +46,7 @@
   "environment": {
     "python": "3.11.9",
     "node": "v24.14.0",
-    "native_dependency_lock_sha256": "b6910977c475aa7f2de971b995796fe181b2dca3e1e399fd8b2b88fbe21c0c58"
+    "native_dependency_lock_sha256": "c02aae439842683711dd9a7c770513e035f6a896838f003387b01adb4082377d"
   },
   "required_but_not_yet_compared": [
     "full native model input incl. system/tool declarations and metadata",
@@ -57,6 +57,1090 @@
     "cancellation/concurrency schedules"
   ],
   "cases": [
+    {
+      "name": "read_hello",
+      "comparisons": {
+        "python": {
+          "status": "partial_match",
+          "differences": {}
+        },
+        "typescript": {
+          "status": "partial_match",
+          "differences": {}
+        }
+      },
+      "original": {
+        "name": "read_hello",
+        "projection": {
+          "request_count": 2,
+          "request_user_messages": [
+            [
+              "Read hello.txt"
+            ],
+            [
+              "Read hello.txt"
+            ]
+          ],
+          "request_tool_results": [
+            [],
+            [
+              "hello from fixture"
+            ]
+          ],
+          "effects": [
+            {
+              "id": "r1",
+              "name": "read",
+              "args": {
+                "path": "hello.txt"
+              }
+            }
+          ],
+          "tool_result_messages": [
+            {
+              "id": "r1",
+              "text": "hello from fixture",
+              "error": false
+            }
+          ],
+          "final_user_messages": [
+            "Read hello.txt"
+          ]
+        },
+        "raw": {
+          "requests": [
+            {
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "",
+                  "toolsAdded": [
+                    {
+                      "name": "read",
+                      "description": "Read fixture file",
+                      "parameters": {
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "path"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  ],
+                  "timestamp": 0
+                },
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Read hello.txt"
+                    }
+                  ],
+                  "timestamp": 1794633110780
+                }
+              ]
+            },
+            {
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "",
+                  "toolsAdded": [
+                    {
+                      "name": "read",
+                      "description": "Read fixture file",
+                      "parameters": {
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "path"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  ],
+                  "timestamp": 0
+                },
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Read hello.txt"
+                    }
+                  ],
+                  "timestamp": 1794633110780
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "toolCall",
+                      "id": "r1",
+                      "name": "read",
+                      "arguments": {
+                        "path": "hello.txt"
+                      }
+                    }
+                  ],
+                  "api": "openai-responses",
+                  "provider": "openai",
+                  "model": "scripted",
+                  "usage": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 0,
+                    "cost": {
+                      "input": 0,
+                      "output": 0,
+                      "cacheRead": 0,
+                      "cacheWrite": 0,
+                      "total": 0
+                    }
+                  },
+                  "stopReason": "toolUse",
+                  "timestamp": 0,
+                  "thinkingLevel": "off"
+                },
+                {
+                  "role": "toolResult",
+                  "toolCallId": "r1",
+                  "toolName": "read",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "hello from fixture"
+                    }
+                  ],
+                  "details": {},
+                  "isError": false,
+                  "durationMs": 0,
+                  "timestamp": 1794633110792
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": "agent_start"
+            },
+            {
+              "type": "turn_start"
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Read hello.txt"
+                  }
+                ],
+                "timestamp": 1794633110780
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Read hello.txt"
+                  }
+                ],
+                "timestamp": 1794633110780
+              }
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "toolCall",
+                    "id": "r1",
+                    "name": "read",
+                    "arguments": {
+                      "path": "hello.txt"
+                    }
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "toolUse",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "toolCall",
+                    "id": "r1",
+                    "name": "read",
+                    "arguments": {
+                      "path": "hello.txt"
+                    }
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "toolUse",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "tool_execution_start",
+              "toolCallId": "r1",
+              "toolName": "read",
+              "args": {
+                "path": "hello.txt"
+              }
+            },
+            {
+              "type": "tool_execution_end",
+              "toolCallId": "r1",
+              "toolName": "read",
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "hello from fixture"
+                  }
+                ],
+                "details": {}
+              },
+              "isError": false,
+              "durationMs": 0
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "toolResult",
+                "toolCallId": "r1",
+                "toolName": "read",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "hello from fixture"
+                  }
+                ],
+                "details": {},
+                "isError": false,
+                "durationMs": 0,
+                "timestamp": 1794633110792
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "toolResult",
+                "toolCallId": "r1",
+                "toolName": "read",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "hello from fixture"
+                  }
+                ],
+                "details": {},
+                "isError": false,
+                "durationMs": 0,
+                "timestamp": 1794633110792
+              }
+            },
+            {
+              "type": "turn_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "toolCall",
+                    "id": "r1",
+                    "name": "read",
+                    "arguments": {
+                      "path": "hello.txt"
+                    }
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "toolUse",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              },
+              "toolResults": [
+                {
+                  "role": "toolResult",
+                  "toolCallId": "r1",
+                  "toolName": "read",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "hello from fixture"
+                    }
+                  ],
+                  "details": {},
+                  "isError": false,
+                  "durationMs": 0,
+                  "timestamp": 1794633110792
+                }
+              ]
+            },
+            {
+              "type": "turn_start"
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "hello from fixture"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "hello from fixture"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "turn_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "hello from fixture"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              },
+              "toolResults": []
+            },
+            {
+              "type": "agent_end",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Read hello.txt"
+                    }
+                  ],
+                  "timestamp": 1794633110780
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "toolCall",
+                      "id": "r1",
+                      "name": "read",
+                      "arguments": {
+                        "path": "hello.txt"
+                      }
+                    }
+                  ],
+                  "api": "openai-responses",
+                  "provider": "openai",
+                  "model": "scripted",
+                  "usage": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 0,
+                    "cost": {
+                      "input": 0,
+                      "output": 0,
+                      "cacheRead": 0,
+                      "cacheWrite": 0,
+                      "total": 0
+                    }
+                  },
+                  "stopReason": "toolUse",
+                  "timestamp": 0,
+                  "thinkingLevel": "off"
+                },
+                {
+                  "role": "toolResult",
+                  "toolCallId": "r1",
+                  "toolName": "read",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "hello from fixture"
+                    }
+                  ],
+                  "details": {},
+                  "isError": false,
+                  "durationMs": 0,
+                  "timestamp": 1794633110792
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "hello from fixture"
+                    }
+                  ],
+                  "api": "openai-responses",
+                  "provider": "openai",
+                  "model": "scripted",
+                  "usage": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 0,
+                    "cost": {
+                      "input": 0,
+                      "output": 0,
+                      "cacheRead": 0,
+                      "cacheWrite": 0,
+                      "total": 0
+                    }
+                  },
+                  "stopReason": "stop",
+                  "timestamp": 0,
+                  "thinkingLevel": "off"
+                }
+              ]
+            }
+          ],
+          "messages": [
+            {
+              "role": "system",
+              "content": "",
+              "toolsAdded": [
+                {
+                  "name": "read",
+                  "description": "Read fixture file",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "path"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              ],
+              "timestamp": 0
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Read hello.txt"
+                }
+              ],
+              "timestamp": 1794633110780
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "toolCall",
+                  "id": "r1",
+                  "name": "read",
+                  "arguments": {
+                    "path": "hello.txt"
+                  }
+                }
+              ],
+              "api": "openai-responses",
+              "provider": "openai",
+              "model": "scripted",
+              "usage": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "totalTokens": 0,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "toolUse",
+              "timestamp": 0,
+              "thinkingLevel": "off"
+            },
+            {
+              "role": "toolResult",
+              "toolCallId": "r1",
+              "toolName": "read",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "hello from fixture"
+                }
+              ],
+              "details": {},
+              "isError": false,
+              "durationMs": 0,
+              "timestamp": 1794633110792
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "hello from fixture"
+                }
+              ],
+              "api": "openai-responses",
+              "provider": "openai",
+              "model": "scripted",
+              "usage": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "totalTokens": 0,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "stop",
+              "timestamp": 0,
+              "thinkingLevel": "off"
+            }
+          ],
+          "hookDecisions": [],
+          "has_queued_messages": false,
+          "next_queued_messages": []
+        }
+      },
+      "python": {
+        "name": "read_hello",
+        "projection": {
+          "request_count": 2,
+          "request_user_messages": [
+            [
+              "Read hello.txt"
+            ],
+            [
+              "Read hello.txt"
+            ]
+          ],
+          "request_tool_results": [
+            [],
+            [
+              "hello from fixture"
+            ]
+          ],
+          "effects": [
+            {
+              "id": "r1",
+              "name": "read",
+              "args": {
+                "path": "hello.txt"
+              }
+            }
+          ],
+          "tool_result_messages": [
+            {
+              "id": "r1",
+              "text": "hello from fixture",
+              "error": false
+            }
+          ],
+          "final_user_messages": [
+            "Read hello.txt"
+          ]
+        },
+        "raw": {
+          "reason": "completed",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Read hello.txt"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "r1",
+                    "name": "read",
+                    "args": {
+                      "path": "hello.txt"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "hello from fixture",
+              "id": "r1",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "hello from fixture",
+              "turn": {
+                "text": "hello from fixture"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "run.start"
+            },
+            {
+              "type": "turn.start",
+              "turn": 1
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "tool.start",
+              "id": "r1",
+              "name": "read"
+            },
+            {
+              "type": "tool.end",
+              "id": "r1",
+              "value": "hello from fixture",
+              "error": false
+            },
+            {
+              "type": "finish_turn",
+              "turn": 1
+            },
+            {
+              "type": "turn.end",
+              "turn": 1
+            },
+            {
+              "type": "turn.start",
+              "turn": 2
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 2
+            },
+            {
+              "type": "turn.end",
+              "turn": 2
+            },
+            {
+              "type": "run.end",
+              "reason": "completed"
+            }
+          ],
+          "effects": [
+            {
+              "id": "r1",
+              "name": "read",
+              "args": {
+                "path": "hello.txt"
+              }
+            }
+          ],
+          "files": {
+            "hello.txt": "hello from fixture"
+          },
+          "memory": {},
+          "requests": [
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "Read hello.txt"
+                }
+              ]
+            },
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "Read hello.txt"
+                },
+                {
+                  "role": "assistant",
+                  "content": "",
+                  "turn": {
+                    "calls": [
+                      {
+                        "id": "r1",
+                        "name": "read",
+                        "args": {
+                          "path": "hello.txt"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "role": "tool",
+                  "content": "hello from fixture",
+                  "id": "r1",
+                  "error": false
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "typescript": {
+        "name": "read_hello",
+        "projection": {
+          "request_count": 2,
+          "request_user_messages": [
+            [
+              "Read hello.txt"
+            ],
+            [
+              "Read hello.txt"
+            ]
+          ],
+          "request_tool_results": [
+            [],
+            [
+              "hello from fixture"
+            ]
+          ],
+          "effects": [
+            {
+              "id": "r1",
+              "name": "read",
+              "args": {
+                "path": "hello.txt"
+              }
+            }
+          ],
+          "tool_result_messages": [
+            {
+              "id": "r1",
+              "text": "hello from fixture",
+              "error": false
+            }
+          ],
+          "final_user_messages": [
+            "Read hello.txt"
+          ]
+        },
+        "raw": {
+          "reason": "completed",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Read hello.txt"
+            },
+            {
+              "role": "assistant",
+              "content": "",
+              "turn": {
+                "calls": [
+                  {
+                    "id": "r1",
+                    "name": "read",
+                    "args": {
+                      "path": "hello.txt"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "tool",
+              "content": "hello from fixture",
+              "id": "r1",
+              "error": false
+            },
+            {
+              "role": "assistant",
+              "content": "hello from fixture",
+              "turn": {
+                "text": "hello from fixture"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "run.start"
+            },
+            {
+              "type": "turn.start",
+              "turn": 1
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "tool.start",
+              "id": "r1",
+              "name": "read"
+            },
+            {
+              "type": "tool.end",
+              "id": "r1",
+              "value": "hello from fixture",
+              "error": false
+            },
+            {
+              "type": "finish_turn",
+              "turn": 1
+            },
+            {
+              "type": "turn.end",
+              "turn": 1
+            },
+            {
+              "type": "turn.start",
+              "turn": 2
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 2
+            },
+            {
+              "type": "turn.end",
+              "turn": 2
+            },
+            {
+              "type": "run.end",
+              "reason": "completed"
+            }
+          ],
+          "effects": [
+            {
+              "id": "r1",
+              "name": "read",
+              "args": {
+                "path": "hello.txt"
+              }
+            }
+          ],
+          "files": {
+            "hello.txt": "hello from fixture"
+          },
+          "memory": {},
+          "requests": [
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "Read hello.txt"
+                }
+              ]
+            },
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "Read hello.txt"
+                },
+                {
+                  "role": "assistant",
+                  "content": "",
+                  "turn": {
+                    "calls": [
+                      {
+                        "id": "r1",
+                        "name": "read",
+                        "args": {
+                          "path": "hello.txt"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "role": "tool",
+                  "content": "hello from fixture",
+                  "id": "r1",
+                  "error": false
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
     {
       "name": "plain_answer",
       "comparisons": {
@@ -78,6 +1162,9 @@
               "task"
             ]
           ],
+          "request_tool_results": [
+            []
+          ],
           "effects": [],
           "tool_result_messages": [],
           "final_user_messages": [
@@ -96,7 +1183,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794121396924
+                  "timestamp": 1794633110794
                 }
               ]
             }
@@ -118,7 +1205,7 @@
                     "text": "task"
                   }
                 ],
-                "timestamp": 1794121396924
+                "timestamp": 1794633110794
               }
             },
             {
@@ -131,7 +1218,7 @@
                     "text": "task"
                   }
                 ],
-                "timestamp": 1794121396924
+                "timestamp": 1794633110794
               }
             },
             {
@@ -242,7 +1329,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794121396924
+                  "timestamp": 1794633110794
                 },
                 {
                   "role": "assistant",
@@ -285,7 +1372,7 @@
                   "text": "task"
                 }
               ],
-              "timestamp": 1794121396924
+              "timestamp": 1794633110794
             },
             {
               "role": "assistant",
@@ -330,6 +1417,9 @@
             [
               "task"
             ]
+          ],
+          "request_tool_results": [
+            []
           ],
           "effects": [],
           "tool_result_messages": [],
@@ -405,6 +1495,9 @@
             [
               "task"
             ]
+          ],
+          "request_tool_results": [
+            []
           ],
           "effects": [],
           "tool_result_messages": [],
@@ -483,6 +1576,15 @@
               "original": 2,
               "reproduction": 1
             },
+            "request_tool_results": {
+              "original": [
+                [],
+                []
+              ],
+              "reproduction": [
+                []
+              ]
+            },
             "request_user_messages": {
               "original": [
                 [
@@ -511,6 +1613,15 @@
             "request_count": {
               "original": 2,
               "reproduction": 1
+            },
+            "request_tool_results": {
+              "original": [
+                [],
+                []
+              ],
+              "reproduction": [
+                []
+              ]
             },
             "request_user_messages": {
               "original": [
@@ -550,6 +1661,10 @@
               "steer-2"
             ]
           ],
+          "request_tool_results": [
+            [],
+            []
+          ],
           "effects": [],
           "tool_result_messages": [],
           "final_user_messages": [
@@ -570,7 +1685,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794121396930
+                  "timestamp": 1794633110794
                 },
                 {
                   "role": "user",
@@ -589,7 +1704,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794121396930
+                  "timestamp": 1794633110794
                 },
                 {
                   "role": "user",
@@ -650,7 +1765,7 @@
                     "text": "task"
                   }
                 ],
-                "timestamp": 1794121396930
+                "timestamp": 1794633110794
               }
             },
             {
@@ -663,7 +1778,7 @@
                     "text": "task"
                   }
                 ],
-                "timestamp": 1794121396930
+                "timestamp": 1794633110794
               }
             },
             {
@@ -906,7 +2021,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794121396930
+                  "timestamp": 1794633110794
                 },
                 {
                   "role": "user",
@@ -988,7 +2103,7 @@
                   "text": "task"
                 }
               ],
-              "timestamp": 1794121396930
+              "timestamp": 1794633110794
             },
             {
               "role": "user",
@@ -1074,6 +2189,9 @@
               "steer-1",
               "steer-2"
             ]
+          ],
+          "request_tool_results": [
+            []
           ],
           "effects": [],
           "tool_result_messages": [],
@@ -1177,6 +2295,9 @@
               "steer-1",
               "steer-2"
             ]
+          ],
+          "request_tool_results": [
+            []
           ],
           "effects": [],
           "tool_result_messages": [],
@@ -1281,6 +2402,17 @@
               "original": 2,
               "reproduction": 3
             },
+            "request_tool_results": {
+              "original": [
+                [],
+                []
+              ],
+              "reproduction": [
+                [],
+                [],
+                []
+              ]
+            },
             "request_user_messages": {
               "original": [
                 [
@@ -1315,6 +2447,17 @@
             "request_count": {
               "original": 2,
               "reproduction": 3
+            },
+            "request_tool_results": {
+              "original": [
+                [],
+                []
+              ],
+              "reproduction": [
+                [],
+                [],
+                []
+              ]
             },
             "request_user_messages": {
               "original": [
@@ -1359,6 +2502,10 @@
               "follow-2"
             ]
           ],
+          "request_tool_results": [
+            [],
+            []
+          ],
           "effects": [],
           "tool_result_messages": [],
           "final_user_messages": [
@@ -1379,7 +2526,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794121396930
+                  "timestamp": 1794633110795
                 }
               ]
             },
@@ -1393,7 +2540,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794121396930
+                  "timestamp": 1794633110795
                 },
                 {
                   "role": "assistant",
@@ -1454,7 +2601,7 @@
                     "text": "task"
                   }
                 ],
-                "timestamp": 1794121396930
+                "timestamp": 1794633110795
               }
             },
             {
@@ -1467,7 +2614,7 @@
                     "text": "task"
                   }
                 ],
-                "timestamp": 1794121396930
+                "timestamp": 1794633110795
               }
             },
             {
@@ -1710,7 +2857,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794121396930
+                  "timestamp": 1794633110795
                 },
                 {
                   "role": "assistant",
@@ -1792,7 +2939,7 @@
                   "text": "task"
                 }
               ],
-              "timestamp": 1794121396930
+              "timestamp": 1794633110795
             },
             {
               "role": "assistant",
@@ -1885,6 +3032,11 @@
               "follow-1",
               "follow-2"
             ]
+          ],
+          "request_tool_results": [
+            [],
+            [],
+            []
           ],
           "effects": [],
           "tool_result_messages": [],
@@ -2092,6 +3244,11 @@
               "follow-1",
               "follow-2"
             ]
+          ],
+          "request_tool_results": [
+            [],
+            [],
+            []
           ],
           "effects": [],
           "tool_result_messages": [],
@@ -2287,52 +3444,12 @@
       "name": "finish_turn_continue",
       "comparisons": {
         "python": {
-          "status": "different",
-          "differences": {
-            "request_count": {
-              "original": 2,
-              "reproduction": 1
-            },
-            "request_user_messages": {
-              "original": [
-                [
-                  "task"
-                ],
-                [
-                  "task"
-                ]
-              ],
-              "reproduction": [
-                [
-                  "task"
-                ]
-              ]
-            }
-          }
+          "status": "partial_match",
+          "differences": {}
         },
         "typescript": {
-          "status": "different",
-          "differences": {
-            "request_count": {
-              "original": 2,
-              "reproduction": 1
-            },
-            "request_user_messages": {
-              "original": [
-                [
-                  "task"
-                ],
-                [
-                  "task"
-                ]
-              ],
-              "reproduction": [
-                [
-                  "task"
-                ]
-              ]
-            }
-          }
+          "status": "partial_match",
+          "differences": {}
         }
       },
       "original": {
@@ -2346,6 +3463,10 @@
             [
               "task"
             ]
+          ],
+          "request_tool_results": [
+            [],
+            []
           ],
           "effects": [],
           "tool_result_messages": [],
@@ -2365,7 +3486,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794121396931
+                  "timestamp": 1794633110796
                 }
               ]
             },
@@ -2379,7 +3500,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794121396931
+                  "timestamp": 1794633110796
                 },
                 {
                   "role": "assistant",
@@ -2430,7 +3551,7 @@
                     "text": "task"
                   }
                 ],
-                "timestamp": 1794121396931
+                "timestamp": 1794633110796
               }
             },
             {
@@ -2443,7 +3564,7 @@
                     "text": "task"
                   }
                 ],
-                "timestamp": 1794121396931
+                "timestamp": 1794633110796
               }
             },
             {
@@ -2654,7 +3775,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794121396931
+                  "timestamp": 1794633110796
                 },
                 {
                   "role": "assistant",
@@ -2726,7 +3847,7 @@
                   "text": "task"
                 }
               ],
-              "timestamp": 1794121396931
+              "timestamp": 1794633110796
             },
             {
               "role": "assistant",
@@ -2800,11 +3921,18 @@
       "python": {
         "name": "finish_turn_continue",
         "projection": {
-          "request_count": 1,
+          "request_count": 2,
           "request_user_messages": [
             [
               "task"
+            ],
+            [
+              "task"
             ]
+          ],
+          "request_tool_results": [
+            [],
+            []
           ],
           "effects": [],
           "tool_result_messages": [],
@@ -2824,6 +3952,13 @@
               "content": "first",
               "turn": {
                 "text": "first"
+              }
+            },
+            {
+              "role": "assistant",
+              "content": "second",
+              "turn": {
+                "text": "second"
               }
             }
           ],
@@ -2850,6 +3985,26 @@
             {
               "type": "turn.end",
               "turn": 1
+            },
+            {
+              "type": "turn.start",
+              "turn": 2
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 2
+            },
+            {
+              "type": "turn.end",
+              "turn": 2
             },
             {
               "type": "run.end",
@@ -2868,6 +4023,22 @@
                   "content": "task"
                 }
               ]
+            },
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                },
+                {
+                  "role": "assistant",
+                  "content": "first",
+                  "turn": {
+                    "text": "first"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -2875,11 +4046,18 @@
       "typescript": {
         "name": "finish_turn_continue",
         "projection": {
-          "request_count": 1,
+          "request_count": 2,
           "request_user_messages": [
             [
               "task"
+            ],
+            [
+              "task"
             ]
+          ],
+          "request_tool_results": [
+            [],
+            []
           ],
           "effects": [],
           "tool_result_messages": [],
@@ -2899,6 +4077,13 @@
               "content": "first",
               "turn": {
                 "text": "first"
+              }
+            },
+            {
+              "role": "assistant",
+              "content": "second",
+              "turn": {
+                "text": "second"
               }
             }
           ],
@@ -2927,6 +4112,26 @@
               "turn": 1
             },
             {
+              "type": "turn.start",
+              "turn": 2
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 2
+            },
+            {
+              "type": "turn.end",
+              "turn": 2
+            },
+            {
               "type": "run.end",
               "reason": "completed"
             }
@@ -2941,6 +4146,22 @@
                 {
                   "role": "user",
                   "content": "task"
+                }
+              ]
+            },
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                },
+                {
+                  "role": "assistant",
+                  "content": "first",
+                  "turn": {
+                    "text": "first"
+                  }
                 }
               ]
             }
@@ -2954,6 +4175,20 @@
         "python": {
           "status": "different",
           "differences": {
+            "request_tool_results": {
+              "original": [
+                [],
+                [
+                  "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments."
+                ]
+              ],
+              "reproduction": [
+                [],
+                [
+                  "TRUNCATED_ARGUMENTS"
+                ]
+              ]
+            },
             "tool_result_messages": {
               "original": [
                 {
@@ -2975,6 +4210,20 @@
         "typescript": {
           "status": "different",
           "differences": {
+            "request_tool_results": {
+              "original": [
+                [],
+                [
+                  "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments."
+                ]
+              ],
+              "reproduction": [
+                [],
+                [
+                  "TRUNCATED_ARGUMENTS"
+                ]
+              ]
+            },
             "tool_result_messages": {
               "original": [
                 {
@@ -3004,6 +4253,12 @@
             ],
             [
               "task"
+            ]
+          ],
+          "request_tool_results": [
+            [],
+            [
+              "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments."
             ]
           ],
           "effects": [],
@@ -3053,7 +4308,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794121396932
+                  "timestamp": 1794633110796
                 }
               ]
             },
@@ -3090,7 +4345,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794121396932
+                  "timestamp": 1794633110796
                 },
                 {
                   "role": "assistant",
@@ -3137,7 +4392,7 @@
                   ],
                   "details": {},
                   "isError": true,
-                  "timestamp": 1794121396934
+                  "timestamp": 1794633110797
                 }
               ]
             }
@@ -3159,7 +4414,7 @@
                     "text": "task"
                   }
                 ],
-                "timestamp": 1794121396932
+                "timestamp": 1794633110796
               }
             },
             {
@@ -3172,7 +4427,7 @@
                     "text": "task"
                   }
                 ],
-                "timestamp": 1794121396932
+                "timestamp": 1794633110796
               }
             },
             {
@@ -3284,7 +4539,7 @@
                 ],
                 "details": {},
                 "isError": true,
-                "timestamp": 1794121396934
+                "timestamp": 1794633110797
               }
             },
             {
@@ -3301,7 +4556,7 @@
                 ],
                 "details": {},
                 "isError": true,
-                "timestamp": 1794121396934
+                "timestamp": 1794633110797
               }
             },
             {
@@ -3352,7 +4607,7 @@
                   ],
                   "details": {},
                   "isError": true,
-                  "timestamp": 1794121396934
+                  "timestamp": 1794633110797
                 }
               ]
             },
@@ -3467,7 +4722,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794121396932
+                  "timestamp": 1794633110796
                 },
                 {
                   "role": "assistant",
@@ -3514,7 +4769,7 @@
                   ],
                   "details": {},
                   "isError": true,
-                  "timestamp": 1794121396934
+                  "timestamp": 1794633110797
                 },
                 {
                   "role": "assistant",
@@ -3580,7 +4835,7 @@
                   "text": "task"
                 }
               ],
-              "timestamp": 1794121396932
+              "timestamp": 1794633110796
             },
             {
               "role": "assistant",
@@ -3627,7 +4882,7 @@
               ],
               "details": {},
               "isError": true,
-              "timestamp": 1794121396934
+              "timestamp": 1794633110797
             },
             {
               "role": "assistant",
@@ -3674,6 +4929,12 @@
             ],
             [
               "task"
+            ]
+          ],
+          "request_tool_results": [
+            [],
+            [
+              "TRUNCATED_ARGUMENTS"
             ]
           ],
           "effects": [],
@@ -3835,6 +5096,12 @@
             ],
             [
               "task"
+            ]
+          ],
+          "request_tool_results": [
+            [],
+            [
+              "TRUNCATED_ARGUMENTS"
             ]
           ],
           "effects": [],

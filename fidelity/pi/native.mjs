@@ -25,10 +25,17 @@ const output = [];
 for (const scenario of cases) {
   const requests = [], events = [], effects = [], hookDecisions = [];
   let cursor = 0, scriptExhausted = false, hookCount = 0;
-  const tools = scenario.script.some(t => t.calls?.length) ? [{name: 'echo', label: 'Echo', description: 'Echo text',
+  const catalog = {echo: {name: 'echo', label: 'Echo', description: 'Echo text',
     parameters: obj({text: str()}),
     async execute(id, args) { effects.push({id, name: 'echo', args: copy(args)}); return {content: [{type: 'text', text: args.text}], details: {}}; },
-  }] : [];
+  }, read: {name: 'read', label: 'Read', description: 'Read fixture file', parameters: obj({path: str()}),
+    async execute(id, args) {
+      effects.push({id, name: 'read', args: copy(args)});
+      if (!Object.hasOwn(scenario.files ?? {}, args.path)) throw new Error('FILE_NOT_FOUND');
+      return {content: [{type: 'text', text: scenario.files[args.path]}], details: {}};
+    },
+  }};
+  const tools = (scenario.tools ?? []).map(name => catalog[name]);
   const agent = new Agent({initialState: {model, tools},
     ...(scenario.config.steering_mode ? {steeringMode: scenario.config.steering_mode} : {}),
     ...(scenario.config.follow_up_mode ? {followUpMode: scenario.config.follow_up_mode} : {}),
@@ -60,6 +67,7 @@ for (const scenario of cases) {
   const projection = {
     request_count: requests.length,
     request_user_messages: requests.map(r => r.messages.filter(m => m.role === 'user').map(m => text(m.content))),
+    request_tool_results: requests.map(r => r.messages.filter(m => m.role === "toolResult").map(m => text(m.content))),
     effects,
     tool_result_messages: messages.filter(m => m.role === 'toolResult').map(m => ({id: m.toolCallId, text: text(m.content), error: m.isError})),
     final_user_messages: messages.filter(m => m.role === 'user').map(m => text(m.content)),
