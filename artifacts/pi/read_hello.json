@@ -1,0 +1,114 @@
+{
+  "source": "reports/fidelity-pi-probe.json",
+  "case": "read_hello",
+  "projections": {
+    "original": {
+      "request_count": 2,
+      "request_user_messages": [
+        [
+          "Read hello.txt"
+        ],
+        [
+          "Read hello.txt"
+        ]
+      ],
+      "request_tool_results": [
+        [],
+        [
+          "hello from fixture"
+        ]
+      ],
+      "effects": [
+        {
+          "id": "r1",
+          "name": "read",
+          "args": {
+            "path": "hello.txt"
+          }
+        }
+      ],
+      "tool_result_messages": [
+        {
+          "id": "r1",
+          "text": "hello from fixture",
+          "error": false
+        }
+      ],
+      "final_user_messages": [
+        "Read hello.txt"
+      ]
+    },
+    "python": {
+      "request_count": 2,
+      "request_user_messages": [
+        [
+          "Read hello.txt"
+        ],
+        [
+          "Read hello.txt"
+        ]
+      ],
+      "request_tool_results": [
+        [],
+        [
+          "hello from fixture"
+        ]
+      ],
+      "effects": [
+        {
+          "id": "r1",
+          "name": "read",
+          "args": {
+            "path": "hello.txt"
+          }
+        }
+      ],
+      "tool_result_messages": [
+        {
+          "id": "r1",
+          "text": "hello from fixture",
+          "error": false
+        }
+      ],
+      "final_user_messages": [
+        "Read hello.txt"
+      ]
+    },
+    "typescript": {
+      "request_count": 2,
+      "request_user_messages": [
+        [
+          "Read hello.txt"
+        ],
+        [
+          "Read hello.txt"
+        ]
+      ],
+      "request_tool_results": [
+        [],
+        [
+          "hello from fixture"
+        ]
+      ],
+      "effects": [
+        {
+          "id": "r1",
+          "name": "read",
+          "args": {
+            "path": "hello.txt"
+          }
+        }
+      ],
+      "tool_result_messages": [
+        {
+          "id": "r1",
+          "text": "hello from fixture",
+          "error": false
+        }
+      ],
+      "final_user_messages": [
+        "Read hello.txt"
+      ]
+    }
+  }
+}
