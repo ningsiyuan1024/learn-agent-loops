@@ -15,6 +15,26 @@ pi已实际运行未经修改的原版Agent与loop，6 组受控探针的逐项�
 
 Pi → DeepSeek Harness → Claude Code（Stanford CS146S 课堂完成版）→ Codex → 上游 Hermes → OpenHands Software Agent SDK。Pi 首个读文件场景为 `read_hello`。Stanford 课程基线和 Hermes 待接入；既有 Claude Code 草稿仍按公开文档建模。
 
+## 仓库演进
+
+| 里程碑 | 可以核对的变化 |
+| --- | --- |
+| [双语言草稿](https://github.com/ningsiyuan1024/learn-agent-loops/commit/b8a401c) | 用共享场景运行 20 个对象。 |
+| [引入原版对照](https://github.com/ningsiyuan1024/learn-agent-loops/commit/e7a1080) | Pi 探针记录了原版与草稿在队列、继续和截断上的分叉。 |
+| [修正继续条件](https://github.com/ningsiyuan1024/learn-agent-loops/commit/29c95eb) | 两份实现从提前停止改为再次请求模型，并检查请求中保留了第一条回复。 |
+| [交互式回放与路线图](https://github.com/ningsiyuan1024/learn-agent-loops/commit/22f02ec) | 可下载 HTML 在浏览器中查看读文件轨迹和 L4 验收范围。 |
+
+[查看完整提交历史](https://github.com/ningsiyuan1024/learn-agent-loops/commits/main/)
+
+## 阅读路线
+
+- **第一次访问**：先运行下面的 `pi --case repair`，观察一次模型—工具—反馈循环。
+- **研究机制**：从 [20 个对象](#20-个对象) 进入逐项对照，再查看固定源码与场景。
+- **判断可信范围**：先读 [原版一致性设计](docs/native-fidelity.md)，再看 [pi 原始差异报告](reports/fidelity-pi-probe.json)。
+- **贡献修复**：同时提交上游固定版本、最小失败场景、预期轨迹和回归结果。修正原版差异时保留失败证据，不通过放宽预期让门禁变绿。
+
+这是一个可运行的机制研究实验室。教学回归、原版一致性与真实模型任务是三种不同的验证，本页分别报告。
+
 ## 先运行
 
 需要 Python 3.11+、Node.js 24+。运行示例无需安装第三方运行时包、配置 API key 或连接模型服务。
