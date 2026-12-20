@@ -15,8 +15,11 @@ async def run(ctx: Context, *, finish_turn=None) -> dict:
                 return ctx.finish("cancelled")
             if turns >= ctx.config.get("max_turns", 12):
                 return ctx.finish("turn_limit")
-            while steering:
-                text = steering.pop(0)
+            # Snapshot before emitting events so newly queued messages wait for the next turn.
+            count = len(steering) if ctx.config.get("steering_mode") == "all" else 1
+            batch = steering[:count]
+            del steering[:count]
+            for text in batch:
                 ctx.append("user", text)
                 ctx.emit("steering", text=text)
             turns += 1

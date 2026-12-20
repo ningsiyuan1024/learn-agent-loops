@@ -8,6 +8,33 @@ const call = (name = "echo", id = "a", args: Record<string, unknown> = {text: "o
 const context = (data: Omit<Case, "id" | "name">): Context => makeContext({id: "test", name: "test", ...data});
 const copy = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 
+test("pi steering admission per request", async () => {
+  const first = ["task", "steer-1"], both = [...first, "steer-2"];
+  for (const mode of [undefined, "one-at-a-time", "all"]) {
+    const config = {steering: ["steer-1", "steer-2"], ...(mode ? {steering_mode: mode} : {})};
+    const ctx = context({prompt: "task", config, script: [{text: "first"}, {text: "second"}]});
+    const done = await LOOPS.pi(ctx);
+    const users = done.requests.map(r => r.messages.filter(m => m.role === "user").map(m => m.content));
+    assert.deepEqual(users, mode === "all" ? [both] : [first, both], mode ?? "default");
+    assert.equal(done.reason, "completed");
+  }
+});
+test("pi steering all takes a snapshot", async () => {
+  const ctx = context({config: {steering: ["a", "b"], steering_mode: "all"},
+    script: [{text: "first"}, {text: "second"}]});
+  ctx.onEvent = (e, current) => {
+    if (e.type === "steering" && e.text === "a") (current.config.steering as string[]).push("late");
+  };
+  const done = await LOOPS.pi(ctx);
+  assert.deepEqual(done.requests.map(r => r.messages.slice(1).map(m => m.content)),
+    [["a", "b"], ["a", "b", "first", "late"]]);
+});
+test("pi steering keeps pending messages on end", async () => {
+  const ctx = context({config: {steering: ["a", "b", "c"], end_after_turn: true}, script: [{text: "first"}]});
+  const done = await LOOPS.pi(ctx);
+  assert.equal(done.reason, "hook_end");
+  assert.deepEqual(done.steering_remaining, ["b", "c"]);
+});
 test("pi parallel completion vs transcript ordering and whole-batch steering", {timeout: 2000}, async () => {
   const ctx = context({script: [{calls: [call("echo", "a", {text: "A", gate: "hold"}), call("echo", "b", {text: "B"})]}, {text: "done"}]});
   const hookRoles: string[][] = [];
