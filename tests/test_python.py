@@ -26,6 +26,42 @@ class SchedulingTests(unittest.IsolatedAsyncioTestCase):
     def tearDown(self):
         self.network.stop()
 
+    async def test_pi_steering_admission_per_request(self):
+        first = ["task", "steer-1"]
+        both = [*first, "steer-2"]
+        for mode, expected in [(None, [first, both]), ("one-at-a-time", [first, both]), ("all", [both])]:
+            with self.subTest(mode=mode):
+                config = {"steering": ["steer-1", "steer-2"]}
+                if mode is not None:
+                    config["steering_mode"] = mode
+                ctx = make_context({"prompt": "task", "config": config,
+                                    "script": [{"text": "first"}, {"text": "second"}]})
+                result = await LOOPS["pi"](ctx)
+                users = [[m["content"] for m in r["messages"] if m["role"] == "user"]
+                         for r in result["requests"]]
+                self.assertEqual(users, expected)
+                self.assertEqual(result["reason"], "completed")
+
+    async def test_pi_steering_all_takes_a_snapshot(self):
+        ctx = make_context({"config": {"steering": ["a", "b"], "steering_mode": "all"},
+                            "script": [{"text": "first"}, {"text": "second"}]})
+
+        def enqueue(event, current):
+            if event["type"] == "steering" and event["text"] == "a":
+                current.config["steering"].append("late")
+
+        ctx.on_event = enqueue
+        result = await LOOPS["pi"](ctx)
+        self.assertEqual([[m["content"] for m in r["messages"][1:]] for r in result["requests"]],
+                         [["a", "b"], ["a", "b", "first", "late"]])
+
+    async def test_pi_steering_keeps_pending_messages_on_end(self):
+        ctx = make_context({"config": {"steering": ["a", "b", "c"], "end_after_turn": True},
+                            "script": [{"text": "first"}]})
+        result = await LOOPS["pi"](ctx)
+        self.assertEqual(result["reason"], "hook_end")
+        self.assertEqual(result["steering_remaining"], ["b", "c"])
+
     async def test_pi_parallel_completion_vs_transcript_and_steering(self):
         ctx = make_context({"script": [{"calls": [call(ident="a", text="A", gate="hold"), call(ident="b", text="B")]}, {"text": "done"}]})
         hook_roles = []
