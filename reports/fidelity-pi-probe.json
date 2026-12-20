@@ -31,7 +31,7 @@
   "source_blob_verification": "performed before every native run",
   "qualification": {
     "original_projection_repeated": true,
-    "comparator_negative_controls": 6,
+    "comparator_negative_controls": 8,
     "adapter_semantic_mutation_suite": "not_run",
     "reproduction_mutation_suite": "not_run"
   },
@@ -44,9 +44,9 @@
     ]
   },
   "environment": {
-    "python": "3.11.9",
-    "node": "v24.14.0",
-    "native_dependency_lock_sha256": "c02aae439842683711dd9a7c770513e035f6a896838f003387b01adb4082377d"
+    "python": "3.12.16",
+    "node": "v24.24.0",
+    "native_dependency_lock_sha256": "985c1a1fbcbfdaf592f633e175496e00d7d3469fa194b408ae40a756a48b6cc8"
   },
   "required_but_not_yet_compared": [
     "full native model input incl. system/tool declarations and metadata",
@@ -142,7 +142,7 @@
                       "text": "Read hello.txt"
                     }
                   ],
-                  "timestamp": 1794633110780
+                  "timestamp": 1797746546850
                 }
               ]
             },
@@ -179,7 +179,7 @@
                       "text": "Read hello.txt"
                     }
                   ],
-                  "timestamp": 1794633110780
+                  "timestamp": 1797746546850
                 },
                 {
                   "role": "assistant",
@@ -227,7 +227,7 @@
                   "details": {},
                   "isError": false,
                   "durationMs": 0,
-                  "timestamp": 1794633110792
+                  "timestamp": 1797746546853
                 }
               ]
             }
@@ -249,7 +249,7 @@
                     "text": "Read hello.txt"
                   }
                 ],
-                "timestamp": 1794633110780
+                "timestamp": 1797746546850
               }
             },
             {
@@ -262,7 +262,7 @@
                     "text": "Read hello.txt"
                   }
                 ],
-                "timestamp": 1794633110780
+                "timestamp": 1797746546850
               }
             },
             {
@@ -376,7 +376,7 @@
                 "details": {},
                 "isError": false,
                 "durationMs": 0,
-                "timestamp": 1794633110792
+                "timestamp": 1797746546853
               }
             },
             {
@@ -394,7 +394,7 @@
                 "details": {},
                 "isError": false,
                 "durationMs": 0,
-                "timestamp": 1794633110792
+                "timestamp": 1797746546853
               }
             },
             {
@@ -446,7 +446,7 @@
                   "details": {},
                   "isError": false,
                   "durationMs": 0,
-                  "timestamp": 1794633110792
+                  "timestamp": 1797746546853
                 }
               ]
             },
@@ -561,7 +561,7 @@
                       "text": "Read hello.txt"
                     }
                   ],
-                  "timestamp": 1794633110780
+                  "timestamp": 1797746546850
                 },
                 {
                   "role": "assistant",
@@ -609,7 +609,7 @@
                   "details": {},
                   "isError": false,
                   "durationMs": 0,
-                  "timestamp": 1794633110792
+                  "timestamp": 1797746546853
                 },
                 {
                   "role": "assistant",
@@ -675,7 +675,7 @@
                   "text": "Read hello.txt"
                 }
               ],
-              "timestamp": 1794633110780
+              "timestamp": 1797746546850
             },
             {
               "role": "assistant",
@@ -723,7 +723,7 @@
               "details": {},
               "isError": false,
               "durationMs": 0,
-              "timestamp": 1794633110792
+              "timestamp": 1797746546853
             },
             {
               "role": "assistant",
@@ -1183,7 +1183,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794633110794
+                  "timestamp": 1797746546854
                 }
               ]
             }
@@ -1205,7 +1205,7 @@
                     "text": "task"
                   }
                 ],
-                "timestamp": 1794633110794
+                "timestamp": 1797746546854
               }
             },
             {
@@ -1218,7 +1218,7 @@
                     "text": "task"
                   }
                 ],
-                "timestamp": 1794633110794
+                "timestamp": 1797746546854
               }
             },
             {
@@ -1329,7 +1329,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794633110794
+                  "timestamp": 1797746546854
                 },
                 {
                   "role": "assistant",
@@ -1372,7 +1372,7 @@
                   "text": "task"
                 }
               ],
-              "timestamp": 1794633110794
+              "timestamp": 1797746546854
             },
             {
               "role": "assistant",
@@ -1570,80 +1570,12 @@
       "name": "default_steering_admission",
       "comparisons": {
         "python": {
-          "status": "different",
-          "differences": {
-            "request_count": {
-              "original": 2,
-              "reproduction": 1
-            },
-            "request_tool_results": {
-              "original": [
-                [],
-                []
-              ],
-              "reproduction": [
-                []
-              ]
-            },
-            "request_user_messages": {
-              "original": [
-                [
-                  "task",
-                  "steer-1"
-                ],
-                [
-                  "task",
-                  "steer-1",
-                  "steer-2"
-                ]
-              ],
-              "reproduction": [
-                [
-                  "task",
-                  "steer-1",
-                  "steer-2"
-                ]
-              ]
-            }
-          }
+          "status": "partial_match",
+          "differences": {}
         },
         "typescript": {
-          "status": "different",
-          "differences": {
-            "request_count": {
-              "original": 2,
-              "reproduction": 1
-            },
-            "request_tool_results": {
-              "original": [
-                [],
-                []
-              ],
-              "reproduction": [
-                []
-              ]
-            },
-            "request_user_messages": {
-              "original": [
-                [
-                  "task",
-                  "steer-1"
-                ],
-                [
-                  "task",
-                  "steer-1",
-                  "steer-2"
-                ]
-              ],
-              "reproduction": [
-                [
-                  "task",
-                  "steer-1",
-                  "steer-2"
-                ]
-              ]
-            }
-          }
+          "status": "partial_match",
+          "differences": {}
         }
       },
       "original": {
@@ -1685,7 +1617,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794633110794
+                  "timestamp": 1797746546854
                 },
                 {
                   "role": "user",
@@ -1704,7 +1636,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794633110794
+                  "timestamp": 1797746546854
                 },
                 {
                   "role": "user",
@@ -1765,7 +1697,7 @@
                     "text": "task"
                   }
                 ],
-                "timestamp": 1794633110794
+                "timestamp": 1797746546854
               }
             },
             {
@@ -1778,7 +1710,7 @@
                     "text": "task"
                   }
                 ],
-                "timestamp": 1794633110794
+                "timestamp": 1797746546854
               }
             },
             {
@@ -2021,7 +1953,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794633110794
+                  "timestamp": 1797746546854
                 },
                 {
                   "role": "user",
@@ -2103,7 +2035,7 @@
                   "text": "task"
                 }
               ],
-              "timestamp": 1794633110794
+              "timestamp": 1797746546854
             },
             {
               "role": "user",
@@ -2181,6 +2113,1519 @@
       },
       "python": {
         "name": "default_steering_admission",
+        "projection": {
+          "request_count": 2,
+          "request_user_messages": [
+            [
+              "task",
+              "steer-1"
+            ],
+            [
+              "task",
+              "steer-1",
+              "steer-2"
+            ]
+          ],
+          "request_tool_results": [
+            [],
+            []
+          ],
+          "effects": [],
+          "tool_result_messages": [],
+          "final_user_messages": [
+            "task",
+            "steer-1",
+            "steer-2"
+          ]
+        },
+        "raw": {
+          "reason": "completed",
+          "messages": [
+            {
+              "role": "user",
+              "content": "task"
+            },
+            {
+              "role": "user",
+              "content": "steer-1"
+            },
+            {
+              "role": "assistant",
+              "content": "first",
+              "turn": {
+                "text": "first"
+              }
+            },
+            {
+              "role": "user",
+              "content": "steer-2"
+            },
+            {
+              "role": "assistant",
+              "content": "second",
+              "turn": {
+                "text": "second"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "run.start"
+            },
+            {
+              "type": "steering",
+              "text": "steer-1"
+            },
+            {
+              "type": "turn.start",
+              "turn": 1
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 1
+            },
+            {
+              "type": "turn.end",
+              "turn": 1
+            },
+            {
+              "type": "steering",
+              "text": "steer-2"
+            },
+            {
+              "type": "turn.start",
+              "turn": 2
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 2
+            },
+            {
+              "type": "turn.end",
+              "turn": 2
+            },
+            {
+              "type": "run.end",
+              "reason": "completed"
+            }
+          ],
+          "effects": [],
+          "files": {},
+          "memory": {},
+          "requests": [
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                },
+                {
+                  "role": "user",
+                  "content": "steer-1"
+                }
+              ]
+            },
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                },
+                {
+                  "role": "user",
+                  "content": "steer-1"
+                },
+                {
+                  "role": "assistant",
+                  "content": "first",
+                  "turn": {
+                    "text": "first"
+                  }
+                },
+                {
+                  "role": "user",
+                  "content": "steer-2"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "typescript": {
+        "name": "default_steering_admission",
+        "projection": {
+          "request_count": 2,
+          "request_user_messages": [
+            [
+              "task",
+              "steer-1"
+            ],
+            [
+              "task",
+              "steer-1",
+              "steer-2"
+            ]
+          ],
+          "request_tool_results": [
+            [],
+            []
+          ],
+          "effects": [],
+          "tool_result_messages": [],
+          "final_user_messages": [
+            "task",
+            "steer-1",
+            "steer-2"
+          ]
+        },
+        "raw": {
+          "reason": "completed",
+          "messages": [
+            {
+              "role": "user",
+              "content": "task"
+            },
+            {
+              "role": "user",
+              "content": "steer-1"
+            },
+            {
+              "role": "assistant",
+              "content": "first",
+              "turn": {
+                "text": "first"
+              }
+            },
+            {
+              "role": "user",
+              "content": "steer-2"
+            },
+            {
+              "role": "assistant",
+              "content": "second",
+              "turn": {
+                "text": "second"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "run.start"
+            },
+            {
+              "type": "steering",
+              "text": "steer-1"
+            },
+            {
+              "type": "turn.start",
+              "turn": 1
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 1
+            },
+            {
+              "type": "turn.end",
+              "turn": 1
+            },
+            {
+              "type": "steering",
+              "text": "steer-2"
+            },
+            {
+              "type": "turn.start",
+              "turn": 2
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 2
+            },
+            {
+              "type": "turn.end",
+              "turn": 2
+            },
+            {
+              "type": "run.end",
+              "reason": "completed"
+            }
+          ],
+          "effects": [],
+          "files": {},
+          "memory": {},
+          "requests": [
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                },
+                {
+                  "role": "user",
+                  "content": "steer-1"
+                }
+              ]
+            },
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                },
+                {
+                  "role": "user",
+                  "content": "steer-1"
+                },
+                {
+                  "role": "assistant",
+                  "content": "first",
+                  "turn": {
+                    "text": "first"
+                  }
+                },
+                {
+                  "role": "user",
+                  "content": "steer-2"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "steering_explicit_one",
+      "comparisons": {
+        "python": {
+          "status": "partial_match",
+          "differences": {}
+        },
+        "typescript": {
+          "status": "partial_match",
+          "differences": {}
+        }
+      },
+      "original": {
+        "name": "steering_explicit_one",
+        "projection": {
+          "request_count": 2,
+          "request_user_messages": [
+            [
+              "task",
+              "steer-1"
+            ],
+            [
+              "task",
+              "steer-1",
+              "steer-2"
+            ]
+          ],
+          "request_tool_results": [
+            [],
+            []
+          ],
+          "effects": [],
+          "tool_result_messages": [],
+          "final_user_messages": [
+            "task",
+            "steer-1",
+            "steer-2"
+          ]
+        },
+        "raw": {
+          "requests": [
+            {
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "task"
+                    }
+                  ],
+                  "timestamp": 1797746546854
+                },
+                {
+                  "role": "user",
+                  "content": "steer-1",
+                  "timestamp": 0
+                }
+              ]
+            },
+            {
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "task"
+                    }
+                  ],
+                  "timestamp": 1797746546854
+                },
+                {
+                  "role": "user",
+                  "content": "steer-1",
+                  "timestamp": 0
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "first"
+                    }
+                  ],
+                  "api": "openai-responses",
+                  "provider": "openai",
+                  "model": "scripted",
+                  "usage": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 0,
+                    "cost": {
+                      "input": 0,
+                      "output": 0,
+                      "cacheRead": 0,
+                      "cacheWrite": 0,
+                      "total": 0
+                    }
+                  },
+                  "stopReason": "stop",
+                  "timestamp": 0,
+                  "thinkingLevel": "off"
+                },
+                {
+                  "role": "user",
+                  "content": "steer-2",
+                  "timestamp": 0
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": "agent_start"
+            },
+            {
+              "type": "turn_start"
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "task"
+                  }
+                ],
+                "timestamp": 1797746546854
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "task"
+                  }
+                ],
+                "timestamp": 1797746546854
+              }
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "user",
+                "content": "steer-1",
+                "timestamp": 0
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "user",
+                "content": "steer-1",
+                "timestamp": 0
+              }
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "first"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "first"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "turn_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "first"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              },
+              "toolResults": []
+            },
+            {
+              "type": "turn_start"
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "user",
+                "content": "steer-2",
+                "timestamp": 0
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "user",
+                "content": "steer-2",
+                "timestamp": 0
+              }
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "second"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "second"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "turn_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "second"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              },
+              "toolResults": []
+            },
+            {
+              "type": "agent_end",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "task"
+                    }
+                  ],
+                  "timestamp": 1797746546854
+                },
+                {
+                  "role": "user",
+                  "content": "steer-1",
+                  "timestamp": 0
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "first"
+                    }
+                  ],
+                  "api": "openai-responses",
+                  "provider": "openai",
+                  "model": "scripted",
+                  "usage": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 0,
+                    "cost": {
+                      "input": 0,
+                      "output": 0,
+                      "cacheRead": 0,
+                      "cacheWrite": 0,
+                      "total": 0
+                    }
+                  },
+                  "stopReason": "stop",
+                  "timestamp": 0,
+                  "thinkingLevel": "off"
+                },
+                {
+                  "role": "user",
+                  "content": "steer-2",
+                  "timestamp": 0
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "second"
+                    }
+                  ],
+                  "api": "openai-responses",
+                  "provider": "openai",
+                  "model": "scripted",
+                  "usage": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 0,
+                    "cost": {
+                      "input": 0,
+                      "output": 0,
+                      "cacheRead": 0,
+                      "cacheWrite": 0,
+                      "total": 0
+                    }
+                  },
+                  "stopReason": "stop",
+                  "timestamp": 0,
+                  "thinkingLevel": "off"
+                }
+              ]
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "task"
+                }
+              ],
+              "timestamp": 1797746546854
+            },
+            {
+              "role": "user",
+              "content": "steer-1",
+              "timestamp": 0
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "first"
+                }
+              ],
+              "api": "openai-responses",
+              "provider": "openai",
+              "model": "scripted",
+              "usage": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "totalTokens": 0,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "stop",
+              "timestamp": 0,
+              "thinkingLevel": "off"
+            },
+            {
+              "role": "user",
+              "content": "steer-2",
+              "timestamp": 0
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "second"
+                }
+              ],
+              "api": "openai-responses",
+              "provider": "openai",
+              "model": "scripted",
+              "usage": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "totalTokens": 0,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "stop",
+              "timestamp": 0,
+              "thinkingLevel": "off"
+            }
+          ],
+          "hookDecisions": [],
+          "has_queued_messages": false,
+          "next_queued_messages": []
+        }
+      },
+      "python": {
+        "name": "steering_explicit_one",
+        "projection": {
+          "request_count": 2,
+          "request_user_messages": [
+            [
+              "task",
+              "steer-1"
+            ],
+            [
+              "task",
+              "steer-1",
+              "steer-2"
+            ]
+          ],
+          "request_tool_results": [
+            [],
+            []
+          ],
+          "effects": [],
+          "tool_result_messages": [],
+          "final_user_messages": [
+            "task",
+            "steer-1",
+            "steer-2"
+          ]
+        },
+        "raw": {
+          "reason": "completed",
+          "messages": [
+            {
+              "role": "user",
+              "content": "task"
+            },
+            {
+              "role": "user",
+              "content": "steer-1"
+            },
+            {
+              "role": "assistant",
+              "content": "first",
+              "turn": {
+                "text": "first"
+              }
+            },
+            {
+              "role": "user",
+              "content": "steer-2"
+            },
+            {
+              "role": "assistant",
+              "content": "second",
+              "turn": {
+                "text": "second"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "run.start"
+            },
+            {
+              "type": "steering",
+              "text": "steer-1"
+            },
+            {
+              "type": "turn.start",
+              "turn": 1
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 1
+            },
+            {
+              "type": "turn.end",
+              "turn": 1
+            },
+            {
+              "type": "steering",
+              "text": "steer-2"
+            },
+            {
+              "type": "turn.start",
+              "turn": 2
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 2
+            },
+            {
+              "type": "turn.end",
+              "turn": 2
+            },
+            {
+              "type": "run.end",
+              "reason": "completed"
+            }
+          ],
+          "effects": [],
+          "files": {},
+          "memory": {},
+          "requests": [
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                },
+                {
+                  "role": "user",
+                  "content": "steer-1"
+                }
+              ]
+            },
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                },
+                {
+                  "role": "user",
+                  "content": "steer-1"
+                },
+                {
+                  "role": "assistant",
+                  "content": "first",
+                  "turn": {
+                    "text": "first"
+                  }
+                },
+                {
+                  "role": "user",
+                  "content": "steer-2"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "typescript": {
+        "name": "steering_explicit_one",
+        "projection": {
+          "request_count": 2,
+          "request_user_messages": [
+            [
+              "task",
+              "steer-1"
+            ],
+            [
+              "task",
+              "steer-1",
+              "steer-2"
+            ]
+          ],
+          "request_tool_results": [
+            [],
+            []
+          ],
+          "effects": [],
+          "tool_result_messages": [],
+          "final_user_messages": [
+            "task",
+            "steer-1",
+            "steer-2"
+          ]
+        },
+        "raw": {
+          "reason": "completed",
+          "messages": [
+            {
+              "role": "user",
+              "content": "task"
+            },
+            {
+              "role": "user",
+              "content": "steer-1"
+            },
+            {
+              "role": "assistant",
+              "content": "first",
+              "turn": {
+                "text": "first"
+              }
+            },
+            {
+              "role": "user",
+              "content": "steer-2"
+            },
+            {
+              "role": "assistant",
+              "content": "second",
+              "turn": {
+                "text": "second"
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "run.start"
+            },
+            {
+              "type": "steering",
+              "text": "steer-1"
+            },
+            {
+              "type": "turn.start",
+              "turn": 1
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 1
+            },
+            {
+              "type": "turn.end",
+              "turn": 1
+            },
+            {
+              "type": "steering",
+              "text": "steer-2"
+            },
+            {
+              "type": "turn.start",
+              "turn": 2
+            },
+            {
+              "type": "model.request",
+              "agent": "main"
+            },
+            {
+              "type": "model.response",
+              "agent": "main"
+            },
+            {
+              "type": "finish_turn",
+              "turn": 2
+            },
+            {
+              "type": "turn.end",
+              "turn": 2
+            },
+            {
+              "type": "run.end",
+              "reason": "completed"
+            }
+          ],
+          "effects": [],
+          "files": {},
+          "memory": {},
+          "requests": [
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                },
+                {
+                  "role": "user",
+                  "content": "steer-1"
+                }
+              ]
+            },
+            {
+              "agent": "main",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "task"
+                },
+                {
+                  "role": "user",
+                  "content": "steer-1"
+                },
+                {
+                  "role": "assistant",
+                  "content": "first",
+                  "turn": {
+                    "text": "first"
+                  }
+                },
+                {
+                  "role": "user",
+                  "content": "steer-2"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "steering_all",
+      "comparisons": {
+        "python": {
+          "status": "partial_match",
+          "differences": {}
+        },
+        "typescript": {
+          "status": "partial_match",
+          "differences": {}
+        }
+      },
+      "original": {
+        "name": "steering_all",
+        "projection": {
+          "request_count": 1,
+          "request_user_messages": [
+            [
+              "task",
+              "steer-1",
+              "steer-2"
+            ]
+          ],
+          "request_tool_results": [
+            []
+          ],
+          "effects": [],
+          "tool_result_messages": [],
+          "final_user_messages": [
+            "task",
+            "steer-1",
+            "steer-2"
+          ]
+        },
+        "raw": {
+          "requests": [
+            {
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "task"
+                    }
+                  ],
+                  "timestamp": 1797746546855
+                },
+                {
+                  "role": "user",
+                  "content": "steer-1",
+                  "timestamp": 0
+                },
+                {
+                  "role": "user",
+                  "content": "steer-2",
+                  "timestamp": 0
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": "agent_start"
+            },
+            {
+              "type": "turn_start"
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "task"
+                  }
+                ],
+                "timestamp": 1797746546855
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "task"
+                  }
+                ],
+                "timestamp": 1797746546855
+              }
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "user",
+                "content": "steer-1",
+                "timestamp": 0
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "user",
+                "content": "steer-1",
+                "timestamp": 0
+              }
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "user",
+                "content": "steer-2",
+                "timestamp": 0
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "user",
+                "content": "steer-2",
+                "timestamp": 0
+              }
+            },
+            {
+              "type": "message_start",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "first"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "message_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "first"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              }
+            },
+            {
+              "type": "turn_end",
+              "message": {
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "first"
+                  }
+                ],
+                "api": "openai-responses",
+                "provider": "openai",
+                "model": "scripted",
+                "usage": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "totalTokens": 0,
+                  "cost": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "total": 0
+                  }
+                },
+                "stopReason": "stop",
+                "timestamp": 0,
+                "thinkingLevel": "off"
+              },
+              "toolResults": []
+            },
+            {
+              "type": "agent_end",
+              "messages": [
+                {
+                  "role": "user",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "task"
+                    }
+                  ],
+                  "timestamp": 1797746546855
+                },
+                {
+                  "role": "user",
+                  "content": "steer-1",
+                  "timestamp": 0
+                },
+                {
+                  "role": "user",
+                  "content": "steer-2",
+                  "timestamp": 0
+                },
+                {
+                  "role": "assistant",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "first"
+                    }
+                  ],
+                  "api": "openai-responses",
+                  "provider": "openai",
+                  "model": "scripted",
+                  "usage": {
+                    "input": 0,
+                    "output": 0,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 0,
+                    "cost": {
+                      "input": 0,
+                      "output": 0,
+                      "cacheRead": 0,
+                      "cacheWrite": 0,
+                      "total": 0
+                    }
+                  },
+                  "stopReason": "stop",
+                  "timestamp": 0,
+                  "thinkingLevel": "off"
+                }
+              ]
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "task"
+                }
+              ],
+              "timestamp": 1797746546855
+            },
+            {
+              "role": "user",
+              "content": "steer-1",
+              "timestamp": 0
+            },
+            {
+              "role": "user",
+              "content": "steer-2",
+              "timestamp": 0
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "first"
+                }
+              ],
+              "api": "openai-responses",
+              "provider": "openai",
+              "model": "scripted",
+              "usage": {
+                "input": 0,
+                "output": 0,
+                "cacheRead": 0,
+                "cacheWrite": 0,
+                "totalTokens": 0,
+                "cost": {
+                  "input": 0,
+                  "output": 0,
+                  "cacheRead": 0,
+                  "cacheWrite": 0,
+                  "total": 0
+                }
+              },
+              "stopReason": "stop",
+              "timestamp": 0,
+              "thinkingLevel": "off"
+            }
+          ],
+          "hookDecisions": [],
+          "has_queued_messages": false,
+          "next_queued_messages": []
+        }
+      },
+      "python": {
+        "name": "steering_all",
         "projection": {
           "request_count": 1,
           "request_user_messages": [
@@ -2286,7 +3731,7 @@
         }
       },
       "typescript": {
-        "name": "default_steering_admission",
+        "name": "steering_all",
         "projection": {
           "request_count": 1,
           "request_user_messages": [
@@ -2526,7 +3971,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794633110795
+                  "timestamp": 1797746546855
                 }
               ]
             },
@@ -2540,7 +3985,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794633110795
+                  "timestamp": 1797746546855
                 },
                 {
                   "role": "assistant",
@@ -2601,7 +4046,7 @@
                     "text": "task"
                   }
                 ],
-                "timestamp": 1794633110795
+                "timestamp": 1797746546855
               }
             },
             {
@@ -2614,7 +4059,7 @@
                     "text": "task"
                   }
                 ],
-                "timestamp": 1794633110795
+                "timestamp": 1797746546855
               }
             },
             {
@@ -2857,7 +4302,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794633110795
+                  "timestamp": 1797746546855
                 },
                 {
                   "role": "assistant",
@@ -2939,7 +4384,7 @@
                   "text": "task"
                 }
               ],
-              "timestamp": 1794633110795
+              "timestamp": 1797746546855
             },
             {
               "role": "assistant",
@@ -3486,7 +4931,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794633110796
+                  "timestamp": 1797746546855
                 }
               ]
             },
@@ -3500,7 +4945,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794633110796
+                  "timestamp": 1797746546855
                 },
                 {
                   "role": "assistant",
@@ -3551,7 +4996,7 @@
                     "text": "task"
                   }
                 ],
-                "timestamp": 1794633110796
+                "timestamp": 1797746546855
               }
             },
             {
@@ -3564,7 +5009,7 @@
                     "text": "task"
                   }
                 ],
-                "timestamp": 1794633110796
+                "timestamp": 1797746546855
               }
             },
             {
@@ -3775,7 +5220,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794633110796
+                  "timestamp": 1797746546855
                 },
                 {
                   "role": "assistant",
@@ -3847,7 +5292,7 @@
                   "text": "task"
                 }
               ],
-              "timestamp": 1794633110796
+              "timestamp": 1797746546855
             },
             {
               "role": "assistant",
@@ -4308,7 +5753,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794633110796
+                  "timestamp": 1797746546855
                 }
               ]
             },
@@ -4345,7 +5790,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794633110796
+                  "timestamp": 1797746546855
                 },
                 {
                   "role": "assistant",
@@ -4392,7 +5837,7 @@
                   ],
                   "details": {},
                   "isError": true,
-                  "timestamp": 1794633110797
+                  "timestamp": 1797746546856
                 }
               ]
             }
@@ -4414,7 +5859,7 @@
                     "text": "task"
                   }
                 ],
-                "timestamp": 1794633110796
+                "timestamp": 1797746546855
               }
             },
             {
@@ -4427,7 +5872,7 @@
                     "text": "task"
                   }
                 ],
-                "timestamp": 1794633110796
+                "timestamp": 1797746546855
               }
             },
             {
@@ -4539,7 +5984,7 @@
                 ],
                 "details": {},
                 "isError": true,
-                "timestamp": 1794633110797
+                "timestamp": 1797746546856
               }
             },
             {
@@ -4556,7 +6001,7 @@
                 ],
                 "details": {},
                 "isError": true,
-                "timestamp": 1794633110797
+                "timestamp": 1797746546856
               }
             },
             {
@@ -4607,7 +6052,7 @@
                   ],
                   "details": {},
                   "isError": true,
-                  "timestamp": 1794633110797
+                  "timestamp": 1797746546856
                 }
               ]
             },
@@ -4722,7 +6167,7 @@
                       "text": "task"
                     }
                   ],
-                  "timestamp": 1794633110796
+                  "timestamp": 1797746546855
                 },
                 {
                   "role": "assistant",
@@ -4769,7 +6214,7 @@
                   ],
                   "details": {},
                   "isError": true,
-                  "timestamp": 1794633110797
+                  "timestamp": 1797746546856
                 },
                 {
                   "role": "assistant",
@@ -4835,7 +6280,7 @@
                   "text": "task"
                 }
               ],
-              "timestamp": 1794633110796
+              "timestamp": 1797746546855
             },
             {
               "role": "assistant",
@@ -4882,7 +6327,7 @@
               ],
               "details": {},
               "isError": true,
-              "timestamp": 1794633110797
+              "timestamp": 1797746546856
             },
             {
               "role": "assistant",

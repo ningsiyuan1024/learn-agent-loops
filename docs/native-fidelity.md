@@ -101,11 +101,13 @@
 
 CC单列：如果缺少支持的受控模型入口，不能靠文档推断获得开源对象同等级的通过结论。可以固定官方可执行版本做黑盒行为对照；依然不能宣称内部源码一致。
 
-## 当前实测：pi首先暴露4组差异
+## Pi 首轮探针记录（历史）
+
+以下为首次对照时的结果。最新 [steering 逐轮练习](testing.md#pi-steering) 和 [探针报告](../reports/fidelity-pi-probe.json) 已记录修复后的行为。
 
 执行方式：真实原版Agent+runAgentLoop、同一个有限模型剧本、真实原版队列和schema校验，阻断外网。原版每个场景重复两次。源码每次运行前校验原始字节。
 
-| 探针 | 原版 | 当前Python/TS草稿 |
+| 探针 | 原版 | 首轮 Python/TS 草稿 |
 |---|---|---|
 | 普通回答 | 选定投影一致 | 仅partial_match，不能完整认证 |
 | 默认两条steering | 2次请求，逐条进入上下文 | 1次请求，两条同时进入 |
@@ -125,13 +127,13 @@ python fidelity/compare_pi.py
 python fidelity/compare_pi.py --strict
 ```
 
-报告：[fidelity-pi-probe.json](../reports/fidelity-pi-probe.json)。当前实现先保持不变以保留反例；下一步由这些反例驱动修复，同时扩充完整原生契约。
+报告：[fidelity-pi-probe.json](../reports/fidelity-pi-probe.json)。历史反例保留在 Git 记录中。
 
 20项当前状态：[native-fidelity-status.json](../reports/native-fidelity-status.json)。pi为different，其余为not_run；完整契约通过数为0。比较器/网络拦截的2项自检只能证明该探针基础设施，不替代适配器或实现的完整变异检验。
 
 ## 20项原生入口设计
 
-以下是经源码核查的接入设计，不表示都已执行。只有pi的上表5个探针当前实际运行。
+以下是经源码核查的接入设计，不表示都已执行。目前仅 Pi 做过原生对照。
 
 | 对象 | 保留的真实引擎 | 可注入的外部边界 |
 |---|---|---|

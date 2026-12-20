@@ -6,7 +6,7 @@
 
 1. **源码阅读**：在固定提交定位机制，读取上游测试设计。证据位于 sources-*.json 与 source-notes.md。
 2. **本仓库 mock 验证**：受控模型脚本与工具环境；每个场景具有显式期望。随后比较双语言完整结果。
-3. **原生对照**：目前实际执行了pi的6组有限观察探针，逐项差异见 reports/fidelity-pi-probe.json；其余对象未运行。尚未通过任何完整原生契约。真实模型未执行。
+3. **原生对照**：目前实际执行了 Pi 的 8 组有限观察探针，逐项差异见 reports/fidelity-pi-probe.json；其余对象未运行。尚未通过任何完整原生契约。真实模型未执行。
 
 mock 测试验证本文档选定的控制行为；不能证明完整框架等价、真实模型推理能力、供应商协议兼容性、生产持久化、任意调度下的正确性或安全隔离。
 
@@ -48,6 +48,47 @@ pi 的固定源码测试位置见 [coding-source-notes.md](coding-source-notes.m
 - 在模型边界、工具之间取消，后续写入不发生。
 
 并发测试使用显式 gate/事件，避免用墙钟等待来猜测执行顺序。
+
+### Pi steering
+
+在第一次请求前，按顺序把 `steer-1` 和 `steer-2` 放进队列，再提交 `task`。模型每轮只回复文本。先分别写下默认模式和 `all` 模式的请求次数，以及每次请求中出现的用户消息。特别留意第二条指令首次出现的轮次。
+
+从仓库根目录读取[已提交的对照报告](../reports/fidelity-pi-probe.json)。以下命令只用 Python 标准库。要重跑原版，按[原生对照说明](native-fidelity.md)准备依赖并运行 `python fidelity/compare_pi.py`。
+
+```sh
+python - <<'PY'
+import json
+from pathlib import Path
+
+cases = json.loads(Path("reports/fidelity-pi-probe.json").read_text(encoding="utf-8"))["cases"]
+for case in cases:
+    if "steering" in case["name"]:
+        print(case["name"])
+        for side in ("original", "python", "typescript"):
+            print(" ", side, case[side]["projection"]["request_user_messages"])
+PY
+```
+
+<details>
+<summary>展开核对每轮的用户消息</summary>
+
+| 模式 | 第一次请求 | 第二次请求 |
+| --- | --- | --- |
+| 默认或 `one-at-a-time` | task, steer-1 | task, steer-1, steer-2 |
+| `all` | task, steer-1, steer-2 | 无 |
+
+[原版队列](https://github.com/earendil-works/pi/blob/6e2222a8dda06e3d69fad46d630f152f5873567a/packages/agent/src/agent.ts#L149-L182)在每次取消息时确定本批范围。[Python](../python/loop_lab/pi.py) 和 [TypeScript](../typescript/pi.ts) 都先取出本批，再发出事件。默认只取一条，余下的指令让内层循环再执行一轮。即使选择 `all`，投递过程中才入队的消息也留给下一轮。
+
+[修复前](https://github.com/ningsiyuan1024/learn-agent-loops/tree/9e1c51f0e3ca469710b5f157e0219123580e972d)的两个复现会一次清空队列。只比较最终用户消息，两种模式得到的都是 task, steer-1, steer-2。逐轮检查 `requests` 才看得出默认模式少了一次请求。
+
+</details>
+
+在两种实现上验证默认、显式逐条、整批、投递中追加消息和提前结束的行为。
+
+```sh
+python -m unittest discover -s tests -p test_python.py -k pi_steering
+node --test --test-name-pattern="pi steering" tests/typescript.test.ts
+```
 
 ## 其他关键回归
 

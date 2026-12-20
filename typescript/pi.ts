@@ -10,7 +10,12 @@ export async function run(ctx: Context, finishTurn?: (ctx: Context, response: Aw
     while (true) {
       if (ctx.cancelled) return ctx.finish("cancelled");
       if (turns >= Number(ctx.config.max_turns ?? 12)) return ctx.finish("turn_limit");
-      while (steering.length) { const text = steering.shift()!; ctx.append("user", text); ctx.emit("steering", {text}); }
+      // Snapshot before emitting events so newly queued messages wait for the next turn.
+      const count = ctx.config.steering_mode === "all" ? steering.length : 1;
+      for (const text of steering.splice(0, count)) {
+        ctx.append("user", text);
+        ctx.emit("steering", {text});
+      }
       turns++; ctx.emit("turn.start", {turn: turns});
       const response = await ctx.ask(), calls = response.calls ?? [], stop = response.stop ?? "stop";
       if (["error", "aborted"].includes(stop) || ctx.cancelled) {

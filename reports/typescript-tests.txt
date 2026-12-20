@@ -1,100 +1,118 @@
 TAP version 13
-# Subtest: pi parallel completion vs transcript ordering and whole-batch steering
-ok 1 - pi parallel completion vs transcript ordering and whole-batch steering
+# Subtest: pi steering admission per request
+ok 1 - pi steering admission per request
   ---
-  duration_ms: 6.6224
+  duration_ms: 4.117997
+  type: 'test'
+  ...
+# Subtest: pi steering all takes a snapshot
+ok 2 - pi steering all takes a snapshot
+  ---
+  duration_ms: 0.780863
+  type: 'test'
+  ...
+# Subtest: pi steering keeps pending messages on end
+ok 3 - pi steering keeps pending messages on end
+  ---
+  duration_ms: 0.531869
+  type: 'test'
+  ...
+# Subtest: pi parallel completion vs transcript ordering and whole-batch steering
+ok 4 - pi parallel completion vs transcript ordering and whole-batch steering
+  ---
+  duration_ms: 1.53078
   type: 'test'
   ...
 # Subtest: pi sequential declaration overrides parallel default
-ok 2 - pi sequential declaration overrides parallel default
+ok 5 - pi sequential declaration overrides parallel default
   ---
-  duration_ms: 1.2298
+  duration_ms: 0.888515
   type: 'test'
   ...
 # Subtest: cancel at model boundary has no side effects
-ok 3 - cancel at model boundary has no side effects
+ok 6 - cancel at model boundary has no side effects
   ---
-  duration_ms: 2.3944
+  duration_ms: 1.460865
   type: 'test'
   ...
 # Subtest: pi cancel between tools keeps paired results and prevents later effect
-ok 4 - pi cancel between tools keeps paired results and prevents later effect
+ok 7 - pi cancel between tools keeps paired results and prevents later effect
   ---
-  duration_ms: 0.9744
+  duration_ms: 0.671579
   type: 'test'
   ...
 # Subtest: SDK serialized approval resumes only pending work
-ok 5 - SDK serialized approval resumes only pending work
+ok 8 - SDK serialized approval resumes only pending work
   ---
-  duration_ms: 1.6726
+  duration_ms: 0.859742
   type: 'test'
   ...
 # Subtest: Aider cancellation before direct edit preserves file
-ok 6 - Aider cancellation before direct edit preserves file
+ok 9 - Aider cancellation before direct edit preserves file
   ---
-  duration_ms: 0.8978
+  duration_ms: 0.571729
   type: 'test'
   ...
 # Subtest: LangGraph checkpoint resumes at tools without resampling
-ok 7 - LangGraph checkpoint resumes at tools without resampling
+ok 10 - LangGraph checkpoint resumes at tools without resampling
   ---
-  duration_ms: 1.9543
+  duration_ms: 1.202227
   type: 'test'
   ...
 # Subtest: Mastra resume after signal drain preserves continuation
-ok 8 - Mastra resume after signal drain preserves continuation
+ok 11 - Mastra resume after signal drain preserves continuation
   ---
-  duration_ms: 1.8934
+  duration_ms: 0.697098
   type: 'test'
   ...
 # Subtest: OpenHands resumes unmatched action before new sampling
-ok 9 - OpenHands resumes unmatched action before new sampling
+ok 12 - OpenHands resumes unmatched action before new sampling
   ---
-  duration_ms: 1.4914
+  duration_ms: 0.422374
   type: 'test'
   ...
 # Subtest: RLM recursive environments isolate variables
-ok 10 - RLM recursive environments isolate variables
+ok 13 - RLM recursive environments isolate variables
   ---
-  duration_ms: 7.0512
+  duration_ms: 8.861463
   type: 'test'
   ...
 # Subtest: LlamaIndex fan-in waits for all tool results
-ok 11 - LlamaIndex fan-in waits for all tool results
+ok 14 - LlamaIndex fan-in waits for all tool results
   ---
-  duration_ms: 2.847
+  duration_ms: 0.689126
   type: 'test'
   ...
 # Subtest: ADK fast successor runs before gated sibling finishes
-ok 12 - ADK fast successor runs before gated sibling finishes
+ok 15 - ADK fast successor runs before gated sibling finishes
   ---
-  duration_ms: 1.7981
+  duration_ms: 0.674213
   type: 'test'
   ...
 # Subtest: ADK limit settles tasks before terminal return
-ok 13 - ADK limit settles tasks before terminal return
+ok 16 - ADK limit settles tasks before terminal return
   ---
-  duration_ms: 0.8373
+  duration_ms: 0.417848
   type: 'test'
   ...
 # Subtest: LlamaIndex event limit settles blocked tools
-ok 14 - LlamaIndex event limit settles blocked tools
+ok 17 - LlamaIndex event limit settles blocked tools
   ---
-  duration_ms: 0.7493
+  duration_ms: 0.203826
   type: 'test'
   ...
 # Subtest: finite mock script exhaustion fails explicitly
-ok 15 - finite mock script exhaustion fails explicitly
+ok 18 - finite mock script exhaustion fails explicitly
   ---
-  duration_ms: 1.2764
+  duration_ms: 0.518169
   type: 'test'
   ...
-1..15
-# tests 15
+1..18
+# tests 18
 # suites 0
-# pass 15
+# pass 18
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 417.8128
+# duration_ms 318.300306
