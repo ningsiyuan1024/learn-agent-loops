@@ -33,7 +33,10 @@ async def run(ctx: Context, *, finish_turn=None) -> dict:
                 return ctx.finish("model_error" if stop == "error" else "cancelled")
             if stop == "length":
                 for call in calls:
-                    ctx.append("tool", "TRUNCATED_ARGUMENTS", id=call["id"], error=True)
+                    message = (f'Tool call "{call["name"]}" was not executed: the response hit the output '
+                               'token limit, so its arguments may be truncated. Re-issue the tool call '
+                               'with complete arguments.')
+                    ctx.append("tool", message, id=call["id"], name=call["name"], error=True)
                     ctx.emit("tool.skipped", id=call["id"])
             elif ctx.config.get("parallel", True) and not any(c["name"] in ctx.config.get("sequential_tools", []) for c in calls):
                 results = await asyncio.gather(*(ctx.tool(c, persist=False) for c in calls))

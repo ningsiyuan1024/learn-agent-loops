@@ -109,9 +109,15 @@ node --test --test-name-pattern="pi steering" tests/typescript.test.ts
 | 队列 | 默认 a / b | one-at-a-time | all | 消费位置 |
 |---|---|---|---|---|
 | Steering | 1 / 2 | 1 / 2 | 1 / 1 | 内层请求前 [Python](../python/loop_lab/pi.py#L18) · [TS](../typescript/pi.ts#L14) |
-| Follow-up | 2 / 3 | 2 / 3 | 2 / 2 | 内层自然结束后 [Python](../python/loop_lab/pi.py#L73) · [TS](../typescript/pi.ts#L52) |
+| Follow-up | 2 / 3 | 2 / 3 | 2 / 2 | 内层自然结束后 [Python](../python/loop_lab/pi.py#L68) · [TS](../typescript/pi.ts#L53) |
 
 参照 [Pi 原版的两处队列检查](https://github.com/earendil-works/pi/blob/6e2222a8dda06e3d69fad46d630f152f5873567a/packages/agent/src/agent-loop.ts#L304-L316)。Follow-up 默认与显式逐条模式有双语言回归，原版报告只覆盖 all。
+
+## Pi 输出截断后如何恢复？
+
+练习：把 echo 换成 read，即使文件路径看起来完整，工具能执行吗？哪句话告诉模型下一步要做什么？
+
+答案：停止原因是 length，整批调用都可能缺少参数。检查工具副作用为空，再看第二次请求中同一调用 ID 的错误结果。`Re-issue the tool call with complete arguments.` 提示模型补全参数后重新调用。对照[原版错误说明](https://github.com/earendil-works/pi/blob/6e2222a8dda06e3d69fad46d630f152f5873567a/packages/agent/src/agent-loop.ts#L488-L510)。
 
 ## 适配器边界
 

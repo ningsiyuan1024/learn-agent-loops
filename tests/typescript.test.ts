@@ -8,6 +8,16 @@ const call = (name = "echo", id = "a", args: Record<string, unknown> = {text: "o
 const context = (data: Omit<Case, "id" | "name">): Context => makeContext({id: "test", name: "test", ...data});
 const copy = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 
+test("pi truncated read sends recovery instructions without executing", async () => {
+  const result = await LOOPS.pi(context({script: [
+    {stop: "length", calls: [call("read", "r", {path: "example"})]}, {text: "ok"}]}));
+  assert.deepEqual(result.effects, []);
+  const message = result.requests[1].messages.at(-1);
+  assert.deepEqual(message, result.messages.at(-2));
+  assert.deepEqual(message, {role: "tool", id: "r", name: "read", error: true,
+    content: 'Tool call "read" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments.'});
+});
+
 test("pi follow-up enters only after natural completion", async () => {
   for (const mode of [undefined, "one-at-a-time", "all"]) {
     const config = {follow_up: ["a", "b"], ...(mode ? {follow_up_mode: mode} : {})};
