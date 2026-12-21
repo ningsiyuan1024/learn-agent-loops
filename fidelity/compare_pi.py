@@ -98,7 +98,7 @@ def main():
     (ROOT / 'reports/native-fidelity-status.json').write_text(json.dumps(overall, indent=2) + '\n', encoding='utf-8')
     for case in cases:
         print(case['name'] + ': ' + ', '.join(f"{lang}={comparison['status']}" for lang, comparison in case['comparisons'].items()))
-    print('Native fidelity NOT PASSED: differences and incomplete observation coverage. See reports/fidelity-pi-probe.json')
+    print('Native fidelity:', status, ', '.join(reasons))
     if args.strict:
         return 0 if accepted else 1
     return 0  # Experiment completed, not a fidelity-pass verdict.

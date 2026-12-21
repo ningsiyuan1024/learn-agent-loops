@@ -108,7 +108,7 @@ node --test --test-name-pattern="pi steering" tests/typescript.test.ts
 
 | 队列 | 默认 a / b | one-at-a-time | all | 消费位置 |
 |---|---|---|---|---|
-| Steering | 1 / 2 | 1 / 2 | 1 / 1 | 内层请求前 [Python](../python/loop_lab/pi.py#L18) · [TS](../typescript/pi.ts#L14) |
+| Steering | 1 / 2 | 1 / 2 | 1 / 1 | 内层请求前 [Python](../python/loop_lab/pi.py#L19) · [TS](../typescript/pi.ts#L14) |
 | Follow-up | 2 / 3 | 2 / 3 | 2 / 2 | 内层自然结束后 [Python](../python/loop_lab/pi.py#L68) · [TS](../typescript/pi.ts#L53) |
 
 参照 [Pi 原版的两处队列检查](https://github.com/earendil-works/pi/blob/6e2222a8dda06e3d69fad46d630f152f5873567a/packages/agent/src/agent-loop.ts#L304-L316)。Follow-up 默认与显式逐条模式有双语言回归，原版报告只覆盖 all。
