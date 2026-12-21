@@ -45,6 +45,10 @@ export async function run(ctx: Context, finishTurn?: (ctx: Context, response: Aw
       if (decision === "continue") continue;
       return ctx.finish("completed");
     }
-    const text = followUp.shift()!; ctx.append("user", text); ctx.emit("follow_up", {text});
+    const count = ctx.config.follow_up_mode === "all" ? followUp.length : 1;
+    for (const text of followUp.splice(0, count)) {
+      ctx.append("user", text);
+      ctx.emit("follow_up", {text});
+    }
   }
 }

@@ -26,6 +26,20 @@ class SchedulingTests(unittest.IsolatedAsyncioTestCase):
     def tearDown(self):
         self.network.stop()
 
+    async def test_pi_follow_up_admission(self):
+        for mode in (None, "one-at-a-time", "all"):
+            with self.subTest(mode=mode):
+                config = {"follow_up": ["a", "b"]}
+                if mode:
+                    config["follow_up_mode"] = mode
+                result = await LOOPS["pi"](make_context({
+                    "prompt": "task", "config": config, "script": [{"text": "ok"}] * 3}))
+                users = [[m["content"] for m in r["messages"] if m["role"] == "user"]
+                         for r in result["requests"]]
+                middle = [] if mode == "all" else [["task", "a"]]
+                self.assertEqual(users, [["task"], *middle, ["task", "a", "b"]])
+                self.assertEqual(result["reason"], "completed")
+
     async def test_pi_steering_admission_per_request(self):
         first = ["task", "steer-1"]
         both = [*first, "steer-2"]

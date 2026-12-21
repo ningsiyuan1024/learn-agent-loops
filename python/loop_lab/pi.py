@@ -62,6 +62,9 @@ async def run(ctx: Context, *, finish_turn=None) -> dict:
             if decision == "continue":
                 continue
             return ctx.finish("completed")
-        text = follow_up.pop(0)
-        ctx.append("user", text)
-        ctx.emit("follow_up", text=text)
+        count = len(follow_up) if ctx.config.get("follow_up_mode") == "all" else 1
+        batch = follow_up[:count]
+        del follow_up[:count]
+        for text in batch:
+            ctx.append("user", text)
+            ctx.emit("follow_up", text=text)

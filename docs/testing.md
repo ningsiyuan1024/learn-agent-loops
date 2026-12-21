@@ -102,6 +102,17 @@ node --test --test-name-pattern="pi steering" tests/typescript.test.ts
 - LlamaIndex 等齐整个工具批次；事件上限会清理阻塞任务。
 - LangChain 全部 direct 与 LlamaIndex 任意成功 direct 的差异分别有明确预期。
 
+## Pi 两种队列首次进入哪次模型请求？
+
+分别预置 a、b，模型每次直接回答。数字为各消息首次可见的请求编号。
+
+| 队列 | 默认 a / b | one-at-a-time | all | 消费位置 |
+|---|---|---|---|---|
+| Steering | 1 / 2 | 1 / 2 | 1 / 1 | 内层请求前 [Python](../python/loop_lab/pi.py#L18) · [TS](../typescript/pi.ts#L14) |
+| Follow-up | 2 / 3 | 2 / 3 | 2 / 2 | 内层自然结束后 [Python](../python/loop_lab/pi.py#L73) · [TS](../typescript/pi.ts#L52) |
+
+参照 [Pi 原版的两处队列检查](https://github.com/earendil-works/pi/blob/6e2222a8dda06e3d69fad46d630f152f5873567a/packages/agent/src/agent-loop.ts#L304-L316)。Follow-up 默认与显式逐条模式有双语言回归，原版报告只覆盖 all。
+
 ## 适配器边界
 
 World 是内存文件系统，不运行 shell；修复示例修改 calculator.json 的 operation 并执行真实的本地算术断言。它证明脚本指定的修复动作经过该 loop 到达工具并通过检查，不证明模型自行发现了修复方案。
