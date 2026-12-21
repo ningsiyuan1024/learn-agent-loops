@@ -4,10 +4,10 @@
   "shared_cases": 92,
   "language_case_runs": 184,
   "full_trace_parity_cases": 92,
-  "python_regressions": 18,
-  "typescript_regressions": 18,
+  "python_regressions": 20,
+  "typescript_regressions": 20,
   "oracle_negative_checks": 20,
-  "typescript_strict_typecheck": "pass",
+  "typescript_strict_typecheck": "not_run: npm ci --ignore-scripts to install compiler",
   "source_pinned": 19,
   "documentation_behavioral": 1,
   "cases": [

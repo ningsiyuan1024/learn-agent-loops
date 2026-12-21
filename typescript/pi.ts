@@ -23,7 +23,12 @@ export async function run(ctx: Context, finishTurn?: (ctx: Context, response: Aw
         ctx.emit("turn.end", {turn: turns}); return ctx.finish(stop === "error" ? "model_error" : "cancelled");
       }
       if (stop === "length") {
-        for (const call of calls) { ctx.append("tool", "TRUNCATED_ARGUMENTS", {id: call.id, error: true}); ctx.emit("tool.skipped", {id: call.id}); }
+        for (const call of calls) {
+          const message = `Tool call "${call.name}" was not executed: the response hit the output token limit, ` +
+            "so its arguments may be truncated. Re-issue the tool call with complete arguments.";
+          ctx.append("tool", message, {id: call.id, name: call.name, error: true});
+          ctx.emit("tool.skipped", {id: call.id});
+        }
       } else if (ctx.config.parallel !== false && !calls.some(c => (ctx.config.sequential_tools as string[] ?? []).includes(c.name))) {
         const results = await Promise.all(calls.map(call => ctx.tool(call, false)));
         for (const result of results) ctx.append("tool", result.value, {id: result.id, error: result.error});
@@ -45,6 +50,10 @@ export async function run(ctx: Context, finishTurn?: (ctx: Context, response: Aw
       if (decision === "continue") continue;
       return ctx.finish("completed");
     }
-    const text = followUp.shift()!; ctx.append("user", text); ctx.emit("follow_up", {text});
+    const count = ctx.config.follow_up_mode === "all" ? followUp.length : 1;
+    for (const text of followUp.splice(0, count)) {
+      ctx.append("user", text);
+      ctx.emit("follow_up", {text});
+    }
   }
 }

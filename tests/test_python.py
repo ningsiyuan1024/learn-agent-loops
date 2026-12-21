@@ -26,6 +26,29 @@ class SchedulingTests(unittest.IsolatedAsyncioTestCase):
     def tearDown(self):
         self.network.stop()
 
+    async def test_pi_truncated_read(self):
+        result = await LOOPS["pi"](make_context({"script": [
+            {"stop": "length", "calls": [call("read", "r", path="example")]}, {"text": "ok"}]}))
+        self.assertEqual(result["effects"], [])
+        message = result["requests"][1]["messages"][-1]
+        self.assertEqual(message, result["messages"][-2])
+        self.assertEqual(message, {"role": "tool", "id": "r", "name": "read", "error": True,
+                                   "content": 'Tool call "read" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments.'})
+
+    async def test_pi_follow_up_admission(self):
+        for mode in (None, "one-at-a-time", "all"):
+            with self.subTest(mode=mode):
+                config = {"follow_up": ["a", "b"]}
+                if mode:
+                    config["follow_up_mode"] = mode
+                result = await LOOPS["pi"](make_context({
+                    "prompt": "task", "config": config, "script": [{"text": "ok"}] * 3}))
+                users = [[m["content"] for m in r["messages"] if m["role"] == "user"]
+                         for r in result["requests"]]
+                middle = [] if mode == "all" else [["task", "a"]]
+                self.assertEqual(users, [["task"], *middle, ["task", "a", "b"]])
+                self.assertEqual(result["reason"], "completed")
+
     async def test_pi_steering_admission_per_request(self):
         first = ["task", "steer-1"]
         both = [*first, "steer-2"]

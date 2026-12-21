@@ -51,8 +51,10 @@ add("pi", "direct", [{"text": "done"}], {"reason": "completed", "requests": 1, "
 add("pi", "queues", [{"calls": [call()]}, {"text": "steered"}, {"text": "followed"}],
     {"reason": "completed", "requests": 3, "effects": ["echo"], "event_types": ["tool.end", "finish_turn", "turn.end", "steering", "follow_up"]},
     config={"steering_after_tools": ["adjust"], "follow_up": ["next"]})
+truncated = 'Tool call "echo" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments.'
 add("pi", "truncated", [{"stop": "length", "calls": [call()]}, {"text": "recovered"}],
-    {"reason": "completed", "effects": [], "requests": 2, "tool_values": ["TRUNCATED_ARGUMENTS"], "last_request_contains": "TRUNCATED_ARGUMENTS"})
+    {"reason": "completed", "effects": [], "requests": 2, "tool_values": [truncated],
+     "last_request_contains": "Re-issue the tool call with complete arguments."})
 for stop, reason in [("error", "model_error"), ("aborted", "cancelled")]:
     add("pi", stop, [{"stop": stop, "calls": [call()]}], {"reason": reason, "effects": [], "requests": 1, "event_types": ["finish_turn", "turn.end", "run.end"], "absent_events": ["follow_up"]}, config={"end_after_turn": True, "follow_up": ["retained"]})
 add("pi", "explicit_end", [{"text": "done"}], {"reason": "hook_end", "requests": 1, "follow_up_remaining": ["retained"], "absent_events": ["follow_up"]}, config={"end_after_turn": True, "follow_up": ["retained"]})

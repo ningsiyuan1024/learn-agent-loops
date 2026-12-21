@@ -8,16 +8,18 @@ test_llama_fanin_waits_for_every_tool (test_python.SchedulingTests.test_llama_fa
 test_mastra_resume_after_signal_drain_preserves_continuation (test_python.SchedulingTests.test_mastra_resume_after_signal_drain_preserves_continuation) ... ok
 test_openhands_pending_action_resume_without_resampling (test_python.SchedulingTests.test_openhands_pending_action_resume_without_resampling) ... ok
 test_pi_cancel_between_tools_preserves_result_pairing (test_python.SchedulingTests.test_pi_cancel_between_tools_preserves_result_pairing) ... ok
+test_pi_follow_up_admission (test_python.SchedulingTests.test_pi_follow_up_admission) ... ok
 test_pi_parallel_completion_vs_transcript_and_steering (test_python.SchedulingTests.test_pi_parallel_completion_vs_transcript_and_steering) ... ok
 test_pi_sequential_declaration_overrides_parallel_default (test_python.SchedulingTests.test_pi_sequential_declaration_overrides_parallel_default) ... ok
 test_pi_steering_admission_per_request (test_python.SchedulingTests.test_pi_steering_admission_per_request) ... ok
 test_pi_steering_all_takes_a_snapshot (test_python.SchedulingTests.test_pi_steering_all_takes_a_snapshot) ... ok
 test_pi_steering_keeps_pending_messages_on_end (test_python.SchedulingTests.test_pi_steering_keeps_pending_messages_on_end) ... ok
+test_pi_truncated_read (test_python.SchedulingTests.test_pi_truncated_read) ... ok
 test_rlm_recursive_environments_are_isolated (test_python.SchedulingTests.test_rlm_recursive_environments_are_isolated) ... ok
 test_script_exhaustion_is_a_failure (test_python.SchedulingTests.test_script_exhaustion_is_a_failure) ... ok
 test_sdk_serialized_approval_resume_does_not_replay_effects (test_python.SchedulingTests.test_sdk_serialized_approval_resume_does_not_replay_effects) ... ok
 
 ----------------------------------------------------------------------
-Ran 18 tests in 0.028s
+Ran 20 tests in 1.158s
 
 OK

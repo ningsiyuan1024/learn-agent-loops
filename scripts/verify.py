@@ -20,6 +20,9 @@ def command(args, include_stderr=False):
 
 
 def main():
+    command([sys.executable, "scripts/check_pi_docs.py"])
+    command([sys.executable, "scripts/pi_levels.py"])
+    print(command([sys.executable, "fidelity/replay_pi.py"]).strip())
     cases = json.loads((ROOT / "fixtures/scenarios.json").read_text(encoding="utf-8"))
     python_results = json.loads(command([sys.executable, "scripts/run_cases.py"]))
     ts_results = json.loads(command(["node", "typescript/run_cases.ts"]))

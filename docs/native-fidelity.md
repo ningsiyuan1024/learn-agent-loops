@@ -101,9 +101,36 @@
 
 CC单列：如果缺少支持的受控模型入口，不能靠文档推断获得开源对象同等级的通过结论。可以固定官方可执行版本做黑盒行为对照；依然不能宣称内部源码一致。
 
+## Pi 当前探针结果
+
+从[分级实验](pi-levels.md)进入。下表采用 [66b7fa6 的原版记录](https://github.com/ningsiyuan1024/learn-agent-loops/blob/66b7fa6b94af997df565079ad3efa94a506d79a2/reports/fidelity-pi-probe.json)和本次双语言重放结果。报告的 `replay` 字段标明来源。独立的 [GitHub 原版实跑](https://github.com/ningsiyuan1024/learn-agent-loops/actions/runs/50718447521/job/156504911926) 得到相同的逐项判定。整体 `incomplete` 表示已比较的字段一致，仍有必需维度未覆盖。
+
+<!-- pi-probes:start -->
+Pi `6e2222a` · 8 个探针，0 个存在差异。整体状态为 `incomplete`。
+
+| 探针 | 原版请求数 | Python 请求数 | TS 请求数 | Python 判定 | TS 判定 |
+|---|---:|---:|---:|---|---|
+| `read_hello` | 2 | 2 | 2 | partial_match | partial_match |
+| `plain_answer` | 1 | 1 | 1 | partial_match | partial_match |
+| `default_steering_admission` | 2 | 2 | 2 | partial_match | partial_match |
+| `steering_explicit_one` | 2 | 2 | 2 | partial_match | partial_match |
+| `steering_all` | 1 | 1 | 1 | partial_match | partial_match |
+| `followup_all_mode` | 2 | 2 | 2 | partial_match | partial_match |
+| `finish_turn_continue` | 2 | 2 | 2 | partial_match | partial_match |
+| `truncated_tool_payload` | 2 | 2 | 2 | partial_match | partial_match |
+<!-- pi-probes:end -->
+
+读表时要看每次请求的输入。以下三例说明了请求次数能告诉我们什么。
+
+- `read_hello` 的第二次请求都收到了 `hello from fixture`。这只能确认已比较的字段一致，完整工具声明和生命周期仍未覆盖，判定为 `partial_match`。
+- `followup_all_mode` 的第一次请求都只有 `task`。修复 #2 后，三侧在第二次请求同时读到两条消息。之前两种复现要到第三次才读齐。
+- `truncated_tool_payload` 在修复 #3 前后都是两次请求。修复后第二次请求包含参数可能被截断、补全后重新调用的说明。只检查次数会漏掉旧版仅返回 `TRUNCATED_ARGUMENTS` 的问题。
+
+只有完整契约和变异检查均通过，才能标为 `matched_for_contract`。运行 `python scripts/check_pi_docs.py` 可离线核对[已提交的报告](../reports/fidelity-pi-probe.json)与上表。重新跑探针后，用 `--write` 更新表格和统计，再人工复核案例说明。
+
 ## Pi 首轮探针记录（历史）
 
-以下为首次对照时的结果。最新 [steering 逐轮练习](testing.md#pi-steering) 和 [探针报告](../reports/fidelity-pi-probe.json) 已记录修复后的行为。
+[首轮报告 e7a1080](https://github.com/ningsiyuan1024/learn-agent-loops/blob/e7a10802149b38d8ae28ff632c4d7086a02deb98/reports/fidelity-pi-probe.json) 有 5 个探针，其中 4 个存在差异。此后 [29c95eb](https://github.com/ningsiyuan1024/learn-agent-loops/commit/29c95eb) 修复了 finishTurn 续跑，[#5](https://github.com/ningsiyuan1024/learn-agent-loops/pull/5) 修复了默认 steering 的消息入场时机。可用 [steering 逐轮练习](testing.md#pi-steering) 核对每次请求。
 
 执行方式：真实原版Agent+runAgentLoop、同一个有限模型剧本、真实原版队列和schema校验，阻断外网。原版每个场景重复两次。源码每次运行前校验原始字节。
 
@@ -129,7 +156,7 @@ python fidelity/compare_pi.py --strict
 
 报告：[fidelity-pi-probe.json](../reports/fidelity-pi-probe.json)。历史反例保留在 Git 记录中。
 
-20项当前状态：[native-fidelity-status.json](../reports/native-fidelity-status.json)。pi为different，其余为not_run；完整契约通过数为0。比较器/网络拦截的2项自检只能证明该探针基础设施，不替代适配器或实现的完整变异检验。
+20 项当前状态见 [native-fidelity-status.json](../reports/native-fidelity-status.json)。Pi 为 incomplete，其余为 not_run，完整契约通过数为 0。比较器和网络拦截自检只验证探针基础设施。
 
 ## 20项原生入口设计
 

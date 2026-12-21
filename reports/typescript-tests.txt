@@ -1,118 +1,130 @@
 TAP version 13
-# Subtest: pi steering admission per request
-ok 1 - pi steering admission per request
+# Subtest: pi truncated read sends recovery instructions without executing
+ok 1 - pi truncated read sends recovery instructions without executing
   ---
-  duration_ms: 4.117997
+  duration_ms: 5.3164
+  type: 'test'
+  ...
+# Subtest: pi follow-up enters only after natural completion
+ok 2 - pi follow-up enters only after natural completion
+  ---
+  duration_ms: 2.6939
+  type: 'test'
+  ...
+# Subtest: pi steering admission per request
+ok 3 - pi steering admission per request
+  ---
+  duration_ms: 1.6843
   type: 'test'
   ...
 # Subtest: pi steering all takes a snapshot
-ok 2 - pi steering all takes a snapshot
+ok 4 - pi steering all takes a snapshot
   ---
-  duration_ms: 0.780863
+  duration_ms: 1.0522
   type: 'test'
   ...
 # Subtest: pi steering keeps pending messages on end
-ok 3 - pi steering keeps pending messages on end
+ok 5 - pi steering keeps pending messages on end
   ---
-  duration_ms: 0.531869
+  duration_ms: 0.9857
   type: 'test'
   ...
 # Subtest: pi parallel completion vs transcript ordering and whole-batch steering
-ok 4 - pi parallel completion vs transcript ordering and whole-batch steering
+ok 6 - pi parallel completion vs transcript ordering and whole-batch steering
   ---
-  duration_ms: 1.53078
+  duration_ms: 2.8103
   type: 'test'
   ...
 # Subtest: pi sequential declaration overrides parallel default
-ok 5 - pi sequential declaration overrides parallel default
+ok 7 - pi sequential declaration overrides parallel default
   ---
-  duration_ms: 0.888515
+  duration_ms: 1.2989
   type: 'test'
   ...
 # Subtest: cancel at model boundary has no side effects
-ok 6 - cancel at model boundary has no side effects
+ok 8 - cancel at model boundary has no side effects
   ---
-  duration_ms: 1.460865
+  duration_ms: 1.9613
   type: 'test'
   ...
 # Subtest: pi cancel between tools keeps paired results and prevents later effect
-ok 7 - pi cancel between tools keeps paired results and prevents later effect
+ok 9 - pi cancel between tools keeps paired results and prevents later effect
   ---
-  duration_ms: 0.671579
+  duration_ms: 1.057
   type: 'test'
   ...
 # Subtest: SDK serialized approval resumes only pending work
-ok 8 - SDK serialized approval resumes only pending work
+ok 10 - SDK serialized approval resumes only pending work
   ---
-  duration_ms: 0.859742
+  duration_ms: 1.9381
   type: 'test'
   ...
 # Subtest: Aider cancellation before direct edit preserves file
-ok 9 - Aider cancellation before direct edit preserves file
+ok 11 - Aider cancellation before direct edit preserves file
   ---
-  duration_ms: 0.571729
+  duration_ms: 0.9311
   type: 'test'
   ...
 # Subtest: LangGraph checkpoint resumes at tools without resampling
-ok 10 - LangGraph checkpoint resumes at tools without resampling
+ok 12 - LangGraph checkpoint resumes at tools without resampling
   ---
-  duration_ms: 1.202227
+  duration_ms: 2.4114
   type: 'test'
   ...
 # Subtest: Mastra resume after signal drain preserves continuation
-ok 11 - Mastra resume after signal drain preserves continuation
+ok 13 - Mastra resume after signal drain preserves continuation
   ---
-  duration_ms: 0.697098
+  duration_ms: 1.2241
   type: 'test'
   ...
 # Subtest: OpenHands resumes unmatched action before new sampling
-ok 12 - OpenHands resumes unmatched action before new sampling
+ok 14 - OpenHands resumes unmatched action before new sampling
   ---
-  duration_ms: 0.422374
+  duration_ms: 0.9913
   type: 'test'
   ...
 # Subtest: RLM recursive environments isolate variables
-ok 13 - RLM recursive environments isolate variables
+ok 15 - RLM recursive environments isolate variables
   ---
-  duration_ms: 8.861463
+  duration_ms: 5.5348
   type: 'test'
   ...
 # Subtest: LlamaIndex fan-in waits for all tool results
-ok 14 - LlamaIndex fan-in waits for all tool results
+ok 16 - LlamaIndex fan-in waits for all tool results
   ---
-  duration_ms: 0.689126
+  duration_ms: 1.6404
   type: 'test'
   ...
 # Subtest: ADK fast successor runs before gated sibling finishes
-ok 15 - ADK fast successor runs before gated sibling finishes
+ok 17 - ADK fast successor runs before gated sibling finishes
   ---
-  duration_ms: 0.674213
+  duration_ms: 1.9158
   type: 'test'
   ...
 # Subtest: ADK limit settles tasks before terminal return
-ok 16 - ADK limit settles tasks before terminal return
+ok 18 - ADK limit settles tasks before terminal return
   ---
-  duration_ms: 0.417848
+  duration_ms: 1.0175
   type: 'test'
   ...
 # Subtest: LlamaIndex event limit settles blocked tools
-ok 17 - LlamaIndex event limit settles blocked tools
+ok 19 - LlamaIndex event limit settles blocked tools
   ---
-  duration_ms: 0.203826
+  duration_ms: 0.7363
   type: 'test'
   ...
 # Subtest: finite mock script exhaustion fails explicitly
-ok 18 - finite mock script exhaustion fails explicitly
+ok 20 - finite mock script exhaustion fails explicitly
   ---
-  duration_ms: 0.518169
+  duration_ms: 1.6641
   type: 'test'
   ...
-1..18
-# tests 18
+1..20
+# tests 20
 # suites 0
-# pass 18
+# pass 20
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 318.300306
+# duration_ms 511.6218

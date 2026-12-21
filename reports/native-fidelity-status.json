@@ -5,8 +5,8 @@
   "targets": [
     {
       "id": "pi",
-      "status": "different",
-      "evidence": "native limited probes"
+      "status": "incomplete",
+      "evidence": "archived native projections replayed against current reproductions"
     },
     {
       "id": "claude_code",

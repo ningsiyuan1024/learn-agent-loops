@@ -1403,9 +1403,9 @@
       "effects": [],
       "requests": 2,
       "tool_values": [
-        "TRUNCATED_ARGUMENTS"
+        "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments."
       ],
-      "last_request_contains": "TRUNCATED_ARGUMENTS"
+      "last_request_contains": "Re-issue the tool call with complete arguments."
     }
   },
   {

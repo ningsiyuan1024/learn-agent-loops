@@ -1,6 +1,6 @@
 {
   "target": "pi",
-  "status": "different",
+  "status": "incomplete",
   "native_source": {
     "repository": "earendil-works/pi",
     "commit": "6e2222a8dda06e3d69fad46d630f152f5873567a",
@@ -25,7 +25,7 @@
       }
     ]
   },
-  "scope": "Native-executed probes, LIMITED observable projection; no full-fidelity certification",
+  "scope": "Offline replay of archived native observations against current reproductions. Limited projection only.",
   "native_runs_per_case": 2,
   "network": "blocked before framework import",
   "source_blob_verification": "performed before every native run",
@@ -38,7 +38,6 @@
   "acceptance": {
     "passed": false,
     "reasons": [
-      "observed_original_reproduction_differences",
       "mandatory_observation_dimensions_incomplete",
       "semantic_mutation_qualification_not_run"
     ]
@@ -3841,96 +3840,12 @@
       "name": "followup_all_mode",
       "comparisons": {
         "python": {
-          "status": "different",
-          "differences": {
-            "request_count": {
-              "original": 2,
-              "reproduction": 3
-            },
-            "request_tool_results": {
-              "original": [
-                [],
-                []
-              ],
-              "reproduction": [
-                [],
-                [],
-                []
-              ]
-            },
-            "request_user_messages": {
-              "original": [
-                [
-                  "task"
-                ],
-                [
-                  "task",
-                  "follow-1",
-                  "follow-2"
-                ]
-              ],
-              "reproduction": [
-                [
-                  "task"
-                ],
-                [
-                  "task",
-                  "follow-1"
-                ],
-                [
-                  "task",
-                  "follow-1",
-                  "follow-2"
-                ]
-              ]
-            }
-          }
+          "status": "partial_match",
+          "differences": {}
         },
         "typescript": {
-          "status": "different",
-          "differences": {
-            "request_count": {
-              "original": 2,
-              "reproduction": 3
-            },
-            "request_tool_results": {
-              "original": [
-                [],
-                []
-              ],
-              "reproduction": [
-                [],
-                [],
-                []
-              ]
-            },
-            "request_user_messages": {
-              "original": [
-                [
-                  "task"
-                ],
-                [
-                  "task",
-                  "follow-1",
-                  "follow-2"
-                ]
-              ],
-              "reproduction": [
-                [
-                  "task"
-                ],
-                [
-                  "task",
-                  "follow-1"
-                ],
-                [
-                  "task",
-                  "follow-1",
-                  "follow-2"
-                ]
-              ]
-            }
-          }
+          "status": "partial_match",
+          "differences": {}
         }
       },
       "original": {
@@ -4463,14 +4378,10 @@
       "python": {
         "name": "followup_all_mode",
         "projection": {
-          "request_count": 3,
+          "request_count": 2,
           "request_user_messages": [
             [
               "task"
-            ],
-            [
-              "task",
-              "follow-1"
             ],
             [
               "task",
@@ -4479,7 +4390,6 @@
             ]
           ],
           "request_tool_results": [
-            [],
             [],
             []
           ],
@@ -4510,21 +4420,14 @@
               "content": "follow-1"
             },
             {
-              "role": "assistant",
-              "content": "second",
-              "turn": {
-                "text": "second"
-              }
-            },
-            {
               "role": "user",
               "content": "follow-2"
             },
             {
               "role": "assistant",
-              "content": "third",
+              "content": "second",
               "turn": {
-                "text": "third"
+                "text": "second"
               }
             }
           ],
@@ -4557,32 +4460,12 @@
               "text": "follow-1"
             },
             {
-              "type": "turn.start",
-              "turn": 2
-            },
-            {
-              "type": "model.request",
-              "agent": "main"
-            },
-            {
-              "type": "model.response",
-              "agent": "main"
-            },
-            {
-              "type": "finish_turn",
-              "turn": 2
-            },
-            {
-              "type": "turn.end",
-              "turn": 2
-            },
-            {
               "type": "follow_up",
               "text": "follow-2"
             },
             {
               "type": "turn.start",
-              "turn": 3
+              "turn": 2
             },
             {
               "type": "model.request",
@@ -4594,11 +4477,11 @@
             },
             {
               "type": "finish_turn",
-              "turn": 3
+              "turn": 2
             },
             {
               "type": "turn.end",
-              "turn": 3
+              "turn": 2
             },
             {
               "type": "run.end",
@@ -4635,33 +4518,6 @@
                 {
                   "role": "user",
                   "content": "follow-1"
-                }
-              ]
-            },
-            {
-              "agent": "main",
-              "messages": [
-                {
-                  "role": "user",
-                  "content": "task"
-                },
-                {
-                  "role": "assistant",
-                  "content": "first",
-                  "turn": {
-                    "text": "first"
-                  }
-                },
-                {
-                  "role": "user",
-                  "content": "follow-1"
-                },
-                {
-                  "role": "assistant",
-                  "content": "second",
-                  "turn": {
-                    "text": "second"
-                  }
                 },
                 {
                   "role": "user",
@@ -4675,14 +4531,10 @@
       "typescript": {
         "name": "followup_all_mode",
         "projection": {
-          "request_count": 3,
+          "request_count": 2,
           "request_user_messages": [
             [
               "task"
-            ],
-            [
-              "task",
-              "follow-1"
             ],
             [
               "task",
@@ -4691,7 +4543,6 @@
             ]
           ],
           "request_tool_results": [
-            [],
             [],
             []
           ],
@@ -4722,21 +4573,14 @@
               "content": "follow-1"
             },
             {
-              "role": "assistant",
-              "content": "second",
-              "turn": {
-                "text": "second"
-              }
-            },
-            {
               "role": "user",
               "content": "follow-2"
             },
             {
               "role": "assistant",
-              "content": "third",
+              "content": "second",
               "turn": {
-                "text": "third"
+                "text": "second"
               }
             }
           ],
@@ -4769,32 +4613,12 @@
               "text": "follow-1"
             },
             {
-              "type": "turn.start",
-              "turn": 2
-            },
-            {
-              "type": "model.request",
-              "agent": "main"
-            },
-            {
-              "type": "model.response",
-              "agent": "main"
-            },
-            {
-              "type": "finish_turn",
-              "turn": 2
-            },
-            {
-              "type": "turn.end",
-              "turn": 2
-            },
-            {
               "type": "follow_up",
               "text": "follow-2"
             },
             {
               "type": "turn.start",
-              "turn": 3
+              "turn": 2
             },
             {
               "type": "model.request",
@@ -4806,11 +4630,11 @@
             },
             {
               "type": "finish_turn",
-              "turn": 3
+              "turn": 2
             },
             {
               "type": "turn.end",
-              "turn": 3
+              "turn": 2
             },
             {
               "type": "run.end",
@@ -4847,33 +4671,6 @@
                 {
                   "role": "user",
                   "content": "follow-1"
-                }
-              ]
-            },
-            {
-              "agent": "main",
-              "messages": [
-                {
-                  "role": "user",
-                  "content": "task"
-                },
-                {
-                  "role": "assistant",
-                  "content": "first",
-                  "turn": {
-                    "text": "first"
-                  }
-                },
-                {
-                  "role": "user",
-                  "content": "follow-1"
-                },
-                {
-                  "role": "assistant",
-                  "content": "second",
-                  "turn": {
-                    "text": "second"
-                  }
                 },
                 {
                   "role": "user",
@@ -5618,74 +5415,12 @@
       "name": "truncated_tool_payload",
       "comparisons": {
         "python": {
-          "status": "different",
-          "differences": {
-            "request_tool_results": {
-              "original": [
-                [],
-                [
-                  "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments."
-                ]
-              ],
-              "reproduction": [
-                [],
-                [
-                  "TRUNCATED_ARGUMENTS"
-                ]
-              ]
-            },
-            "tool_result_messages": {
-              "original": [
-                {
-                  "id": "a",
-                  "text": "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments.",
-                  "error": true
-                }
-              ],
-              "reproduction": [
-                {
-                  "id": "a",
-                  "text": "TRUNCATED_ARGUMENTS",
-                  "error": true
-                }
-              ]
-            }
-          }
+          "status": "partial_match",
+          "differences": {}
         },
         "typescript": {
-          "status": "different",
-          "differences": {
-            "request_tool_results": {
-              "original": [
-                [],
-                [
-                  "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments."
-                ]
-              ],
-              "reproduction": [
-                [],
-                [
-                  "TRUNCATED_ARGUMENTS"
-                ]
-              ]
-            },
-            "tool_result_messages": {
-              "original": [
-                {
-                  "id": "a",
-                  "text": "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments.",
-                  "error": true
-                }
-              ],
-              "reproduction": [
-                {
-                  "id": "a",
-                  "text": "TRUNCATED_ARGUMENTS",
-                  "error": true
-                }
-              ]
-            }
-          }
+          "status": "partial_match",
+          "differences": {}
         }
       },
       "original": {
@@ -6379,14 +6114,14 @@
           "request_tool_results": [
             [],
             [
-              "TRUNCATED_ARGUMENTS"
+              "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments."
             ]
           ],
           "effects": [],
           "tool_result_messages": [
             {
               "id": "a",
-              "text": "TRUNCATED_ARGUMENTS",
+              "text": "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments.",
               "error": true
             }
           ],
@@ -6419,8 +6154,9 @@
             },
             {
               "role": "tool",
-              "content": "TRUNCATED_ARGUMENTS",
+              "content": "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments.",
               "id": "a",
+              "name": "echo",
               "error": true
             },
             {
@@ -6522,8 +6258,9 @@
                 },
                 {
                   "role": "tool",
-                  "content": "TRUNCATED_ARGUMENTS",
+                  "content": "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments.",
                   "id": "a",
+                  "name": "echo",
                   "error": true
                 }
               ]
@@ -6546,14 +6283,14 @@
           "request_tool_results": [
             [],
             [
-              "TRUNCATED_ARGUMENTS"
+              "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments."
             ]
           ],
           "effects": [],
           "tool_result_messages": [
             {
               "id": "a",
-              "text": "TRUNCATED_ARGUMENTS",
+              "text": "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments.",
               "error": true
             }
           ],
@@ -6586,8 +6323,9 @@
             },
             {
               "role": "tool",
-              "content": "TRUNCATED_ARGUMENTS",
+              "content": "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments.",
               "id": "a",
+              "name": "echo",
               "error": true
             },
             {
@@ -6689,8 +6427,9 @@
                 },
                 {
                   "role": "tool",
-                  "content": "TRUNCATED_ARGUMENTS",
+                  "content": "Tool call \"echo\" was not executed: the response hit the output token limit, so its arguments may be truncated. Re-issue the tool call with complete arguments.",
                   "id": "a",
+                  "name": "echo",
                   "error": true
                 }
               ]
@@ -6699,5 +6438,20 @@
         }
       }
     }
-  ]
+  ],
+  "replay": {
+    "original_report_commit": "66b7fa6b94af997df565079ad3efa94a506d79a2",
+    "original_fields": [
+      "native_runs_per_case",
+      "environment",
+      "network",
+      "source_blob_verification",
+      "qualification",
+      "cases[].original"
+    ],
+    "native_runs_during_replay": 0,
+    "python": "3.11.9",
+    "node": "v24.14.0",
+    "independent_native_run": "https://github.com/ningsiyuan1024/learn-agent-loops/actions/runs/50718447521"
+  }
 }
