@@ -8,7 +8,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 PAGE = ROOT.parent / "artifacts" / "loop-lab.html"
-LABS = ("vercel", "dspy", "send")
+LABS = ("vercel", "dspy", "send", "handoff", "retry", "submission")
 
 
 def read(path):

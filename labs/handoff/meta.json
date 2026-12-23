@@ -1,0 +1,6 @@
+{
+  "title": "OpenAI Agents SDK · 交接与轮次",
+  "summary": "前台把退款申请交给账务。交接成功，为什么账务可能一次模型都没调？",
+  "source": "https://github.com/openai/openai-agents-python/blob/27c75c5f9c5fd957d28c04fb7e9eeacaad4630a9/src/agents/run.py#L1597-L1622",
+  "scope": "固定版本的非流式 Runner。剧本只产生单次交接或文本答复，另通过 SDK 的 ScriptedModel 核对请求身份、交接回调和结束原因。"
+}

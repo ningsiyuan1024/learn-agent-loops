@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lab: [vercel, dspy, send]
+        lab: [vercel, dspy, send, handoff, retry, submission]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,3 +34,15 @@ jobs:
         run: |
           python -m pip install 'git+https://github.com/langchain-ai/langgraph.git@e5e37b5d70dbfd93c7006bd90a658c6179a95946#subdirectory=libs/langgraph'
           python labs/send/native.py
+      - if: matrix.lab == 'handoff'
+        run: |
+          python -m pip install 'git+https://github.com/openai/openai-agents-python.git@27c75c5f9c5fd957d28c04fb7e9eeacaad4630a9'
+          python labs/handoff/native.py
+      - if: matrix.lab == 'retry'
+        run: |
+          python -m pip install \
+            'git+https://github.com/pydantic/pydantic-ai.git@0f7648a1b0685389ea368ea4f7b754b393cea8c7#subdirectory=pydantic_graph' \
+            'git+https://github.com/pydantic/pydantic-ai.git@0f7648a1b0685389ea368ea4f7b754b393cea8c7#subdirectory=pydantic_ai_slim'
+          python labs/retry/native.py
+      - if: matrix.lab == 'submission'
+        run: python labs/submission/native.py

@@ -1,0 +1,6 @@
+{
+  "title": "mini-swe-agent · 提交与退出",
+  "summary": "编码助手说已完成，循环就会结束吗？改动输出的第一行或退出码，观察下一次请求是否发生。",
+  "source": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/environments/local.py#L45-L56",
+  "scope": "本地环境的提交判断与 DefaultAgent 批处理、步数限制。使用固定输出，另以原版方法体对照。没有启动命令或调用模型。"
+}

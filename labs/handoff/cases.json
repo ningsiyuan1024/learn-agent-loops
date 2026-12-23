@@ -1,0 +1,135 @@
+[
+  {
+    "id": "direct",
+    "title": "前台直接回复",
+    "question": "只有一轮预算，前台能直接答复吗？",
+    "input": {
+      "max_turns": 1,
+      "steps": [
+        {
+          "answer": "已收到申请"
+        }
+      ]
+    },
+    "expected": {
+      "result": "前台答复：已收到申请",
+      "kinds": [
+        "request",
+        "answer"
+      ]
+    },
+    "lesson": "第一轮调用仍在额度内。模型已经回答，循环不会再发起第二次请求。"
+  },
+  {
+    "id": "transfer",
+    "title": "前台转交账务",
+    "question": "账务答复后，前台还会收到一次请求吗？",
+    "input": {
+      "max_turns": 2,
+      "steps": [
+        {
+          "to": "账务"
+        },
+        {
+          "answer": "已退款"
+        }
+      ]
+    },
+    "expected": {
+      "result": "账务答复：已退款",
+      "kinds": [
+        "request",
+        "handoff",
+        "request",
+        "answer"
+      ]
+    },
+    "lesson": "交接更换当前 Agent。账务的最终输出结束本次运行，前台没有自动拿回控制权。"
+  },
+  {
+    "id": "limit",
+    "title": "转交成功却没有答复",
+    "question": "只有一次模型调用额度，交接本身还能执行吗？",
+    "input": {
+      "max_turns": 1,
+      "steps": [
+        {
+          "to": "账务"
+        },
+        {
+          "answer": "已退款"
+        }
+      ]
+    },
+    "expected": {
+      "result": "MaxTurnsExceeded，未取得最终答复",
+      "kinds": [
+        "request",
+        "handoff",
+        "limit"
+      ]
+    },
+    "lesson": "交接回调已经执行。准备向账务发起第二次请求时才发现超限，账务没有调用模型。"
+  },
+  {
+    "id": "two_hops",
+    "title": "两次交接后抵达复核",
+    "question": "前台转给账务，账务又转给复核。最后谁生成答复？",
+    "input": {
+      "max_turns": 3,
+      "steps": [
+        {
+          "to": "账务"
+        },
+        {
+          "to": "复核"
+        },
+        {
+          "answer": "凭证已核对"
+        }
+      ]
+    },
+    "expected": {
+      "result": "复核答复：凭证已核对",
+      "kinds": [
+        "request",
+        "handoff",
+        "request",
+        "handoff",
+        "request",
+        "answer"
+      ]
+    },
+    "lesson": "三次模型请求分属三个 Agent。两个交接都在发起交接的轮次内完成。"
+  },
+  {
+    "id": "shared_budget",
+    "title": "新 Agent 沿用旧预算",
+    "question": "把上一个案例的总额度降到两轮，复核会得到自己的两轮吗？",
+    "input": {
+      "max_turns": 2,
+      "steps": [
+        {
+          "to": "账务"
+        },
+        {
+          "to": "复核"
+        },
+        {
+          "answer": "凭证已核对"
+        }
+      ]
+    },
+    "expected": {
+      "result": "MaxTurnsExceeded，未取得最终答复",
+      "kinds": [
+        "request",
+        "handoff",
+        "request",
+        "handoff",
+        "limit"
+      ]
+    },
+    "lesson": "两次交接都成功了。第三次请求超过整次运行的额度，换 Agent 不会重置计数。"
+  }
+]
