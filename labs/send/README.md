@@ -2,7 +2,7 @@
 
 先运行 `reverse`，再把 `finish` 从 `[1, 0]` 改成 `[0, 1]`。核查完成的轨迹会交换位置，最终清单保持不变。若把实现改成“谁先完成就把谁追加到共享列表”，第一种排程立刻暴露差异。
 
-在本目录运行以下任一命令，查看全部五组案例。两个程序都从标准输入读取 JSON 数组，每项只使用 `id` 和 `input`。
+在本目录运行以下任一命令，查看全部案例。两个程序都从标准输入读取 JSON 数组，每项只使用 `id` 和 `input`。
 
 ```sh
 python loop.py < cases.json
@@ -32,6 +32,6 @@ python -m pip install "git+https://github.com/langchain-ai/langgraph.git@e5e37b5
 python native.py
 ```
 
-`native.py` 检查 pip 记录的提交号，用原版 `StateGraph.compile()` 构建图，再通过 `ainvoke` 执行五个案例。核查节点用 `asyncio.Event` 控制返回前的记录顺序。原版负责实际派发、调度、通道更新和下游触发。程序比较原版与两份实现的派发、核查、汇总轨迹及最终清单或冲突结果。若实际收到的 `InvalidUpdateError` 指向其他字段，程序会继续抛出异常。
+`native.py` 检查 pip 记录的提交号，用原版 `StateGraph.compile()` 构建图，再通过 `ainvoke` 执行全部案例。核查节点用 `asyncio.Event` 控制返回前的记录顺序。原版负责实际派发、调度、通道更新和下游触发。程序比较原版与两份实现的派发、核查、汇总轨迹及最终清单或冲突结果。若实际收到的 `InvalidUpdateError` 指向其他字段，程序会继续抛出异常。
 
 这里指定了业务节点的返回顺序，没有测量线程或运行时事件的完成时刻。中文事件只用于讲解，`barrier`、`idle` 和 `conflict` 标签不参与原版事件比较。依赖版本由 pip 按上游约束解析，未单独锁定。示例没有覆盖缓存、重试、中断、跨步长度不同的分支或混合 PUSH 与 PULL 的排序。请勿把这组顺序当成其他版本或任意图拓扑的保证。

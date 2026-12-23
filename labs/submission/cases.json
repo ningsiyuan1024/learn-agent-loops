@@ -157,5 +157,36 @@
       ]
     },
     "lesson": "检测前移除前导空白，再对标记行单独 strip。之后的正文逐字保留，最后一次允许的请求也能正常提交。"
+  },
+  {
+    "id": "first-success",
+    "title": "第一份补丁被接受",
+    "question": "仅把第一次提交的退出码改成 0，最终收到哪份补丁？",
+    "input": {
+      "step_limit": 2,
+      "steps": [
+        [
+          {
+            "output": "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n旧补丁",
+            "returncode": 0
+          }
+        ],
+        [
+          {
+            "output": "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n已修复",
+            "returncode": 0
+          }
+        ]
+      ]
+    },
+    "expected": {
+      "result": "Submitted · 旧补丁",
+      "kinds": [
+        "query",
+        "action",
+        "submit"
+      ]
+    },
+    "lesson": "首行标记与零退出码同时成立，环境立刻结束。第二轮的修复没有执行。"
   }
 ]

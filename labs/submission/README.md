@@ -19,6 +19,7 @@ python labs/submission/native.py
 | late | 标记上方有一行日志，步数限制为 1 | 输出进入观察，下一次查询前触发 LimitsExceeded |
 | batch | 第二个动作提交，后面还有一个动作 | 第三个动作不执行，整批不进入观察格式化器 |
 | whitespace | 标记前留白，正文带缩进与换行 | 标记可识别，正文逐字保留 |
+| first-success | 将 failure 中的首次退出码改为 0 | 第一份补丁被接受，后续动作不再执行 |
 
 ## 读源码
 

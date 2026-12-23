@@ -1,5 +1,6 @@
 """Compare the teaching loops and optionally render the offline walkthrough."""
 import argparse
+from copy import deepcopy
 import json
 from pathlib import Path
 import re
@@ -9,6 +10,33 @@ import sys
 ROOT = Path(__file__).resolve().parent
 PAGE = ROOT.parent / "artifacts" / "loop-lab.html"
 LABS = ("vercel", "dspy", "send", "handoff", "retry", "submission")
+
+# Each pair must differ in exactly the named input field.
+PAIRS = {
+    "vercel": ("approval-first", "missing-handler", "steps.0.approval"),
+    "dspy": ("budget", "allow-finish", "max_iters"),
+    "send": ("reverse", "conflict", "reducer"),
+    "handoff": ("transfer", "limit", "max_turns"),
+    "retry": ("other-success", "own-success", "calls.1.tool"),
+    "submission": ("failure", "first-success", "steps.0.0.returncode"),
+}
+
+
+def contrast(name, rows):
+    left, right, path = PAIRS[name]
+    rest, values = [], []
+    for key in (left, right):
+        row = next(c for c in rows if c["id"] == key)
+        spec = deepcopy(row["input"])
+        cursor = spec
+        *prefix, field = path.split(".")
+        for part in prefix:
+            cursor = cursor[int(part)] if isinstance(cursor, list) else cursor[part]
+        values.append(json.dumps(cursor.pop(field), ensure_ascii=False) if field in cursor else "未设置")
+        rest.append(spec)
+    if rest[0] != rest[1] or values[0] == values[1]:
+        raise ValueError(f"{name}: comparison must isolate {path}")
+    return {"ids": [left, right], "field": path, "values": values}
 
 
 def read(path):
@@ -45,7 +73,7 @@ def check(folder):
         if actual != case["expected"]:
             raise ValueError(f"{label}: expected {case['expected']}, got {actual}")
         rows.append({**{k: case[k] for k in ("title", "question", "input", "lesson")}, **left})
-    return {"id": folder.name, **meta, "cases": rows}
+    return {"id": folder.name, **meta, "cases": rows, "contrast": contrast(folder.name, rows)}
 
 
 def render(data):

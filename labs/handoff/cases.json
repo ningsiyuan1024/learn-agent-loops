@@ -131,5 +131,33 @@
       ]
     },
     "lesson": "两次交接都成功了。第三次请求超过整次运行的额度，换 Agent 不会重置计数。"
+  },
+  {
+    "id": "one_turn",
+    "title": "第二次交接还会发生吗？",
+    "question": "三段流程只有一轮额度，最后实际执行到哪个 Agent？",
+    "input": {
+      "max_turns": 1,
+      "steps": [
+        {
+          "to": "账务"
+        },
+        {
+          "to": "复核"
+        },
+        {
+          "answer": "凭证已核对"
+        }
+      ]
+    },
+    "expected": {
+      "result": "MaxTurnsExceeded，未取得最终答复",
+      "kinds": [
+        "request",
+        "handoff",
+        "limit"
+      ]
+    },
+    "lesson": "前台交接到账务后额度已用完。账务尚未调用模型，自然也没有触发第二次交接。"
   }
 ]

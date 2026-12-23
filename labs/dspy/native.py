@@ -65,9 +65,10 @@ def observe(forward, spec):
 def main():
     forward = load_forward()
     cases = json.loads((BASE / "cases.json").read_text(encoding="utf-8"))
+    inputs = [{"id": c["id"], "input": c["input"]} for c in cases]
     for cmd in ([sys.executable, "loop.py"], ["node", "loop.ts"]):
-        raw = subprocess.check_output(cmd, cwd=BASE, input=json.dumps(cases).encode(), timeout=30)
-        for case, trace in zip(cases, json.loads(raw), strict=True):
+        raw = subprocess.check_output(cmd, cwd=BASE, input=json.dumps(inputs).encode(), timeout=30)
+        for case, trace in zip(inputs, json.loads(raw), strict=True):
             calls, actions, observations = observe(forward, case["input"])
             kinds = [e["kind"] for e in trace["events"]]
             expected_calls = [k for k in kinds if k in ("predict", "extract")]

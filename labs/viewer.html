@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Loop Lab · 逐步读懂执行轨迹</title>
+<style>
+:root{--ink:#172f30;--faded:#516866;--line:#cfd9d4;--paper:#f6f7f2;--green:#006b53;--mint:#d9f1e6;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+header{background:#133833;color:white}
+.wrap{width:min(1250px,94%);margin:auto}
+header .wrap,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header .wrap{padding:18px 0}
+.brand{display:flex;align-items:center;gap:12px;font:700 19px var(--mono);letter-spacing:-.5px}
+header small{color:#cae4d9}
+.layout{display:grid;grid-template-columns:232px minmax(0,1fr);gap:36px;padding:32px 0}
+aside{border-right:1px solid var(--line);padding-right:20px}
+button,select{font:inherit;cursor:pointer;color:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px}
+button:hover:enabled,select:hover{border-color:var(--green);color:var(--green)}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #de9622;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+button.primary{color:white;background:var(--green);border-color:var(--green)}
+button.primary:hover:enabled{color:white;background:#074b3d}
+nav{display:grid;gap:5px}
+nav button{display:flex;align-items:center;text-align:left;background:none;border-color:transparent;gap:12px;padding:12px 9px}
+nav span{font:13px var(--mono);color:var(--faded)}
+nav b{font-size:14px;display:block}
+nav small{display:block;color:var(--faded);font-size:12px}
+nav [aria-current=true]{background:var(--mint);color:#035a49}
+.label{font:600 12px var(--mono);color:var(--faded);letter-spacing:1.2px}
+aside .label{padding:7px 10px 14px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,2.35vw,34px);line-height:1.4;letter-spacing:-.6px}
+.desc{color:var(--faded);padding:8px 0 20px}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+select{max-width:100%;text-overflow:ellipsis;font-weight:600}
+.picker{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.picker button{font-size:17px;line-height:1.45}
+#question{font-size:19px;line-height:1.55;padding:18px 0}
+.columns{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.3fr);gap:16px}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;min-width:0}
+.dark{background:#173c38;color:#e8f4ec;border-color:transparent}
+.dark .label{color:#b0dac8}
+pre{margin:15px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 var(--mono);max-height:410px;overflow:auto;tab-size:2}
+pre:focus{outline:2px solid #81d2ae}
+.token{color:#97dbbd}
+.track{height:4px;background:#e3eae7;border-radius:5px;margin:14px 0}
+#fill{background:var(--green);height:100%;border-radius:5px}
+#events{margin:0;padding:0;list-style:none;max-height:320px;overflow:auto}
+li{display:grid;grid-template-columns:25px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #eef1ed;overflow-wrap:anywhere}
+li span{font:12px/24px var(--mono);text-align:center;height:24px;border-radius:50%;background:#edf3ef;color:#455e59}
+li:last-child span{background:var(--green);color:#fff}
+li code{font:600 13px var(--mono);color:var(--green)}
+li p{margin-top:3px;font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:7px;padding-top:14px}
+.controls button{padding:7px 12px;font-size:14px}
+#answer{background:var(--mint);border-radius:12px;padding:17px 20px;margin-top:16px;overflow-wrap:anywhere}
+#result{font-size:18px;line-height:1.5;margin:5px 0;white-space:pre-wrap}
+.compare{border-top:1px solid var(--line);padding-top:15px;margin-top:20px}
+.compare summary{color:var(--green)}
+#pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+#pair section{border:1px solid var(--line);background:white;border-radius:12px;padding:14px;overflow-wrap:anywhere}
+#pair code{color:var(--green);font-weight:bold}
+#pair button{font-size:13px;margin-top:10px}
+#pair b{color:var(--ink)}
+mark{background:#fbe3ae;border-radius:3px;color:#41320e;padding:1px 3px}
+@media(min-width:661px){#events{height:300px}}
+details{margin-top:18px;border-top:1px solid var(--line);padding:14px 0;color:var(--faded);font-size:14px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0}
+#command{display:block;overflow-wrap:anywhere;font-family:var(--mono);color:var(--ink)}
+.hint{color:var(--faded);font-size:13px;margin-top:12px}
+@media(max-width:940px){
+.layout{grid-template-columns:1fr;gap:18px;padding:18px 0}
+aside{border:none;padding:0;min-width:0}
+nav{grid-template-columns:repeat(3,1fr)}
+nav button{padding:7px;gap:6px}
+aside .label{display:none}}
+@media(max-width:660px){
+.columns{grid-template-columns:1fr}
+nav{grid-template-columns:repeat(2,1fr)}
+nav small{display:none}nav b{font-size:13px}
+.wrap{width:92%}
+h1{font-size:22px}
+header .wrap{gap:4px;padding:12px 0}
+header small{font-size:11px}
+.picker{display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+.picker button,select{padding:8px}
+select{min-width:0;font-size:14px}
+pre{max-height:175px;font-size:12px}
+.panel{padding:13px}
+#question{font-size:17px}
+.hint{display:none}}
+</style>
+<header><div class="wrap"><div class="brand">
+<svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="#9beacc" stroke-width="2.4" aria-hidden="true"><path d="M23 6H12a10 10 0 0 0 0 20h9a8 8 0 0 0 0-16h-4m7-4-4-4m4 4-4 4M12 16h7"/><circle cx="10" cy="16" r="2"/></svg>
+Agent Loop Lab</div><small id="stats"></small></div></header>
+<div class="wrap layout">
+<aside><div class="label">实验目录</div><nav aria-label="选择实验" id="nav"></nav></aside>
+<main>
+<div class="row"><h1 id="title"></h1><a id="source" target="_blank" rel="noopener noreferrer">固定版源码 ↗</a></div>
+<p class="desc" id="summary"></p>
+<div class="picker"><button id="before" aria-label="上个案例">‹</button><select id="cases" aria-label="选择案例"></select><button id="after" aria-label="下个案例">›</button></div>
+<div class="row"><h2 id="question"></h2><button id="compare">单变量对照</button></div>
+<section class="compare" id="contrast" hidden><div class="row"><b id="change"></b><button id="close">收起</button></div>
+<p class="desc" id="divergence"></p><div id="pair"></div></section>
+<div class="columns">
+<section class="panel dark"><div class="row"><span class="label">01 / 输入剧本</span><small>JSON</small></div><pre id="input" tabindex="0"></pre></section>
+<section class="panel"><div class="row"><span class="label">02 / 执行轨迹</span><small id="position" aria-live="polite"></small></div>
+<div class="track"><div id="fill"></div></div>
+<ol id="events"></ol>
+<div class="controls"><button id="back">上一步</button><button class="primary" id="next">下一步</button><button id="end">看结论</button></div>
+<p class="hint">按 ← / → 逐步查看，按 Home 从头开始。</p>
+</section></div>
+<section id="answer" hidden aria-live="polite"><div class="label">03 / 执行结果</div><h2 id="result"></h2><p id="lesson"></p></section>
+<details open><summary>复现范围与运行命令</summary><p id="scope"></p><code id="command"></code><p>本页重放仓库中 Python 与 TypeScript 实际运行后对照过的教学轨迹。修改剧本后需重新生成页面。所有模型输出均由剧本提供。</p></details>
+</main></div>
+<script type="application/json" id="data">__LABS__</script>
+<script>
+const $ = id => document.getElementById(id);
+const labs = JSON.parse($("data").textContent);
+const el = (tag, text) => {const node = document.createElement(tag); node.textContent = text; return node};
+const number = i => String(i).padStart(2, "0");
+let lab, sample, step;
+$("stats").textContent = labs.length+" 个实验   /   "+labs.reduce((n, x) => n+x.cases.length, 0)+" 个案例   /   Python + TypeScript";
+for (const [i, item] of labs.entries()) {
+  const [name, topic] = item.title.split(" · ");
+  const button = el("button","");
+  const label = el("div","");
+  label.append(el("b",name), el("small",topic || item.id));
+  button.append(el("span",number(i+1)),label);
+  button.onclick = () => navigate(item,0);
+  $("nav").append(button);
+}
+function navigate(item, index) {
+  const hash = "#"+item.id+"/"+item.cases[index].id;
+  if(location.hash===hash)loadCase();
+  else location.hash=hash;
+}
+function showPair() {
+  const {ids,field,values}=lab.contrast;
+  const rows=ids.map(id=>lab.cases.find(c=>c.id===id));
+  const paths=rows.map(row=>row.events.map(e=>e.kind));
+  const offset=rows[0].events.findIndex((event,i)=>{
+    const other=rows[1].events[i];
+    return !other || event.kind!==other.kind || event.detail!==other.detail;
+  });
+  $("change").textContent="只改变 "+field;
+  $("divergence").textContent=(offset<0?"两组的共同步骤完全相同。":"第 "+(offset+1)+" 步首次出现差异。")+(rows[0].result===rows[1].result?"两条路径给出相同结果。":"两条路径给出不同结果。");
+  $("pair").replaceChildren(...rows.map((row,i)=>{
+    const card=el("section",""), log=el("p","");
+    paths[i].forEach((kind,j)=>{
+      if(j)log.append(" · ");
+      log.append(j===offset?el("mark",kind):kind);
+    });
+    const btn=el("button","回放这个案例");
+    btn.onclick=()=>navigate(lab, lab.cases.indexOf(row));
+    card.append(el("code",field+" = "+values[i]), log);
+    if(offset>=0)card.append(el("p",row.events[offset]?.detail || "已结束"));
+    card.append(el("b",row.result), el("p",row.lesson),btn);
+    return card;
+  }));
+  $("contrast").hidden=false;
+  $("compare").hidden=true;
+}
+$("compare").onclick=showPair;
+$("close").onclick=()=>{$("contrast").hidden=true;$("compare").hidden=false};
+function loadCase() {
+  $("contrast").hidden=true;
+  $("compare").hidden=false;
+  const [id, slug] = location.hash.slice(1).split("/");
+  lab = labs.find(x=>x.id===id) || labs[0];
+  sample = lab.cases.find(x=>x.id===slug) || lab.cases[0];
+  const i = lab.cases.indexOf(sample);
+  [...$("nav").children].forEach((b,j)=>b.setAttribute("aria-current",String(labs[j]===lab)));
+  for(const key of ["title","summary","scope"]) $(key).textContent=lab[key];
+  $("source").href=lab.source;
+  $("cases").replaceChildren(...lab.cases.map((c,j)=>new Option(number(j+1)+" / "+c.title,j)));
+  $("cases").selectedIndex=i;
+  $("before").disabled=i===0;
+  $("after").disabled=i===lab.cases.length-1;
+  $("question").textContent=sample.question;
+  $("input").replaceChildren();
+  const json = JSON.stringify(sample.input,null,2);
+  for(const part of json.split(/("[\w-]+":)/g)){
+    if(part.endsWith('":')){const key=el("span",part); key.className="token"; $("input").append(key)}
+    else $("input").append(part);
+  }
+  $("input").scrollTop=0;
+  $("command").textContent="python labs/run.py "+lab.id+" --case "+sample.id;
+  display(1);
+}
+function display(n) {
+  const total=sample.events.length;
+  step=Math.min(total,Math.max(1,n));
+  $("events").replaceChildren(...sample.events.slice(0,step).map((e,i)=>{
+    const li=el("li",""), txt=el("div","");
+    txt.append(el("code",e.kind),el("p",e.detail));
+    li.append(el("span",number(i+1)),txt);
+    return li;
+  }));
+  $("events").scrollTop=$("events").scrollHeight;
+  $("position").textContent=step+" / "+total;
+  $("fill").style.width=(100*step/total)+"%";
+  $("back").disabled=step===1;
+  $("next").textContent=step===total?"重新回放":"下一步";
+  $("end").disabled=step===total;
+  $("answer").hidden=step!==total;
+  $("result").textContent=sample.result;
+  $("lesson").textContent=sample.lesson;
+}
+$("cases").onchange=e=>navigate(lab,e.target.selectedIndex);
+$("before").onclick=()=>navigate(lab,$("cases").selectedIndex-1);
+$("after").onclick=()=>navigate(lab,$("cases").selectedIndex+1);
+$("next").onclick=()=>display(step===sample.events.length?1:step+1);
+$("back").onclick=()=>display(step-1);
+$("end").onclick=()=>display(sample.events.length);
+window.onkeydown=e=>{
+  if(e.target.matches("select,pre")||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(!["ArrowLeft","ArrowRight","Home"].includes(e.key))return;
+  e.preventDefault();
+  display(e.key==="Home"?1:step+(e.key==="ArrowRight"?1:-1));
+};
+window.onhashchange=loadCase;
+loadCase();
+</script>
+</html>

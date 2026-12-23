@@ -168,5 +168,37 @@
       ]
     },
     "lesson": "轨迹中保留第一轮的观察。第二轮在选择时中止，不追加空的工具结果。这个案例与耗尽轮次得到相同答案，但停止路径不同。"
+  },
+  {
+    "id": "allow-finish",
+    "title": "给模型多一轮",
+    "question": "查询结果相同，多一轮预算会改变最终答案还是内部路径？",
+    "input": {
+      "max_iters": 2,
+      "orders": {
+        "A17": "订单 A17 已签收"
+      },
+      "decisions": [
+        {
+          "tool": "lookup",
+          "key": "A17"
+        },
+        {
+          "tool": "finish"
+        }
+      ]
+    },
+    "expected": {
+      "result": "订单 A17 已签收",
+      "kinds": [
+        "predict",
+        "lookup",
+        "observe",
+        "predict",
+        "finish",
+        "extract"
+      ]
+    },
+    "lesson": "第二轮显式执行 finish。提取器读到两条观察，忽略 Completed. 后，答案与一轮预算相同。"
   }
 ]

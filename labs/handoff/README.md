@@ -18,6 +18,7 @@ python labs/run.py handoff --case limit
 | limit | 1 | 前台 | 1 | MaxTurnsExceeded |
 | two_hops | 3 | 前台、账务、复核 | 2 | 复核答复 |
 | shared_budget | 2 | 前台、账务 | 2 | MaxTurnsExceeded |
+| one_turn | 1 | 前台 | 1 | MaxTurnsExceeded，第二次交接没有发生 |
 
 ## 对照固定版本
 

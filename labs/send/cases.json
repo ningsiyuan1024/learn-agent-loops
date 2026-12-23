@@ -38,5 +38,36 @@
     "input": {"reducer": "append", "batches": [{"jobs": [], "finish": []}]},
     "expected": {"result": "最终清单为「空」", "kinds": ["send", "idle"]},
     "lesson": "这张图只有核查节点能触发汇总。没有 Send 就没有核查任务，图在没有可调度任务时停下。"
+  },
+  {
+    "id": "in-order",
+    "title": "先派发的任务先完成",
+    "question": "交换任务完成顺序，最终清单会改变吗？",
+    "input": {
+      "reducer": "append",
+      "batches": [
+        {
+          "jobs": [
+            "财务",
+            "法务"
+          ],
+          "finish": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "result": "最终清单为「财务、法务」",
+      "kinds": [
+        "send",
+        "finish",
+        "finish",
+        "barrier",
+        "join"
+      ]
+    },
+    "lesson": "两条 finish 事件的次序交换了。汇合点仍按派发序号提交，两个任务读取的都是本轮派发时的快照。"
   }
 ]
