@@ -1,13 +1,60 @@
-"""Qualify only the limited probe comparator/network guard, not native conformance."""
-import importlib.util
+"""Qualify the comparator, replay inputs and network guard, not native conformance."""
+import hashlib
+import json
 import subprocess
 from pathlib import Path
+import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location('compare_pi', ROOT / 'fidelity/compare_pi.py')
-module = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(module)
+sys.path.insert(0, str(ROOT / 'fidelity'))
+import compare_pi as module
+import replay_pi
+
+
+class ReplayInputTests(unittest.TestCase):
+    def setUp(self):
+        folder = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(patch.object(replay_pi, 'ROOT', folder))
+        self.probes = folder / 'fidelity/pi/probes.json'
+        self.probes.parent.mkdir(parents=True)
+        self.probes.with_name('source-lock.json').write_text('{}', encoding='utf-8')
+        self.script = '[{"name":"plain_answer","script":[{"text":"done"},{"text":"next"}]}]'
+        self.probes.write_text(self.script, encoding='utf-8')
+        native = {'name': 'plain_answer', 'projection': {'request_count': 1}}
+        self.report = {'native_source': {}, 'probe_inputs_sha256': hashlib.sha256(self.script.encode()).hexdigest(),
+                       'native_projections_sha256': module.json_digest([native['projection']]),
+                       'cases': [{'name': 'plain_answer', 'original': native}]}
+        self.adapter = self.enterContext(patch.object(replay_pi, 'run', return_value=[native]))
+
+    def test_rejects_changed_native_projection(self):
+        self.report["cases"][0]["original"]["projection"]["request_count"] = 2
+        with self.assertRaisesRegex(ValueError, "Native projections changed"):
+            replay_pi.check(self.report)
+        self.adapter.assert_not_called()
+
+    def test_rejects_missing_input_digest_before_adapters(self):
+        del self.report['probe_inputs_sha256']
+        with self.assertRaises(ValueError):
+            replay_pi.check(self.report)
+        self.adapter.assert_not_called()
+
+    def test_rejects_changed_reply_or_script_order_under_same_name(self):
+        for script in (self.script.replace('done', 'changed reply'),
+                       self.script.replace('{"text":"done"},{"text":"next"}', '{"text":"next"},{"text":"done"}')):
+            with self.subTest(script=script):
+                self.probes.write_text(script, encoding='utf-8')
+                with self.assertRaises(ValueError):
+                    replay_pi.check(self.report)
+                self.adapter.assert_not_called()
+
+    def test_accepts_formatting_and_object_key_reordering(self):
+        case, = json.loads(self.script)
+        self.probes.write_text(json.dumps([dict(reversed(case.items()))], indent=4), encoding='utf-8')
+        replay_pi.check(self.report)
+        self.assertEqual(self.adapter.call_count, 2)
 
 
 class ProbeHarnessTests(unittest.TestCase):
