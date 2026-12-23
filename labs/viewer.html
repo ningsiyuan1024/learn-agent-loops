@@ -6,6 +6,7 @@
 <style>
 :root{--ink:#172f30;--faded:#516866;--line:#cfd9d4;--paper:#f6f7f2;--green:#006b53;--mint:#d9f1e6;--mono:ui-monospace,Consolas,monospace}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
 header{background:#133833;color:white}
 .wrap{width:min(1250px,94%);margin:auto}
@@ -56,8 +57,7 @@ li p{margin-top:3px;font-size:14px}
 .controls button{padding:7px 12px;font-size:14px}
 #answer{background:var(--mint);border-radius:12px;padding:17px 20px;margin-top:16px;overflow-wrap:anywhere}
 #result{font-size:18px;line-height:1.5;margin:5px 0;white-space:pre-wrap}
-.compare{border-top:1px solid var(--line);padding-top:15px;margin-top:20px}
-.compare summary{color:var(--green)}
+.compare{border-top:1px solid var(--line);padding-top:15px;margin-bottom:20px}
 #pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
 #pair section{border:1px solid var(--line);background:white;border-radius:12px;padding:14px;overflow-wrap:anywhere}
 #pair code{color:var(--green);font-weight:bold}
@@ -100,10 +100,11 @@ Agent Loop Lab</div><small id="stats"></small></div></header>
 <main>
 <div class="row"><h1 id="title"></h1><a id="source" target="_blank" rel="noopener noreferrer">固定版源码 ↗</a></div>
 <p class="desc" id="summary"></p>
-<div class="picker"><button id="before" aria-label="上个案例">‹</button><select id="cases" aria-label="选择案例"></select><button id="after" aria-label="下个案例">›</button></div>
-<div class="row"><h2 id="question"></h2><button id="compare">单变量对照</button></div>
+<div id="choice" class="row"><div class="picker"><button id="before" aria-label="上个案例">‹</button><select id="cases" aria-label="选择案例"></select><button id="after" aria-label="下个案例">›</button></div>
+<button id="compare">单变量对照</button></div>
 <section class="compare" id="contrast" hidden><div class="row"><b id="change"></b><button id="close">收起</button></div>
 <p class="desc" id="divergence"></p><div id="pair"></div></section>
+<div id="playback"><h2 id="question"></h2>
 <div class="columns">
 <section class="panel dark"><div class="row"><span class="label">01 / 输入剧本</span><small>JSON</small></div><pre id="input" tabindex="0"></pre></section>
 <section class="panel"><div class="row"><span class="label">02 / 执行轨迹</span><small id="position" aria-live="polite"></small></div>
@@ -113,6 +114,7 @@ Agent Loop Lab</div><small id="stats"></small></div></header>
 <p class="hint">按 ← / → 逐步查看，按 Home 从头开始。</p>
 </section></div>
 <section id="answer" hidden aria-live="polite"><div class="label">03 / 执行结果</div><h2 id="result"></h2><p id="lesson"></p></section>
+</div>
 <details open><summary>复现范围与运行命令</summary><p id="scope"></p><code id="command"></code><p>本页重放仓库中 Python 与 TypeScript 实际运行后对照过的教学轨迹。修改剧本后需重新生成页面。所有模型输出均由剧本提供。</p></details>
 </main></div>
 <script type="application/json" id="data">__LABS__</script>
@@ -155,19 +157,24 @@ function showPair() {
     });
     const btn=el("button","回放这个案例");
     btn.onclick=()=>navigate(lab, lab.cases.indexOf(row));
-    card.append(el("code",field+" = "+values[i]), log);
+    card.append(el("h3",row.title),el("code",field+" = "+values[i]), log);
     if(offset>=0)card.append(el("p",row.events[offset]?.detail || "已结束"));
     card.append(el("b",row.result), el("p",row.lesson),btn);
     return card;
   }));
-  $("contrast").hidden=false;
-  $("compare").hidden=true;
+  setComparison(true);
+}
+function setComparison(on) {
+  $("contrast").hidden=!on;
+  $("choice").hidden=on;
+  $("playback").hidden=on;
+  $("command").textContent=(on ? lab.contrast.ids : [sample.id])
+    .map(id=>"python labs/run.py "+lab.id+" --case "+id).join("\n");
+  $("command").style.whiteSpace="pre-wrap";
 }
 $("compare").onclick=showPair;
-$("close").onclick=()=>{$("contrast").hidden=true;$("compare").hidden=false};
+$("close").onclick=()=>setComparison(false);
 function loadCase() {
-  $("contrast").hidden=true;
-  $("compare").hidden=false;
   const [id, slug] = location.hash.slice(1).split("/");
   lab = labs.find(x=>x.id===id) || labs[0];
   sample = lab.cases.find(x=>x.id===slug) || lab.cases[0];
@@ -187,7 +194,7 @@ function loadCase() {
     else $("input").append(part);
   }
   $("input").scrollTop=0;
-  $("command").textContent="python labs/run.py "+lab.id+" --case "+sample.id;
+  setComparison(false);
   display(1);
 }
 function display(n) {
@@ -216,7 +223,7 @@ $("next").onclick=()=>display(step===sample.events.length?1:step+1);
 $("back").onclick=()=>display(step-1);
 $("end").onclick=()=>display(sample.events.length);
 window.onkeydown=e=>{
-  if(e.target.matches("select,pre")||e.altKey||e.metaKey||e.ctrlKey)return;
+  if($("playback").hidden||e.target.matches("select,pre")||e.altKey||e.metaKey||e.ctrlKey)return;
   if(!["ArrowLeft","ArrowRight","Home"].includes(e.key))return;
   e.preventDefault();
   display(e.key==="Home"?1:step+(e.key==="ArrowRight"?1:-1));

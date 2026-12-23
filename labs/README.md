@@ -39,6 +39,8 @@ python labs/run.py --check
 2. **原版对照。** [独立 CI](../.github/workflows/loop-labs.yml) 为每个实验使用单独的环境。LangGraph、OpenAI Agents SDK 和 Pydantic AI 从固定提交安装，使用真实框架入口。其余三项核对源码文件的 Git blob，再单独运行原版函数或方法。各子目录注明了替换的依赖和实际比较的字段。
 3. **阅读页。** 编辑案例后用 `python labs/run.py --write` 生成 HTML。审查改动，再用 `--check` 复核页面中的数据与程序输出。页面的下一步按钮只回放，修改输入需要运行代码。
 
+浏览器回归需要额外安装 Playwright 和 Chrome。运行 `python labs/check_viewer.py`，或在命令后附本地 Chromium 可执行文件路径。检查使用离线页面，覆盖 375 和 1370 像素宽度、对照组、逐步回放、结果和键盘操作。
+
 ## 试着让测试失败
 
 - 在 Vercel 的 `late-result` 中让旧结果的 ID 混进当前批次。若把 ID 配对改成仅比较调用和结果数量，待审批的调用会被误判为已完成。
