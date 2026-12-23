@@ -1,0 +1,172 @@
+[
+  {
+    "id": "recover",
+    "title": "查错订单后能否纠正？",
+    "question": "A71 查不到，下一轮能看到错误吗？",
+    "input": {
+      "max_iters": 3,
+      "orders": {
+        "A17": "订单 A17 已签收"
+      },
+      "decisions": [
+        {
+          "tool": "lookup",
+          "key": "A71"
+        },
+        {
+          "tool": "lookup",
+          "key": "A17",
+          "after": "查询失败，未找到订单 A71"
+        },
+        {
+          "tool": "finish",
+          "after": "订单 A17 已签收"
+        }
+      ]
+    },
+    "expected": {
+      "result": "查询失败，未找到订单 A71；订单 A17 已签收",
+      "kinds": [
+        "predict",
+        "lookup",
+        "error",
+        "predict",
+        "lookup",
+        "observe",
+        "predict",
+        "finish",
+        "extract"
+      ]
+    },
+    "lesson": "工具已经选定。执行异常会写入观察，下一轮能看到失败原因。这里的剧本只在收到该错误后才允许查询 A17。"
+  },
+  {
+    "id": "invalid",
+    "title": "选工具失败时直接提取",
+    "question": "预测阶段抛出 ValueError，下一轮还会尝试 A17 吗？",
+    "input": {
+      "max_iters": 3,
+      "orders": {
+        "A17": "订单 A17 已签收"
+      },
+      "decisions": [
+        {
+          "invalid": true
+        },
+        {
+          "tool": "lookup",
+          "key": "A17"
+        },
+        {
+          "tool": "finish"
+        }
+      ]
+    },
+    "expected": {
+      "result": "暂无订单信息",
+      "kinds": [
+        "predict",
+        "invalid",
+        "extract"
+      ]
+    },
+    "lesson": "选择工具时抛出 ValueError 会直接跳出循环。与查询异常不同，这轮没有新观察，剩余剧本也不会执行。"
+  },
+  {
+    "id": "budget",
+    "title": "没有 finish 也能答复",
+    "question": "只有一次选工具机会，查询后还会生成答案吗？",
+    "input": {
+      "max_iters": 1,
+      "orders": {
+        "A17": "订单 A17 已签收"
+      },
+      "decisions": [
+        {
+          "tool": "lookup",
+          "key": "A17"
+        },
+        {
+          "tool": "finish"
+        }
+      ]
+    },
+    "expected": {
+      "result": "订单 A17 已签收",
+      "kinds": [
+        "predict",
+        "lookup",
+        "observe",
+        "limit",
+        "extract"
+      ]
+    },
+    "lesson": "max_iters 只限制选工具的轮次。最后一轮得到的结果仍会进入循环外的提取器。"
+  },
+  {
+    "id": "finish",
+    "title": "提前结束会返回什么？",
+    "question": "第一轮就调用 finish，用户会收到 Completed. 吗？",
+    "input": {
+      "max_iters": 2,
+      "orders": {
+        "A17": "订单 A17 已签收"
+      },
+      "decisions": [
+        {
+          "tool": "finish"
+        },
+        {
+          "tool": "lookup",
+          "key": "A17"
+        }
+      ]
+    },
+    "expected": {
+      "result": "暂无订单信息",
+      "kinds": [
+        "predict",
+        "finish",
+        "extract"
+      ]
+    },
+    "lesson": "Completed. 是 finish 的观察值。提取器读取它时没有任何订单事实，后面的查询也没有发生。"
+  },
+  {
+    "id": "invalid_after_lookup",
+    "title": "失败前的结果还在吗？",
+    "question": "第一轮成功，第二轮选择失败。提取器能看到几条观察？",
+    "input": {
+      "max_iters": 3,
+      "orders": {
+        "A17": "订单 A17 已签收"
+      },
+      "decisions": [
+        {
+          "tool": "lookup",
+          "key": "A17"
+        },
+        {
+          "invalid": true,
+          "after": "订单 A17 已签收"
+        },
+        {
+          "tool": "lookup",
+          "key": "A71"
+        }
+      ]
+    },
+    "expected": {
+      "result": "订单 A17 已签收",
+      "kinds": [
+        "predict",
+        "lookup",
+        "observe",
+        "predict",
+        "invalid",
+        "extract"
+      ]
+    },
+    "lesson": "轨迹中保留第一轮的观察。第二轮在选择时中止，不追加空的工具结果。这个案例与耗尽轮次得到相同答案，但停止路径不同。"
+  }
+]

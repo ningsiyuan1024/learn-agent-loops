@@ -1,0 +1,42 @@
+[
+  {
+    "id": "reverse",
+    "title": "后派发的任务先完成",
+    "question": "先派财务、再派法务。法务先完成，最终列表会按谁的顺序排列？",
+    "input": {"reducer": "append", "batches": [{"jobs": ["财务", "法务"], "finish": [1, 0]}]},
+    "expected": {"result": "最终清单为「财务、法务」", "kinds": ["send", "finish", "finish", "barrier", "join"]},
+    "lesson": "在这个版本的单批 Send 中，写入按任务路径排序。两个核查任务都拿到空清单。法务先完成，汇总时财务仍在前。"
+  },
+  {
+    "id": "conflict",
+    "title": "去掉列表合并规则",
+    "question": "只把共享字段改成 LastValue，财务最后完成就能覆盖法务吗？",
+    "input": {"reducer": "last", "batches": [{"jobs": ["财务", "法务"], "finish": [1, 0]}]},
+    "expected": {"result": "InvalidUpdateError，未进入本批汇总", "kinds": ["send", "finish", "finish", "barrier", "conflict"]},
+    "lesson": "LastValue 每个超步最多允许一次写入。两个任务都能完成，但在更新同一字段时触发冲突，汇总节点收不到结果。"
+  },
+  {
+    "id": "split",
+    "title": "把两个写入拆到不同轮次",
+    "question": "仍用 LastValue，等财务汇总完再派法务。法务拿到的快照和最终清单各是什么？",
+    "input": {"reducer": "last", "batches": [{"jobs": ["财务"], "finish": [0]}, {"jobs": ["法务"], "finish": [0]}]},
+    "expected": {"result": "最终清单为「法务」", "kinds": ["send", "finish", "barrier", "join", "send", "finish", "barrier", "join"]},
+    "lesson": "每一批只写一次。第二批派发时已能看到财务的结果，随后法务的写入替换了整个字段。"
+  },
+  {
+    "id": "repeat",
+    "title": "相同任务发两次",
+    "question": "同一个核查节点收到两份完全相同的参数，核查和汇总各执行几次？",
+    "input": {"reducer": "append", "batches": [{"jobs": ["法务", "法务"], "finish": [0, 1]}]},
+    "expected": {"result": "最终清单为「法务、法务」", "kinds": ["send", "finish", "finish", "barrier", "join"]},
+    "lesson": "两条 Send 有各自的任务序号，列表追加保留了重复项。两个任务通过同一条普通边触发下游，下一步只调度一次汇总。"
+  },
+  {
+    "id": "empty",
+    "title": "没有部门需要核查",
+    "question": "路由器返回空列表，汇总节点会自动执行一次吗？",
+    "input": {"reducer": "append", "batches": [{"jobs": [], "finish": []}]},
+    "expected": {"result": "最终清单为「空」", "kinds": ["send", "idle"]},
+    "lesson": "这张图只有核查节点能触发汇总。没有 Send 就没有核查任务，图在没有可调度任务时停下。"
+  }
+]
