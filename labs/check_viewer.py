@@ -28,11 +28,20 @@ def validate(page, width):
             page.select_option("#cases", str(j))
             page.wait_for_function("q=>document.querySelector('#question').textContent===q", arg=case["question"])
             assert page.locator("#events li").count() == 1
-            page.click("#end")
+            single = len(case["events"]) == 1
+            if single:
+                assert page.locator("#end").is_disabled()
+                assert page.locator("#next").is_disabled()
+            else:
+                page.click("#end")
             assert page.locator("#answer").is_visible()
             assert page.locator("#result").text_content() == case["result"]
             assert page.locator("#events li code").all_text_contents() == [e["kind"] for e in case["events"]]
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), case["id"]
+            if single:
+                page.keyboard.press("ArrowRight")
+                assert page.locator("#events li").count() == 1
+                continue
             page.click("#next")
             assert page.locator("#events li").count() == 1
             page.keyboard.press("ArrowRight")
