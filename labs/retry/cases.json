@@ -1,0 +1,68 @@
+[
+  {
+    "id": "coerce",
+    "title": "字符串数字会触发重试吗？",
+    "question": "pack 的数量参数声明为 int。把字符串 \"3\" 传进去，重试预算为零，会失败吗？",
+    "input": {"retries": 0, "calls": [{"tool": "pack", "qty": "3"}]},
+    "expected": {"result": "实际执行：pack(3)", "kinds": ["request", "execute", "answer"]},
+    "lesson": "这里采用默认的整数校验。字符串数字能转换为整数，工具体实际收到的是 3，没有消耗重试预算。"
+  },
+  {
+    "id": "repair",
+    "title": "第一次参数错误",
+    "question": "模型把数量写成 many，又改成 3。装箱动作到底发生几次？",
+    "input": {"retries": 1, "calls": [{"tool": "pack", "qty": "many"}, {"tool": "pack", "qty": 3}]},
+    "expected": {"result": "实际执行：pack(3)", "kinds": ["request", "retry", "request", "execute", "answer"]},
+    "lesson": "校验失败发生在工具体执行前。模型收到错误后再提交修正参数，只有第二次调用产生装箱记录。"
+  },
+  {
+    "id": "exhaust",
+    "title": "第三次才写对",
+    "question": "只允许重试一次。前两次都错，第三次剧本里的正确参数还有机会生效吗？",
+    "input": {"retries": 1, "calls": [{"tool": "pack", "qty": "many"}, {"tool": "pack", "qty": "few"}, {"tool": "pack", "qty": 3}]},
+    "expected": {"result": "UnexpectedModelBehavior", "kinds": ["request", "retry", "request", "abort"]},
+    "lesson": "第一次失败得到反馈。第二次失败时已到上限，Agent 抛出异常，后续模型请求不会发生。"
+  },
+  {
+    "id": "other-success",
+    "title": "另一个工具执行成功",
+    "question": "pack 参数写错，quote 成功，pack 再次写错。quote 的成功能恢复 pack 的额度吗？",
+    "input": {"retries": 1, "calls": [{"tool": "pack", "qty": "many"}, {"tool": "quote", "qty": 2}, {"tool": "pack", "qty": "few"}, {"tool": "pack", "qty": 3}]},
+    "expected": {"result": "UnexpectedModelBehavior", "kinds": ["request", "retry", "request", "execute", "request", "abort"]},
+    "lesson": "工具失败计数按名称跨轮保留。询价成功只清除 quote 的计数，之前 pack 已消耗的重试额度仍然有效。"
+  },
+  {
+    "id": "own-success",
+    "title": "换成同一个工具执行成功",
+    "question": "仅把上例中间的 quote 改为 pack。两次坏参数之间有一次正确装箱，最后一次请求还能发出吗？",
+    "input": {"retries": 1, "calls": [{"tool": "pack", "qty": "many"}, {"tool": "pack", "qty": 2}, {"tool": "pack", "qty": "few"}, {"tool": "pack", "qty": 3}]},
+    "expected": {"result": "实际执行：pack(2)、pack(3)", "kinds": ["request", "retry", "request", "execute", "request", "retry", "request", "execute", "answer"]},
+    "lesson": "中间一次装箱成功清除了 pack 的计数。第三次请求的错误可以再次反馈给模型，所以第四次请求能够执行。"
+  },
+  {
+    "id": "zero",
+    "title": "不允许重试",
+    "question": "把重试额度降到零，模型能看到第一次校验反馈吗？",
+    "input": {
+      "retries": 0,
+      "calls": [
+        {
+          "tool": "pack",
+          "qty": "many"
+        },
+        {
+          "tool": "pack",
+          "qty": 3
+        }
+      ]
+    },
+    "expected": {
+      "result": "UnexpectedModelBehavior",
+      "kinds": [
+        "request",
+        "abort"
+      ]
+    },
+    "lesson": "第一次错误就超出预算。任何装箱调用都未执行，模型没有收到第二轮修正机会。"
+  }
+]

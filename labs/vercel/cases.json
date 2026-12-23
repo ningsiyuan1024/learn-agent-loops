@@ -1,0 +1,243 @@
+[
+  {
+    "id": "default-limit",
+    "title": "默认只走一步",
+    "question": "读完邮件后，模型会自动接着写总结吗？",
+    "input": {
+      "steps": [
+        {
+          "finish": "tool-calls",
+          "calls": [
+            {
+              "id": "a",
+              "name": "read"
+            }
+          ],
+          "outputs": [
+            "a"
+          ]
+        },
+        {
+          "finish": "stop"
+        }
+      ]
+    },
+    "expected": {
+      "result": "stop-condition",
+      "kinds": [
+        "step",
+        "ready",
+        "check",
+        "stop"
+      ]
+    },
+    "lesson": "默认的 isStepCount(1) 在工具结果到齐后命中。模型只请求了一次，第二步剧本没有被读取。"
+  },
+  {
+    "id": "natural-stop",
+    "title": "自然结束优先",
+    "question": "允许两步，第二步刚好给出纯文本。是谁终止了循环？",
+    "input": {
+      "stopWhen": [
+        {
+          "stepCount": 2
+        }
+      ],
+      "steps": [
+        {
+          "finish": "tool-calls",
+          "calls": [
+            {
+              "id": "a",
+              "name": "read"
+            }
+          ],
+          "outputs": [
+            "a"
+          ]
+        },
+        {
+          "finish": "stop"
+        }
+      ]
+    },
+    "expected": {
+      "result": "model",
+      "kinds": [
+        "step",
+        "ready",
+        "check",
+        "continue",
+        "step",
+        "idle",
+        "stop"
+      ]
+    },
+    "lesson": "第二步已经没有可续跑的工具工作，直接以 model 结束。即使步数恰好等于 2，也不会再调用停止谓词。"
+  },
+  {
+    "id": "approval-first",
+    "title": "审批先于步数限制",
+    "question": "第一步调用两个工具，读取已完成，发送待审批。默认一步限制会先触发吗？",
+    "input": {
+      "steps": [
+        {
+          "finish": "tool-calls",
+          "calls": [
+            {
+              "id": "a",
+              "name": "read"
+            },
+            {
+              "id": "b",
+              "name": "send"
+            }
+          ],
+          "outputs": [
+            "a"
+          ],
+          "approval": true
+        }
+      ]
+    },
+    "expected": {
+      "result": "approval",
+      "kinds": [
+        "step",
+        "pending",
+        "stop"
+      ]
+    },
+    "lesson": "调用 b 仍缺结果，且这一步含人工审批请求。循环先返回 approval，未调用 isStepCount(1)。"
+  },
+  {
+    "id": "missing-handler",
+    "title": "没有执行器",
+    "question": "同样缺少发送结果，去掉审批请求会发生什么？",
+    "input": {
+      "steps": [
+        {
+          "finish": "tool-calls",
+          "calls": [
+            {
+              "id": "a",
+              "name": "read"
+            },
+            {
+              "id": "b",
+              "name": "send"
+            }
+          ],
+          "outputs": [
+            "a"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "result": "tool-without-execute",
+      "kinds": [
+        "step",
+        "pending",
+        "stop"
+      ]
+    },
+    "lesson": "相同的待处理调用没有对应的人工审批请求，SDK 将停止原因归为 tool-without-execute。"
+  },
+  {
+    "id": "tool-rule",
+    "title": "命中一种条件就停止",
+    "question": "最多五步，发送完成就停。第二轮发送后还会生成确认文字吗？",
+    "input": {
+      "stopWhen": [
+        {
+          "toolName": "send"
+        },
+        {
+          "stepCount": 5
+        }
+      ],
+      "steps": [
+        {
+          "finish": "tool-calls",
+          "calls": [
+            {
+              "id": "a",
+              "name": "read"
+            }
+          ],
+          "outputs": [
+            "a"
+          ]
+        },
+        {
+          "finish": "tool-calls",
+          "calls": [
+            {
+              "id": "b",
+              "name": "send"
+            }
+          ],
+          "outputs": [
+            "b"
+          ]
+        },
+        {
+          "finish": "stop"
+        }
+      ]
+    },
+    "expected": {
+      "result": "stop-condition",
+      "kinds": [
+        "step",
+        "ready",
+        "check",
+        "check",
+        "continue",
+        "step",
+        "ready",
+        "check",
+        "check",
+        "stop"
+      ]
+    },
+    "lesson": "第二步 hasToolCall(\"send\") 命中，步数条件仍会求值。两者按“或”合并。实际发送若需拦截，应使用审批，停止条件触发时已经有发送结果。"
+  },
+  {
+    "id": "late-result",
+    "title": "旧结果迟到",
+    "question": "有两个调用、两份结果，为什么发送仍等审批？",
+    "input": {
+      "steps": [
+        {
+          "finish": "tool-calls",
+          "calls": [
+            {
+              "id": "a",
+              "name": "read"
+            },
+            {
+              "id": "b",
+              "name": "send"
+            }
+          ],
+          "outputs": [
+            "a",
+            "old"
+          ],
+          "approval": true
+        }
+      ]
+    },
+    "expected": {
+      "result": "approval",
+      "kinds": [
+        "step",
+        "pending",
+        "stop"
+      ]
+    },
+    "lesson": "结果对应 a 和旧调用 old。按 ID 检查时 b 仍未完成。仅比较数组长度会错误地进入步数判断。"
+  }
+]

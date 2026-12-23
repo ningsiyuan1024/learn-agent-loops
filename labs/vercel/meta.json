@@ -1,0 +1,6 @@
+{
+  "title": "Vercel AI SDK · 何时停止",
+  "summary": "同样只走一步，模型回答完毕、等待审批和步数到顶，会留下不同的停止原因。",
+  "source": "https://github.com/vercel/ai/blob/1e1b3211681e29995da2f3ed3fa7216c68f4484e/packages/ai/src/generate-text/stopped-by.ts#L45-L105",
+  "scope": "复现 generateText 的客户端工具续跑判定。模型响应和工具结果由剧本提供，未运行完整 SDK，也不发送邮件。"
+}

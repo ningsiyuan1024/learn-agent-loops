@@ -1,0 +1,60 @@
+name: Loop lab source comparisons
+on:
+  push:
+    paths: ['labs/**', 'artifacts/loop-lab.html', '.github/workflows/loop-labs.yml']
+  pull_request:
+    paths: ['labs/**', 'artifacts/loop-lab.html', '.github/workflows/loop-labs.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  viewer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install playwright==1.56.0
+      - run: python labs/check_viewer.py
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        lab: [vercel, dspy, send, handoff, retry, submission]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python labs/run.py ${{ matrix.lab }}
+      - if: matrix.lab == 'vercel'
+        run: node labs/vercel/native.mjs
+      - if: matrix.lab == 'dspy'
+        run: python labs/dspy/native.py
+      - if: matrix.lab == 'send'
+        run: |
+          python -m pip install 'git+https://github.com/langchain-ai/langgraph.git@e5e37b5d70dbfd93c7006bd90a658c6179a95946#subdirectory=libs/langgraph'
+          python labs/send/native.py
+      - if: matrix.lab == 'handoff'
+        run: |
+          python -m pip install 'git+https://github.com/openai/openai-agents-python.git@27c75c5f9c5fd957d28c04fb7e9eeacaad4630a9'
+          python labs/handoff/native.py
+      - if: matrix.lab == 'retry'
+        run: |
+          python -m pip install \
+            'git+https://github.com/pydantic/pydantic-ai.git@0f7648a1b0685389ea368ea4f7b754b393cea8c7#subdirectory=pydantic_graph' \
+            'git+https://github.com/pydantic/pydantic-ai.git@0f7648a1b0685389ea368ea4f7b754b393cea8c7#subdirectory=pydantic_ai_slim'
+          python labs/retry/native.py
+      - if: matrix.lab == 'submission'
+        run: python labs/submission/native.py

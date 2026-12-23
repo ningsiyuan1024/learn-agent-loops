@@ -1,0 +1,6 @@
+{
+  "title": "LangGraph Send · 并行核查",
+  "summary": "财务和法务并行核查一份合同。法务先完成，清单里谁排第一？换一个状态字段声明，两份结果还会合并吗？",
+  "source": "https://github.com/langchain-ai/langgraph/blob/e5e37b5d70dbfd93c7006bd90a658c6179a95946/libs/langgraph/langgraph/pregel/_algo.py#L234-L323",
+  "scope": "固定版本的单路 Send、单字段写入与下游汇总教学模拟。排程表指定核查次序，另用 native.py 对照原版 StateGraph。"
+}

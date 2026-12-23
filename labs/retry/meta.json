@@ -1,0 +1,6 @@
+{
+  "title": "Pydantic AI · 工具重试预算",
+  "summary": "装箱数量写错一次，改去询价再回来，装箱工具的重试次数恢复了吗？",
+  "source": "https://github.com/pydantic/pydantic-ai/blob/0f7648a1b0685389ea368ea4f7b754b393cea8c7/pydantic_ai_slim/pydantic_ai/tool_manager.py#L416-L447",
+  "scope": "每轮调用一个工具，以整数参数为例。用 FunctionModel 驱动固定版本的 Agent，对照校验反馈、工具实参与停止原因。"
+}

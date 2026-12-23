@@ -1,0 +1,6 @@
+{
+  "title": "DSPy ReAct · 错误反馈与答案提取",
+  "summary": "同样一次失败，为什么有时能换个订单号再查，有时却立即生成最终答复？",
+  "source": "https://github.com/stanfordnlp/dspy/blob/6457efed1d172250b72f59e65c380d9557f85b68/dspy/predict/react.py#L96-L122",
+  "scope": "经典版 6457efed 的同步 forward。另用原版函数体核对步骤和观察类型。工具选择和提取由脚本控制，不覆盖后续 submit 版本。"
+}

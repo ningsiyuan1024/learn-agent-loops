@@ -1,0 +1,192 @@
+[
+  {
+    "id": "success",
+    "title": "测试通过就算提交吗？",
+    "question": "检查结果是零退出码，为什么还需要一次模型请求？",
+    "input": {
+      "step_limit": 2,
+      "steps": [
+        [
+          {
+            "output": "所有测试通过",
+            "returncode": 0
+          }
+        ],
+        [
+          {
+            "output": "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n已修复",
+            "returncode": 0
+          }
+        ]
+      ]
+    },
+    "expected": {
+      "result": "Submitted · 已修复",
+      "kinds": [
+        "query",
+        "action",
+        "observe",
+        "query",
+        "action",
+        "submit"
+      ]
+    },
+    "lesson": "成功的普通输出只会成为下一轮的观察。第二次动作在首行输出提交标记，循环才返回其后的文本。"
+  },
+  {
+    "id": "failure",
+    "title": "有提交标记但命令失败",
+    "question": "提交标记出现在第一行，但退出码是 1。模型还会得到纠正机会吗？",
+    "input": {
+      "step_limit": 2,
+      "steps": [
+        [
+          {
+            "output": "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n旧补丁",
+            "returncode": 1
+          }
+        ],
+        [
+          {
+            "output": "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n已修复",
+            "returncode": 0
+          }
+        ]
+      ]
+    },
+    "expected": {
+      "result": "Submitted · 已修复",
+      "kinds": [
+        "query",
+        "action",
+        "observe",
+        "query",
+        "action",
+        "submit"
+      ]
+    },
+    "lesson": "退出码非零时，整段输出仍然是普通观察。第二轮提交的是新内容，旧补丁不会进入最终结果。"
+  },
+  {
+    "id": "late",
+    "title": "日志抢占了第一行",
+    "question": "提交标记出现在第二行，下一轮还有调用预算吗？",
+    "input": {
+      "step_limit": 1,
+      "steps": [
+        [
+          {
+            "output": "开始打包\nCOMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n候选补丁",
+            "returncode": 0
+          }
+        ],
+        [
+          {
+            "output": "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n已修复",
+            "returncode": 0
+          }
+        ]
+      ]
+    },
+    "expected": {
+      "result": "LimitsExceeded",
+      "kinds": [
+        "query",
+        "action",
+        "observe",
+        "limit"
+      ]
+    },
+    "lesson": "只检查去掉前导空白后的首行。普通日志挡住了标记，下一次查询前已达到上限，第二轮动作不会执行。"
+  },
+  {
+    "id": "batch",
+    "title": "批处理中途提交",
+    "question": "同一批里有三个动作。第二个提交后，第三个还会执行吗？",
+    "input": {
+      "step_limit": 1,
+      "steps": [
+        [
+          {
+            "output": "检查通过",
+            "returncode": 0
+          },
+          {
+            "output": "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n已修复",
+            "returncode": 0
+          },
+          {
+            "output": "不应执行",
+            "returncode": 0
+          }
+        ]
+      ]
+    },
+    "expected": {
+      "result": "Submitted · 已修复",
+      "kinds": [
+        "query",
+        "action",
+        "action",
+        "submit"
+      ]
+    },
+    "lesson": "第二个动作触发 Submitted，中断剩余动作。前一个动作已经执行，但整批来不及格式化为观察消息。"
+  },
+  {
+    "id": "whitespace",
+    "title": "空行与缩进",
+    "question": "标记前有空行，正文里有缩进和换行。提交后会保留哪些字符？",
+    "input": {
+      "step_limit": 1,
+      "steps": [
+        [
+          {
+            "output": "  \n  COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT  \r\n  保留缩进\n第三行\n",
+            "returncode": 0
+          }
+        ]
+      ]
+    },
+    "expected": {
+      "result": "Submitted ·   保留缩进\n第三行\n",
+      "kinds": [
+        "query",
+        "action",
+        "submit"
+      ]
+    },
+    "lesson": "检测前移除前导空白，再对标记行单独 strip。之后的正文逐字保留，最后一次允许的请求也能正常提交。"
+  },
+  {
+    "id": "first-success",
+    "title": "第一份补丁被接受",
+    "question": "仅把第一次提交的退出码改成 0，最终收到哪份补丁？",
+    "input": {
+      "step_limit": 2,
+      "steps": [
+        [
+          {
+            "output": "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n旧补丁",
+            "returncode": 0
+          }
+        ],
+        [
+          {
+            "output": "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\n已修复",
+            "returncode": 0
+          }
+        ]
+      ]
+    },
+    "expected": {
+      "result": "Submitted · 旧补丁",
+      "kinds": [
+        "query",
+        "action",
+        "submit"
+      ]
+    },
+    "lesson": "首行标记与零退出码同时成立，环境立刻结束。第二轮的修复没有执行。"
+  }
+]
