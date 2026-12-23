@@ -64,4 +64,10 @@ python scripts/verify.py
 
 第一条重放[存档](../reports/fidelity-pi-probe.json)中的原版投影，重新执行两个复现。第二条核对文档。第三条包含前两条、三级实验与全仓教学回归。更新原版或输入后，应重新执行[原版严格检查](native-fidelity.md)，保留失败原因，再刷新报告与表格。
 
+### 同名探针还能重放吗？
+
+将 `plain_answer` 的回复从 `done` 改成另一段文本，原来的比较字段仍可能全部相同。重放现在会在启动两个适配器前核对 `probe_inputs_sha256`。若缺少摘要或输入已变，请用固定的原版重新运行 `python fidelity/compare_pi.py`，不要从新输入倒填旧存档。可用 `python fidelity/test_probe_harness.py` 验证同名改动、回复顺序变化和缺失摘要均会被拒绝。
+
+原版运行日志与报告使用相同的两个摘要。第一个覆盖 [probes.json](../fidelity/pi/probes.json) 解析后的完整数组，第二个 `native_projections_sha256` 只覆盖按探针顺序取出的 `[case["original"]["projection"] for case in report["cases"]]`，便于核对 CI 的原版观察。二者都用 Python 的 `json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)` 序列化，再对 UTF-8 字节计算 SHA-256。调整缩进或对象的键顺序不影响摘要，交换数组元素会影响摘要。投影摘要不覆盖原始事件和时间戳。
+
 反例练习：将 faithful 的 follow-up 批大小临时改成 1。预期重放在 `followup_all_mode` 报告请求数和入场次序的差异，最终用户消息仍一致。恢复后再将工具错误替换为简写，预期 `truncated_tool_payload` 的工具历史和下一次请求文本同时出现差异，次数不变。

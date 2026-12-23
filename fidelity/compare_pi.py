@@ -11,6 +11,11 @@ ROOT = Path(__file__).resolve().parents[1]
 FIDELITY = ROOT / 'fidelity'
 
 
+def json_digest(value):
+    encoded = json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=False, allow_nan=False)
+    return hashlib.sha256(encoded.encode('utf-8')).hexdigest()
+
+
 def run(command):
     result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, encoding='utf-8', timeout=60)
     if result.returncode:
@@ -29,12 +34,17 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--strict', action='store_true')
     args = parser.parse_args()
+    probe_path = FIDELITY / 'pi/probes.json'
+    probes = json.loads(probe_path.read_text(encoding='utf-8'))
+    inputs_digest = json_digest(probes)
     preload = (FIDELITY / 'deny-network.mjs').as_uri()
     command = ['node', '--import', preload, 'fidelity/pi/native.mjs']
     original, repeat = run(command), run(command)
     python = run([sys.executable, 'fidelity/pi/reproduction.py'])
     ts = run(['node', '--import', preload, 'fidelity/pi/reproduction.mjs'])
-    expected_names = [case['name'] for case in json.loads((FIDELITY / 'pi/probes.json').read_text(encoding='utf-8'))]
+    if json_digest(json.loads(probe_path.read_text(encoding='utf-8'))) != inputs_digest:
+        raise ValueError('Pi probe inputs changed during execution. Run python fidelity/compare_pi.py again.')
+    expected_names = [case['name'] for case in probes]
     for rows in (original, repeat, python, ts):
         assert [row['name'] for row in rows] == expected_names
     assert compare_projection({'nested': [True, False]}, {'nested': [1, 0]})
@@ -78,6 +88,8 @@ def main():
     if accepted:
         status = 'matched_for_contract'
     report = {'target': 'pi', 'status': status, 'native_source': json.loads((FIDELITY / 'pi/source-lock.json').read_text(encoding='utf-8')),
+              'probe_inputs_sha256': inputs_digest,
+              'native_projections_sha256': json_digest([case['original']['projection'] for case in cases]),
               'scope': 'Native-executed probes, LIMITED observable projection; no full-fidelity certification',
               'native_runs_per_case': 2, 'network': 'blocked before framework import',
               'source_blob_verification': 'performed before every native run',
@@ -96,6 +108,8 @@ def main():
     overall = {'required_targets': len(targets), 'matched_for_contract': sum(e['status'] == 'matched_for_contract' for e in targets),
                'native_execution_targets': 1, 'targets': targets}
     (ROOT / 'reports/native-fidelity-status.json').write_text(json.dumps(overall, indent=2) + '\n', encoding='utf-8')
+    print('probe_inputs_sha256:', report['probe_inputs_sha256'])
+    print('native_projections_sha256:', report['native_projections_sha256'])
     for case in cases:
         print(case['name'] + ': ' + ', '.join(f"{lang}={comparison['status']}" for lang, comparison in case['comparisons'].items()))
     print('Native fidelity:', status, ', '.join(reasons))
