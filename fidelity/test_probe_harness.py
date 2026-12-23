@@ -25,8 +25,15 @@ class ReplayInputTests(unittest.TestCase):
         self.probes.write_text(self.script, encoding='utf-8')
         native = {'name': 'plain_answer', 'projection': {'request_count': 1}}
         self.report = {'native_source': {}, 'probe_inputs_sha256': hashlib.sha256(self.script.encode()).hexdigest(),
+                       'native_projections_sha256': module.json_digest([native['projection']]),
                        'cases': [{'name': 'plain_answer', 'original': native}]}
         self.adapter = self.enterContext(patch.object(replay_pi, 'run', return_value=[native]))
+
+    def test_rejects_changed_native_projection(self):
+        self.report["cases"][0]["original"]["projection"]["request_count"] = 2
+        with self.assertRaisesRegex(ValueError, "Native projections changed"):
+            replay_pi.check(self.report)
+        self.adapter.assert_not_called()
 
     def test_rejects_missing_input_digest_before_adapters(self):
         del self.report['probe_inputs_sha256']
