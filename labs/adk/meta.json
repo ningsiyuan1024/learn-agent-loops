@@ -1,0 +1,6 @@
+{
+  "title": "Google ADK LoopAgent · 子任务退出",
+  "summary": "质检请求退出后，自己的最后一条记录和下一位编辑的回复，哪条还能收到？",
+  "source": "https://github.com/google/adk-python/blob/1cb926d5b8d702261ec82a26d3f1c4296e0db7d7/src/google/adk/agents/loop_agent.py#L88-L165",
+  "scope": "固定版本中已弃用的 LoopAgent。启用可恢复状态，以受控事件流替代子 Agent，以原版异步循环核对游标、事件、重置与退出。未覆盖 Workflow 调度器。"
+}

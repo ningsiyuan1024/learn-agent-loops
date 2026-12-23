@@ -210,6 +210,7 @@ function display(n) {
   $("position").textContent=step+" / "+total;
   $("fill").style.width=(100*step/total)+"%";
   $("back").disabled=step===1;
+  $("next").disabled=total===1;
   $("next").textContent=step===total?"重新回放":"下一步";
   $("end").disabled=step===total;
   $("answer").hidden=step!==total;

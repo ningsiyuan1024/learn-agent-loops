@@ -1,0 +1,240 @@
+[
+  {
+    "id": "escalate",
+    "title": "退出后还有一条消息",
+    "question": "质检发出退出信号后，还能收到它的检查记录吗？",
+    "input": {
+      "max_iterations": 1,
+      "agents": [
+        {
+          "name": "质检",
+          "events": [
+            {
+              "text": "检查已完成",
+              "escalate": true
+            },
+            {
+              "text": "附上检查记录"
+            }
+          ]
+        },
+        {
+          "name": "编辑",
+          "events": [
+            {
+              "text": "更新稿件"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "result": "子 Agent 请求退出",
+      "kinds": [
+        "cursor",
+        "signal",
+        "message",
+        "reset",
+        "end"
+      ]
+    },
+    "lesson": "LoopAgent 先转发事件，记住退出请求，继续读完质检的事件流。编辑没有启动，质检的最后一条记录仍然送达。"
+  },
+  {
+    "id": "continue",
+    "title": "只去掉退出信号",
+    "question": "同样写着「检查已完成」，编辑还会运行吗？",
+    "input": {
+      "max_iterations": 1,
+      "agents": [
+        {
+          "name": "质检",
+          "events": [
+            {
+              "text": "检查已完成",
+              "escalate": false
+            },
+            {
+              "text": "附上检查记录"
+            }
+          ]
+        },
+        {
+          "name": "编辑",
+          "events": [
+            {
+              "text": "更新稿件"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "result": "达到轮次上限",
+      "kinds": [
+        "cursor",
+        "message",
+        "message",
+        "cursor",
+        "message",
+        "reset",
+        "end"
+      ]
+    },
+    "lesson": "控制循环的是事件里的 escalate 标志。消息文本不变，标志变为 false 后就会轮到编辑。"
+  },
+  {
+    "id": "rounds",
+    "title": "两轮有几次子任务",
+    "question": "两名子 Agent，最多两轮。第二轮还会从编辑开始吗？",
+    "input": {
+      "max_iterations": 2,
+      "agents": [
+        {
+          "name": "编辑",
+          "events": [
+            {
+              "text": "更新稿件"
+            }
+          ]
+        },
+        {
+          "name": "质检",
+          "events": [
+            {
+              "text": "记录评分"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "result": "达到轮次上限",
+      "kinds": [
+        "cursor",
+        "message",
+        "cursor",
+        "message",
+        "reset",
+        "cursor",
+        "message",
+        "cursor",
+        "message",
+        "reset",
+        "end"
+      ]
+    },
+    "lesson": "一轮可依次调用多个子 Agent。轮末清除子 Agent 状态，再从第一位开始。两轮总共执行了四次子任务。"
+  },
+  {
+    "id": "zero",
+    "title": "零轮也有结束事件",
+    "question": "上限设为 0，还会记录哪些事件？",
+    "input": {
+      "max_iterations": 0,
+      "agents": [
+        {
+          "name": "编辑",
+          "events": [
+            {
+              "text": "更新稿件"
+            }
+          ]
+        },
+        {
+          "name": "质检",
+          "events": [
+            {
+              "text": "记录评分"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "result": "达到轮次上限",
+      "kinds": [
+        "end"
+      ]
+    },
+    "lesson": "本实验启用了可恢复状态。循环体没有进入，没有子任务或轮末清理，仍会写入父 Agent 的结束事件。"
+  },
+  {
+    "id": "pause",
+    "title": "等待人工签字",
+    "question": "编辑等待签字时，质检会立即接手吗？是否写入结束事件？",
+    "input": {
+      "max_iterations": 2,
+      "agents": [
+        {
+          "name": "编辑",
+          "events": [
+            {
+              "text": "需要人工签字",
+              "pause": true
+            },
+            {
+              "text": "已保存预览"
+            }
+          ]
+        },
+        {
+          "name": "质检",
+          "events": [
+            {
+              "text": "记录评分"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "result": "暂停，保留当前进度",
+      "kinds": [
+        "cursor",
+        "pending",
+        "message"
+      ]
+    },
+    "lesson": "暂停与退出都会读完当前事件流并跳过后续子任务。暂停还会跳过轮末清理和父 Agent 结束事件，以便稍后恢复。"
+  },
+  {
+    "id": "resume",
+    "title": "从质检恢复",
+    "question": "第一轮已完成，第二轮暂停在质检。恢复后要不要再调一次编辑？",
+    "input": {
+      "max_iterations": 2,
+      "agents": [
+        {
+          "name": "编辑",
+          "events": [
+            {
+              "text": "更新稿件"
+            }
+          ]
+        },
+        {
+          "name": "质检",
+          "events": [
+            {
+              "text": "记录评分"
+            }
+          ]
+        }
+      ],
+      "resume": {
+        "times_looped": 1,
+        "current_sub_agent": "质检"
+      }
+    },
+    "expected": {
+      "result": "达到轮次上限",
+      "kinds": [
+        "message",
+        "reset",
+        "end"
+      ]
+    },
+    "lesson": "恢复时直接运行质检，省略已记录的游标事件。完成该轮后耗尽总额度，不会重跑编辑。"
+  }
+]
