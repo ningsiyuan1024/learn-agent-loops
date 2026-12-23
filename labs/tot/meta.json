@@ -1,0 +1,6 @@
+{
+  "title": "Tree of Thoughts · 逐层剪枝",
+  "summary": "城堡有两条路。第一眼看起来更有希望的钟楼，为什么反而让搜索错过了宝箱？",
+  "source": "https://github.com/princeton-nlp/tree-of-thought-llm/blob/733b009f627f8e5c81c3e5461391d3aa3e0dd18f/src/tot/methods/bfs.py#L49-L88",
+  "scope": "固定版本的 propose、value 和 greedy 组合。用脚本指定候选和评分，对照原版逐层展开、赋分、保留顺序及最后的候选列表。"
+}

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "replan",
+    "title": "第二次停滞就改计划",
+    "question": "明明找到了凭证，协调者为什么没有继续找客服？",
+    "input": {
+      "max_stalls": 2,
+      "ledger": [
+        {
+          "note": "还没有拿到退款凭证",
+          "progress": false,
+          "loop": false,
+          "speaker": "财务"
+        },
+        {
+          "note": "找到一张凭证，但仍在反复打开同一页",
+          "progress": true,
+          "loop": true,
+          "speaker": "客服"
+        },
+        {
+          "note": "订单与流水已核对",
+          "progress": true,
+          "loop": false,
+          "speaker": "财务",
+          "done": true
+        }
+      ]
+    },
+    "expected": {
+      "result": "重规划 1 次，派发 1 次，停滞计数 2",
+      "kinds": [
+        "assess",
+        "score",
+        "dispatch",
+        "assess",
+        "score",
+        "update",
+        "restart",
+        "assess",
+        "finish"
+      ]
+    },
+    "lesson": "第二条记录同时标记有进展和陷入循环。仍要加一，计数恰好达到 2，转回外层改计划。"
+  },
+  {
+    "id": "delegate",
+    "title": "再给团队一次机会",
+    "question": "只把阈值调到 3，第二步还会重规划吗？",
+    "input": {
+      "max_stalls": 3,
+      "ledger": [
+        {
+          "note": "还没有拿到退款凭证",
+          "progress": false,
+          "loop": false,
+          "speaker": "财务"
+        },
+        {
+          "note": "找到一张凭证，但仍在反复打开同一页",
+          "progress": true,
+          "loop": true,
+          "speaker": "客服"
+        },
+        {
+          "note": "订单与流水已核对",
+          "progress": true,
+          "loop": false,
+          "speaker": "财务",
+          "done": true
+        }
+      ]
+    },
+    "expected": {
+      "result": "重规划 0 次，派发 2 次，停滞计数 2",
+      "kinds": [
+        "assess",
+        "score",
+        "dispatch",
+        "assess",
+        "score",
+        "dispatch",
+        "assess",
+        "finish"
+      ]
+    },
+    "lesson": "计数达到 2 时仍小于 3。客服获得下一次发言机会，随后任务完成。"
+  },
+  {
+    "id": "decay",
+    "title": "一次进展能抹去两次停滞吗？",
+    "question": "计数到 2 后拿到新流水，接下来两次停滞会触发重规划吗？",
+    "input": {
+      "max_stalls": 3,
+      "ledger": [
+        {
+          "note": "还没有拿到退款凭证",
+          "progress": false,
+          "loop": false,
+          "speaker": "财务"
+        },
+        {
+          "note": "仍未找到交易编号",
+          "progress": false,
+          "loop": false,
+          "speaker": "客服"
+        },
+        {
+          "note": "收到新的银行流水",
+          "progress": true,
+          "loop": false,
+          "speaker": "财务"
+        },
+        {
+          "note": "未找到订单，又回到了旧页面",
+          "progress": false,
+          "loop": true,
+          "speaker": "客服"
+        },
+        {
+          "note": "仍未找到交易编号",
+          "progress": false,
+          "loop": false,
+          "speaker": "客服"
+        },
+        {
+          "note": "订单与流水已核对",
+          "progress": true,
+          "loop": false,
+          "speaker": "财务",
+          "done": true
+        }
+      ]
+    },
+    "expected": {
+      "result": "重规划 1 次，派发 4 次，停滞计数 3",
+      "kinds": [
+        "assess",
+        "score",
+        "dispatch",
+        "assess",
+        "score",
+        "dispatch",
+        "assess",
+        "score",
+        "dispatch",
+        "assess",
+        "score",
+        "dispatch",
+        "assess",
+        "score",
+        "update",
+        "restart",
+        "assess",
+        "finish"
+      ]
+    },
+    "lesson": "进展只让计数从 2 降到 1。后续两次停滞便能达到 3。如果成功时直接清零，就会少一次重规划。"
+  },
+  {
+    "id": "double",
+    "title": "两个坏信号同时出现",
+    "question": "既没进展又在打转，会一轮加两次吗？",
+    "input": {
+      "max_stalls": 2,
+      "ledger": [
+        {
+          "note": "未找到订单，又回到了旧页面",
+          "progress": false,
+          "loop": true,
+          "speaker": "客服"
+        },
+        {
+          "note": "订单与流水已核对",
+          "progress": true,
+          "loop": false,
+          "speaker": "财务",
+          "done": true
+        }
+      ]
+    },
+    "expected": {
+      "result": "重规划 0 次，派发 1 次，停滞计数 1",
+      "kinds": [
+        "assess",
+        "score",
+        "dispatch",
+        "assess",
+        "finish"
+      ]
+    },
+    "lesson": "原版使用互斥分支。一条进度记录最多使计数增加 1，所以客服仍会收到派发。"
+  },
+  {
+    "id": "carry",
+    "title": "换了计划，计数还在吗？",
+    "question": "连续三次没有进展，阈值是 2，团队会重置几次？",
+    "input": {
+      "max_stalls": 2,
+      "ledger": [
+        {
+          "note": "还没有拿到退款凭证",
+          "progress": false,
+          "loop": false,
+          "speaker": "财务"
+        },
+        {
+          "note": "仍未找到交易编号",
+          "progress": false,
+          "loop": false,
+          "speaker": "客服"
+        },
+        {
+          "note": "未找到订单，又回到了旧页面",
+          "progress": false,
+          "loop": true,
+          "speaker": "客服"
+        },
+        {
+          "note": "订单与流水已核对",
+          "progress": true,
+          "loop": false,
+          "speaker": "财务",
+          "done": true
+        }
+      ]
+    },
+    "expected": {
+      "result": "重规划 2 次，派发 1 次，停滞计数 3",
+      "kinds": [
+        "assess",
+        "score",
+        "dispatch",
+        "assess",
+        "score",
+        "update",
+        "restart",
+        "assess",
+        "score",
+        "update",
+        "restart",
+        "assess",
+        "finish"
+      ]
+    },
+    "lesson": "重新进入外层会重置参与者与消息线程，但保留停滞计数。下一次仍无进展时，计数达到 3，再次触发重规划。"
+  },
+  {
+    "id": "complete",
+    "title": "完成信号与停滞冲突",
+    "question": "已确认到账，但同时标记没有进展且陷入循环。还要改计划吗？",
+    "input": {
+      "max_stalls": 1,
+      "ledger": [
+        {
+          "note": "收到新的银行流水",
+          "progress": true,
+          "loop": false,
+          "speaker": "财务"
+        },
+        {
+          "note": "网关已确认退款到账",
+          "progress": false,
+          "loop": true,
+          "speaker": "客服",
+          "done": true
+        }
+      ]
+    },
+    "expected": {
+      "result": "重规划 0 次，派发 1 次，停滞计数 0",
+      "kinds": [
+        "assess",
+        "score",
+        "dispatch",
+        "assess",
+        "finish"
+      ]
+    },
+    "lesson": "第一次进展将计数保持在下限 0。第二次先判断任务已完成，直接准备答案，跳过本轮停滞检查。"
+  }
+]

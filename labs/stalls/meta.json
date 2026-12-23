@@ -1,0 +1,6 @@
+{
+  "title": "Magentic-One · 停滞与重规划",
+  "summary": "客服和财务反复查同一笔退款。团队何时会改计划，改了计划后停滞计数会清零吗？",
+  "source": "https://github.com/microsoft/autogen/blob/8390985108cb1e3881f5f7297765758d8ad2540c/python/packages/autogen-agentchat/src/autogen_agentchat/teams/_group_chat/_magentic_one/_magentic_one_orchestrator.py#L387-L410",
+  "scope": "固定版本的协调者读取进度记录，选择派发、更新计划或准备答案。原版方法使用脚本模型和内存消息总线，未启动真实成员。"
+}

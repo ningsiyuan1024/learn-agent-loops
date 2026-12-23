@@ -9,7 +9,6 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 PAGE = ROOT.parent / "artifacts" / "loop-lab.html"
-LABS = ("vercel", "dspy", "send", "handoff", "retry", "submission")
 
 # Each pair must differ in exactly the named input field.
 PAIRS = {
@@ -19,7 +18,11 @@ PAIRS = {
     "handoff": ("transfer", "limit", "max_turns"),
     "retry": ("other-success", "own-success", "calls.1.tool"),
     "submission": ("failure", "first-success", "steps.0.0.returncode"),
+    "tot": ("narrow", "wide", "width"),
+    "stalls": ("replan", "delegate", "max_stalls"),
+    "adk": ("escalate", "continue", "agents.0.events.0.escalate"),
 }
+LABS = tuple(PAIRS)
 
 
 def contrast(name, rows):
